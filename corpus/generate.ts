@@ -23,7 +23,7 @@ export interface GroundTruthEntry {
   [extra: string]: unknown;
 }
 
-interface ClaimTruth {
+export interface ClaimTruth {
   claimId: string;
   documents: string[];
   contradictions: GroundTruthEntry[];
@@ -33,18 +33,18 @@ interface ClaimTruth {
   carrierCorrect: GroundTruthEntry[];
 }
 
-interface Doc {
+export interface Doc {
   id: string;
   title: string;
   claimId: string;
   pages: string[];
 }
 
-function anchor(docId: string, pageIndex: number): string {
+export function anchor(docId: string, pageIndex: number): string {
   return `${docId}-p${pageIndex + 1}`;
 }
 
-function renderDoc(doc: Doc): string {
+export function renderDoc(doc: Doc): string {
   const out: string[] = [];
   out.push(`# ${doc.id} - ${doc.title}`);
   out.push(`Claim: ${doc.claimId}`);
@@ -60,7 +60,7 @@ function renderDoc(doc: Doc): string {
   return out.join("\n");
 }
 
-function fillerDoc(
+export function fillerDoc(
   id: string, title: string, claimId: string, pageCount: number,
   rng: () => number, ctx: FillerContext,
 ): Doc {
@@ -83,7 +83,7 @@ export interface LineItem {
   area: string; // sketch area: "Main Roof", "Garage", "Interior", "General"
 }
 
-function round2(n: number): number {
+export function round2(n: number): number {
   return Math.round(n * 100) / 100;
 }
 
@@ -100,7 +100,7 @@ export function scopeTotal(items: LineItem[]): number {
   return Math.round(raw * 100) / 100;
 }
 
-function money(n: number): string {
+export function money(n: number): string {
   return n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 }
 
@@ -176,7 +176,7 @@ function renderItems(slice: LineItem[]): string {
   return out.join("\n");
 }
 
-function scopeDoc(
+export function scopeDoc(
   id: string, title: string, claimId: string, items: LineItem[],
   meta: ScopeMeta, sumOpts: SummaryOptions,
 ): Doc {
@@ -229,7 +229,7 @@ function scopeDoc(
   return { id, title, claimId, pages };
 }
 
-function scopeDeltaEntry(
+export function scopeDeltaEntry(
   id: string, claimId: string, label: string,
   fromTotal: number, toTotal: number, docIds: string[], anchors: string[],
 ): GroundTruthEntry {
@@ -247,7 +247,7 @@ function scopeDeltaEntry(
 
 // Line-level delta: one named line item tracked across two scope versions.
 // Carries lineDescription so verifiers recompute the line, not the doc total.
-function lineDeltaEntry(
+export function lineDeltaEntry(
   id: string, claimId: string, label: string, lineDescription: string,
   fromTotal: number, toTotal: number, docIds: string[], anchors: string[],
 ): GroundTruthEntry {
@@ -257,7 +257,7 @@ function lineDeltaEntry(
   return entry;
 }
 
-function lineTotalOf(items: LineItem[], description: string): number {
+export function lineTotalOf(items: LineItem[], description: string): number {
   const it = items.find((i) => i.description === description);
   return it ? Math.round(it.qty * it.unitPrice * 100) / 100 : 0;
 }
@@ -1718,4 +1718,8 @@ function main(): void {
   console.log("Corpus generated:", JSON.stringify(counts));
 }
 
-main();
+// Run only when invoked directly (npm run generate). Corpus v3 imports
+// the scope helpers above; importing this module must not regenerate v2.
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  main();
+}

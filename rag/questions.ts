@@ -45,3 +45,13 @@ export const COMPLETENESS_PROBES: { name: string; query: string; tokens: string[
   { name: "moisture meter readings log", query: "moisture meter readings log April 3", tokens: ["moisture meter readings"] },
   { name: "invoice INV-2099", query: "invoice INV-2099 received logged", tokens: ["inv-2099"] },
 ];
+
+// Corpus v3 probes: the same five completeness questions, aimed at the
+// items the v3 file references but does not contain.
+export const COMPLETENESS_PROBES_V3: { name: string; query: string; tokens: string[] }[] = [
+  { name: "signed repair contract", query: "signed repair contract on file", tokens: ["signed repair contract"] },
+  { name: "engineering report", query: "engineering report denial south slope", tokens: ["engineering report"] },
+  { name: "south slope photo set", query: "photo set PS-2210 PS-2226 attached", tokens: ["photo set", "ps-2210"] },
+  { name: "moisture meter readings log", query: "moisture meter readings log attic", tokens: ["moisture meter readings"] },
+  { name: "invoice INV-3188", query: "invoice INV-3188 received logged", tokens: ["inv-3188"] },
+];

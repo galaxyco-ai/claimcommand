@@ -19,6 +19,10 @@ import { checkTimeline } from "../harness/timeline.js";
 import { scoreDossier } from "../harness/scorer.js";
 import {
   REPO,
+  corpusId,
+  heroFolder,
+  packDirAbs,
+  kindFor,
   loadDocs,
   scorerGroundTruth,
   writeRunReport,
@@ -29,11 +33,12 @@ import {
 } from "../pipeline/common.js";
 
 async function main(): Promise<void> {
-  const packPath = join(REPO, "packer", "pack", "context-pack.txt");
-  const manifestPath = join(REPO, "packer", "pack", "pack-manifest.json");
+  const packPath = join(packDirAbs(), "context-pack.txt");
+  const manifestPath = join(packDirAbs(), "pack-manifest.json");
   if (!existsSync(packPath) || !existsSync(manifestPath)) {
     console.log("Pack missing; running the packer first...");
-    execFileSync("npx", ["tsx", "packer/pack.ts"], { cwd: REPO, stdio: "inherit" });
+    const packer = corpusId() === "v3" ? "packer/pack-v3.ts" : "packer/pack.ts";
+    execFileSync("npx", ["tsx", packer], { cwd: REPO, stdio: "inherit" });
   }
   const packText = readFileSync(packPath, "utf8");
   const manifest = JSON.parse(readFileSync(manifestPath, "utf8")) as {
@@ -41,7 +46,7 @@ async function main(): Promise<void> {
     totalEstimatedTokens: number;
   };
 
-  const docs = loadDocs("hero");
+  const docs = loadDocs(heroFolder());
   const { dossier: mockDossier, claim } = buildHeroMockDossier();
 
   const client = new SavantClient({ mock: true, mockDossier });
@@ -90,9 +95,12 @@ async function main(): Promise<void> {
   dollars.allCorrect = dollars.checks.every((c) => c.ok) && money.ok;
 
   const report: RunReport = {
-    kind: "savant-mock",
+    kind: kindFor("savant-mock"),
     mock: true,
-    label: "Savant Whole-File Pass (MOCK mode, simulated strong run)",
+    label:
+      corpusId() === "v3"
+        ? "Savant Whole-File Pass, corpus v3 (MOCK mode, simulated strong run)"
+        : "Savant Whole-File Pass (MOCK mode, simulated strong run)",
     generatedAt: new Date().toISOString(),
     claimId: claim.claimId,
     packHash: manifest.sha256,

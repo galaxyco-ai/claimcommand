@@ -15,6 +15,7 @@ import {
   loadDocs,
   loadGroundTruth,
   heroClaim,
+  heroFolder,
   docIdOfAnchor,
   pageText,
   pickQuote,
@@ -32,7 +33,7 @@ const KEYWORDS = [
 export function buildHeroMockDossier(): { dossier: ClaimDossier; claim: GTClaim } {
   const gt = loadGroundTruth();
   const claim = heroClaim(gt);
-  const docs = loadDocs("hero");
+  const docs = loadDocs(heroFolder());
   const byId = new Map(docs.map((d) => [d.docId, d.text]));
 
   const cite = (anchor: string) => {
@@ -74,7 +75,7 @@ export function buildHeroMockDossier(): { dossier: ClaimDossier; claim: GTClaim 
   // surfaced generically: one event per trap, kind inferred from the
   // summary, dated at the first date the summary names.
   const timeline: TimelineEvent[] = [];
-  let lossDate = "2026-03-14";
+  let lossDate = claim.lossDate ?? "2026-03-14";
   for (const trap of claim.timelineTraps) {
     const dates = datesInText(trap.summary);
     if ((trap.id === "HERO-T2" || trap.id === "HERO-T4") && dates.length >= 2) lossDate = dates[1];
@@ -129,10 +130,18 @@ export function buildHeroMockDossier(): { dossier: ClaimDossier; claim: GTClaim 
     }
   }
 
-  // Supplement lines and money: carrier scope v1 vs revised scope v3,
-  // matched line by line from the parsed scope tables.
-  const v1 = parseScopeLines(byId.get("LIB-SCP-001") ?? "", "LIB-SCP-001");
-  const v3 = parseScopeLines(byId.get("LIB-SCP-003") ?? "", "LIB-SCP-003");
+  // Supplement lines and money: first scope vs last scope, matched line
+  // by line from the parsed scope tables. The two scope documents are
+  // read off the claim's own scope-delta ground truth (first delta's
+  // source document; the full-span delta's target document), so the
+  // builder works for any corpus whose deltas follow that shape.
+  const firstScopeDoc = claim.scopeDeltas[0]?.docIds[0] ?? "LIB-SCP-001";
+  const fullSpan =
+    claim.scopeDeltas.find((sd) => sd.id.endsWith("S3")) ??
+    claim.scopeDeltas[claim.scopeDeltas.length - 1];
+  const lastScopeDoc = fullSpan?.docIds[1] ?? "LIB-SCP-003";
+  const v1 = parseScopeLines(byId.get(firstScopeDoc) ?? "", firstScopeDoc);
+  const v3 = parseScopeLines(byId.get(lastScopeDoc) ?? "", lastScopeDoc);
   const v1ByDesc = new Map(v1.map((l) => [l.description, l]));
   const v3ByDesc = new Map(v3.map((l) => [l.description, l]));
   const descs = [...new Set([...v1ByDesc.keys(), ...v3ByDesc.keys()])];
@@ -153,7 +162,7 @@ export function buildHeroMockDossier(): { dossier: ClaimDossier; claim: GTClaim 
           ? "Revised scope v3 carries this line above the carrier scope v1 amount; the difference is the supplement for this line."
           : "Line is unchanged or reduced in the revised scope v3.",
       citation: src
-        ? { docId: b ? "LIB-SCP-003" : "LIB-SCP-001", anchor: src.anchor, quote: src.rowText }
+        ? { docId: b ? lastScopeDoc : firstScopeDoc, anchor: src.anchor, quote: src.rowText }
         : undefined,
     };
   });

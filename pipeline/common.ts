@@ -13,6 +13,35 @@ export const REPO = join(dirname(fileURLToPath(import.meta.url)), "..");
 export const HERO_CLAIM_ID = "MM-2026-04117";
 
 // ---------------------------------------------------------------------------
+// Corpus selection (v2 default; v3 = the anatomy-driven rebuild, Lane J)
+//
+// CORPUS=v3 in the environment points every pipeline at the v3 hero
+// corpus: corpus/docs/hero-v3, corpus/ground-truth-v3.json, and
+// packer/pack-v3. With CORPUS unset (or "v2") every path and report kind
+// is exactly what it was before v3 existed, so v2 runs are unchanged.
+// ---------------------------------------------------------------------------
+
+export type CorpusId = "v2" | "v3";
+
+export function corpusId(): CorpusId {
+  return (process.env.CORPUS ?? "v2").toLowerCase() === "v3" ? "v3" : "v2";
+}
+
+export function heroFolder(): string {
+  return corpusId() === "v3" ? "hero-v3" : "hero";
+}
+
+/** Absolute path of the active corpus's pack directory. */
+export function packDirAbs(): string {
+  return corpusId() === "v3" ? join(REPO, "packer", "pack-v3") : join(REPO, "packer", "pack");
+}
+
+/** Run-report kind for the active corpus (v2 kinds are the bare names). */
+export function kindFor(base: string): string {
+  return corpusId() === "v3" ? `${base}-v3` : base;
+}
+
+// ---------------------------------------------------------------------------
 // Corpus loading
 // ---------------------------------------------------------------------------
 
@@ -79,6 +108,8 @@ export interface GTEntry {
 
 export interface GTClaim {
   claimId: string;
+  /** ISO date of loss, when the corpus records it at claim level (v3). */
+  lossDate?: string;
   documents: string[];
   contradictions: GTEntry[];
   timelineTraps: GTEntry[];
@@ -88,16 +119,20 @@ export interface GTClaim {
 }
 
 interface GTFile {
+  /** Hero claim id for this file, when it differs from HERO_CLAIM_ID (v3). */
+  heroClaimId?: string;
   claims: GTClaim[];
 }
 
 export function loadGroundTruth(): GTFile {
-  return JSON.parse(readFileSync(join(REPO, "corpus", "ground-truth.json"), "utf8")) as GTFile;
+  const file = corpusId() === "v3" ? "ground-truth-v3.json" : "ground-truth.json";
+  return JSON.parse(readFileSync(join(REPO, "corpus", file), "utf8")) as GTFile;
 }
 
 export function heroClaim(gt: GTFile): GTClaim {
-  const claim = gt.claims.find((c) => c.claimId === HERO_CLAIM_ID);
-  if (!claim) throw new Error(`hero claim ${HERO_CLAIM_ID} not in ground truth`);
+  const want = gt.heroClaimId ?? HERO_CLAIM_ID;
+  const claim = gt.claims.find((c) => c.claimId === want);
+  if (!claim) throw new Error(`hero claim ${want} not in ground truth`);
   return claim;
 }
 

@@ -13,7 +13,11 @@ import { recomputeMoney } from "../harness/money.js";
 import { checkTimeline } from "../harness/timeline.js";
 import { scoreDossier } from "../harness/scorer.js";
 import { buildRagDossier } from "../rag/answer.js";
+import { COMPLETENESS_PROBES_V3 } from "../rag/questions.js";
 import {
+  corpusId,
+  heroFolder,
+  kindFor,
   loadDocs,
   loadGroundTruth,
   heroClaim,
@@ -30,10 +34,14 @@ import { join } from "node:path";
 import { REPO } from "../pipeline/common.js";
 
 async function main(): Promise<void> {
-  const docs = loadDocs("hero");
+  const docs = loadDocs(heroFolder());
   const claim = heroClaim(loadGroundTruth());
 
-  const { dossier, notes, stats } = buildRagDossier(docs, claim);
+  const { dossier, notes, stats } = buildRagDossier(
+    docs,
+    claim,
+    corpusId() === "v3" ? COMPLETENESS_PROBES_V3 : undefined,
+  );
   const validation = validateDossier(dossier);
   if (!validation.ok) {
     throw new Error(`rag dossier failed schema validation: ${validation.errors.join("; ")}`);
@@ -65,13 +73,21 @@ async function main(): Promise<void> {
 
   // Full-corpus scope totals, for the notes: what the baseline could not see.
   const byId = new Map(docs.map((d) => [d.docId, d.text]));
-  const fullV1 = scopeTotal(parseScopeLines(byId.get("LIB-SCP-001") ?? "", "LIB-SCP-001"));
-  const fullV3 = scopeTotal(parseScopeLines(byId.get("LIB-SCP-003") ?? "", "LIB-SCP-003"));
+  const firstScopeDoc = claim.scopeDeltas[0]?.docIds[0] ?? "LIB-SCP-001";
+  const fullSpan =
+    claim.scopeDeltas.find((sd) => sd.id.endsWith("S3")) ??
+    claim.scopeDeltas[claim.scopeDeltas.length - 1];
+  const lastScopeDoc = fullSpan?.docIds[1] ?? "LIB-SCP-003";
+  const fullV1 = scopeTotal(parseScopeLines(byId.get(firstScopeDoc) ?? "", firstScopeDoc));
+  const fullV3 = scopeTotal(parseScopeLines(byId.get(lastScopeDoc) ?? "", lastScopeDoc));
 
   const report: RunReport = {
-    kind: "rag-baseline",
+    kind: kindFor("rag-baseline"),
     mock: false,
-    label: "RAG baseline (BM25 chunks, top-k retrieval)",
+    label:
+      corpusId() === "v3"
+        ? "RAG baseline, corpus v3 (BM25 chunks, top-k retrieval)"
+        : "RAG baseline (BM25 chunks, top-k retrieval)",
     generatedAt: new Date().toISOString(),
     claimId: claim.claimId,
     schemaValid: validation.ok,

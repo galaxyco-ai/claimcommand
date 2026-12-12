@@ -90,7 +90,11 @@ export interface RagResult {
   stats: { chunks: number; topics: number };
 }
 
-export function buildRagDossier(docs: SourceDoc[], claim: GTClaim): RagResult {
+export function buildRagDossier(
+  docs: SourceDoc[],
+  claim: GTClaim,
+  probes: { name: string; query: string; tokens: string[] }[] = COMPLETENESS_PROBES,
+): RagResult {
   const notes: string[] = [];
   const chunks = chunkDocs(docs);
   const index = new BM25Index(chunks);
@@ -249,7 +253,7 @@ export function buildRagDossier(docs: SourceDoc[], claim: GTClaim): RagResult {
   );
 
   // --- Q-MISSING: absence is not retrievable -----------------------------
-  for (const probe of COMPLETENESS_PROBES) {
+  for (const probe of probes) {
     const results = index.search(probe.query, 5);
     const mentioned = results.some((r) =>
       probe.tokens.some((t) => r.chunk.text.toLowerCase().includes(t)),
@@ -297,8 +301,15 @@ export function buildRagDossier(docs: SourceDoc[], claim: GTClaim): RagResult {
     }
     rowsByDoc.set(r.chunk.docId, perDoc);
   }
-  const carrier = rowsByDoc.get("LIB-SCP-001") ?? new Map();
-  const contractor = rowsByDoc.get("LIB-SCP-003") ?? new Map();
+  // First vs last scope documents, read off the claim's scope-delta
+  // ground truth (same derivation as the mock dossier builder).
+  const firstScopeDoc = claim.scopeDeltas[0]?.docIds[0] ?? "LIB-SCP-001";
+  const fullSpan =
+    claim.scopeDeltas.find((sd) => sd.id.endsWith("S3")) ??
+    claim.scopeDeltas[claim.scopeDeltas.length - 1];
+  const lastScopeDoc = fullSpan?.docIds[1] ?? "LIB-SCP-003";
+  const carrier = rowsByDoc.get(firstScopeDoc) ?? new Map();
+  const contractor = rowsByDoc.get(lastScopeDoc) ?? new Map();
   const descs = [...new Set([...carrier.keys(), ...contractor.keys()])];
   dossier.supplementLines = descs.map((desc, i) => {
     const a = carrier.get(desc);
@@ -314,7 +325,7 @@ export function buildRagDossier(docs: SourceDoc[], claim: GTClaim): RagResult {
       delta: Math.round((contractorAmount - carrierAmount) * 100) / 100,
       argument: "Built only from scope rows that retrieval returned; unretrieved rows are invisible to the baseline.",
       citation: src
-        ? { docId: b ? "LIB-SCP-003" : "LIB-SCP-001", anchor: src.anchor, quote: src.row }
+        ? { docId: b ? lastScopeDoc : firstScopeDoc, anchor: src.anchor, quote: src.row }
         : undefined,
     };
   });

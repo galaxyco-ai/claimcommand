@@ -4,9 +4,9 @@ Both pipelines answer the same dossier question set over the identical synthetic
 
 | Metric | Savant Whole-File Pass (MOCK mode, simulated strong run) | Savant Whole-File Pass (LIVE, subq-savant-1.4) | RAG baseline (BM25 chunks, top-k retrieval) |
 |---|---|---|---|
-| Planted items found | 55/55 (100%) | 0/55 (0%) | 8/55 (15%) |
-| Missed | 0 | 55 | 47 |
-| Hallucinated (unmatched) | 4 | 0 | 6 |
+| Planted items found | 55/55 (100%) | 0/55 (0%) | 9/55 (16%) |
+| Missed | 0 | 55 | 46 |
+| Hallucinated (unmatched) | 4 | 0 | 5 |
 | Citation-verified rate | 1.000 | 1.000 | 1.000 |
 | Citations struck by verifier | 0 | 0 | 0 |
 | Money recompute clean | yes | NO | yes |
