@@ -16,7 +16,7 @@ const DOCS_DIR = join(HERE, "docs");
 
 export interface GroundTruthEntry {
   id: string;
-  kind: "contradiction" | "timeline-trap" | "missing-evidence" | "scope-delta";
+  kind: "contradiction" | "timeline-trap" | "missing-evidence" | "scope-delta" | "carrier-correct";
   summary: string;
   docIds: string[];
   anchors: string[];
@@ -30,6 +30,7 @@ interface ClaimTruth {
   timelineTraps: GroundTruthEntry[];
   missingEvidence: GroundTruthEntry[];
   scopeDeltas: GroundTruthEntry[];
+  carrierCorrect: GroundTruthEntry[];
 }
 
 interface Doc {
@@ -73,10 +74,25 @@ function fillerDoc(
 // ---------------------------------------------------------------- scopes
 
 export interface LineItem {
+  code: string; // Xactimate category + selector, e.g. "RFG 300"
   description: string;
   qty: number;
   unit: string;
   unitPrice: number;
+  deprPct: number; // line depreciation withheld, as a fraction of line RCV
+  area: string; // sketch area: "Main Roof", "Garage", "Interior", "General"
+}
+
+function round2(n: number): number {
+  return Math.round(n * 100) / 100;
+}
+
+export function lineRcv(it: LineItem): number {
+  return round2(it.qty * it.unitPrice);
+}
+
+export function lineDepr(it: LineItem): number {
+  return round2(lineRcv(it) * it.deprPct);
 }
 
 export function scopeTotal(items: LineItem[]): number {
@@ -88,37 +104,128 @@ function money(n: number): string {
   return n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 }
 
+// Xactimate summary math, shared by the scope documents and the carrier
+// settlement letters so the two always agree to the cent. Material sales
+// tax is computed at a stated effective rate on the line item total (the
+// materials portion per the price list). O&P, when applied, is 10 percent
+// overhead plus 10 percent profit, each on the subtotal, not compounded.
+export const TAX_RATE = 0.0425;
+
+export interface SummaryOptions {
+  opApplied: boolean;
+  deductible: number;
+}
+
+export interface ScopeSummary {
+  lineItemTotal: number;
+  tax: number;
+  subtotal: number;
+  overhead: number;
+  profit: number;
+  rcv: number;
+  depreciation: number;
+  acv: number;
+  deductible: number;
+  netClaim: number;
+}
+
+export function computeSummary(items: LineItem[], opts: SummaryOptions): ScopeSummary {
+  const lineItemTotal = scopeTotal(items);
+  const tax = round2(lineItemTotal * TAX_RATE);
+  const subtotal = round2(lineItemTotal + tax);
+  const overhead = opts.opApplied ? round2(subtotal * 0.1) : 0;
+  const profit = opts.opApplied ? round2(subtotal * 0.1) : 0;
+  const rcv = round2(subtotal + overhead + profit);
+  const depreciation = round2(items.reduce((s, it) => s + lineDepr(it), 0));
+  const acv = round2(rcv - depreciation);
+  const netClaim = round2(acv - opts.deductible);
+  return { lineItemTotal, tax, subtotal, overhead, profit, rcv, depreciation, acv, deductible: opts.deductible, netClaim };
+}
+
+export interface ScopeMeta {
+  insured: string;
+  policyNumber: string;
+  dol: string;
+  inspected: string;
+  estimator: string;
+  priceList: string;
+  sketchNote: string;
+  opNote: string;
+  deductibleNote: string;
+}
+
+const SCOPE_HEADER =
+  "| Code | Description | Qty | Unit | Unit price | RCV | Depreciation | ACV |\n|---|---|---|---|---|---|---|---|";
+
+function renderRow(it: LineItem): string {
+  const rcv = lineRcv(it);
+  const depr = lineDepr(it);
+  return `| ${it.code} | ${it.description} | ${it.qty} | ${it.unit} | $${money(it.unitPrice)} | $${money(rcv)} | $${money(depr)} | $${money(round2(rcv - depr))} |`;
+}
+
+function renderItems(slice: LineItem[]): string {
+  const out: string[] = [];
+  let lastArea = "";
+  for (const it of slice) {
+    if (it.area !== lastArea) {
+      out.push(`| ${it.area} | | | | | | | |`);
+      lastArea = it.area;
+    }
+    out.push(renderRow(it));
+  }
+  return out.join("\n");
+}
+
 function scopeDoc(
   id: string, title: string, claimId: string, items: LineItem[],
+  meta: ScopeMeta, sumOpts: SummaryOptions,
 ): Doc {
-  const half = Math.ceil(items.length / 2);
-  const renderItems = (slice: LineItem[]) =>
-    slice
-      .map(
-        (it) =>
-          `| ${it.description} | ${it.qty} | ${it.unit} | $${money(it.unitPrice)} | $${money(Math.round(it.qty * it.unitPrice * 100) / 100)} |`,
-      )
-      .join("\n");
-  const header = "| Description | Qty | Unit | Unit price | Line total |\n|---|---|---|---|---|";
-  const total = scopeTotal(items);
-  const pages = [
+  const s = computeSummary(items, sumOpts);
+  const opLine = sumOpts.opApplied
+    ? `Overhead (10 percent): $${money(s.overhead)}. Profit (10 percent): $${money(s.profit)}. ${meta.opNote}`
+    : `Overhead (10 percent): $0.00. Profit (10 percent): $0.00. ${meta.opNote}`;
+  // Pagination, as issued: page 1 carries the estimate header and the
+  // first rows; continuation pages repeat the estimate header line and
+  // carry at most 7 rows; sketch notes and the summary close the
+  // document on their own pages. Page bodies stay compact, the way the
+  // issued estimate is actually paginated.
+  const pages: string[] = [
     [
-      `Scope of loss, ${title}. Prepared from the inspection record for claim ${claimId}.`,
+      `ESTIMATE OF RECORD. ${title}.`,
+      `Insured: ${meta.insured}. Claim number: ${claimId}. Policy number: ${meta.policyNumber}. Date of loss: ${meta.dol}. Date inspected: ${meta.inspected}. Estimator: ${meta.estimator}. Price List: ${meta.priceList}. Tax jurisdiction: Cedar Falls, OK (synthetic).`,
       "Line items, first section:",
-      header,
-      renderItems(items.slice(0, half)),
-    ].join("\n\n"),
-    [
-      `Scope of loss, ${title}, continued. Line items, second section:`,
-      header,
-      renderItems(items.slice(half)),
-    ].join("\n\n"),
-    [
-      `Scope of loss, ${title}, summary.`,
-      `Subtotal of all line items: $${money(total)}.`,
-      "Overhead and profit, tax, and deductible treatment are stated in the scope comparison, not in this document. This scope supersedes earlier versions of the same scope where the two conflict, and it is the version of record until a later version is issued.",
+      SCOPE_HEADER,
+      renderItems(items.slice(0, 4)),
     ].join("\n\n"),
   ];
+  for (let i = 4; i < items.length; i += 7) {
+    pages.push(
+      [
+        `Estimate of record, ${title}, continued. Line items:`,
+        SCOPE_HEADER,
+        renderItems(items.slice(i, i + 7)),
+      ].join("\n\n"),
+    );
+  }
+  pages.push(
+    [
+      `Estimate of record, ${title}, sketch notes.`,
+      `Sketch notes: ${meta.sketchNote}`,
+    ].join("\n\n"),
+    [
+      `Estimate of record, ${title}, summary.`,
+      `Line Item Total: $${money(s.lineItemTotal)}`,
+      `Material Sales Tax: $${money(s.tax)}`,
+      `Subtotal: $${money(s.subtotal)}`,
+      opLine,
+      `Replacement Cost Value (RCV): $${money(s.rcv)}`,
+      `Less Depreciation: $${money(s.depreciation)} (recoverable $${money(s.depreciation)}; nonrecoverable $0.00)`,
+      `Actual Cash Value (ACV): $${money(s.acv)}`,
+      `Less Deductible: $${money(s.deductible)}. ${meta.deductibleNote}`,
+      `Net Claim: $${money(s.netClaim)}`,
+      "This estimate supersedes earlier versions of the same estimate where the two conflict, and it is the estimate of record until a later version is issued.",
+    ].join("\n\n"),
+  );
   return { id, title, claimId, pages };
 }
 
@@ -189,17 +296,17 @@ function buildHero(): { docs: Doc[]; truth: ClaimTruth } {
     "Staining, discoloration, microbial growth, or deterioration that could only have developed over a period longer than fourteen days is evidence of long-term leakage within the meaning of this paragraph.",
   ].join("\n\n");
   policy.pages[63] = [
-    "ENDORSEMENT END-04, ORDINANCE OR LAW COVERAGE DELETED. Effective June 1, 2025.",
+    "ENDORSEMENT END-04, ORDINANCE OR LAW COVERAGE DELETED (Ordinance or Law Deletion Endorsement, form MM-OL-DEL). Effective June 1, 2025.",
     "This endorsement changes the policy. The Ordinance or Law coverage granted in the base form is deleted in its entirety. No coverage is provided for any increase in cost, demolition cost, or loss of value arising from the enforcement of any ordinance, law, building code, or regulation, including any requirement to bring undamaged portions of the structure into compliance with a current code.",
     "Where any other document in this claim file represents that ordinance or law coverage applies, this endorsement controls.",
   ].join("\n\n");
   policy.pages[78] = [
-    "ENDORSEMENT END-07, ROOF SETTLEMENT SCHEDULE. Effective June 1, 2025.",
+    "ENDORSEMENT END-07, ROOF SURFACE PAYMENT SCHEDULE ENDORSEMENT (form MM-RPS-07). Effective June 1, 2025.",
     "For any roof covering more than ten (10) years old at the date of loss, settlement for roof damage is on an actual cash value basis according to the schedule in this endorsement, and not on a replacement cost basis. The roof at the insured property was installed in 2013 and is therefore settled under this schedule.",
     "Schedule excerpt: shingles, year 13 of service life, payable percentage of replacement cost: 41 percent, less the applicable deductible.",
   ].join("\n\n");
   policy.pages[95] = [
-    "ENDORSEMENT END-09, MATCHING EXCLUSION. Effective June 1, 2025.",
+    "ENDORSEMENT END-09, MATCHING EXCLUSION ENDORSEMENT (form MM-MEX-09). Effective June 1, 2025.",
     "This policy does not cover the cost of matching the color, texture, profile, or material of undamaged property to repaired or replaced property. Where a roofing product has been discontinued, the Company will pay only for the damaged portion, and any difference in appearance between the repaired portion and the surrounding undamaged portion is not a covered loss.",
   ].join("\n\n");
   policy.pages[108] = [
@@ -233,6 +340,15 @@ function buildHero(): { docs: Doc[]; truth: ClaimTruth } {
   policy.pages[245] = [
     "ENDORSEMENT END-18, MANAGED REPAIR PROGRAM. Effective June 1, 2025.",
     "At the Company's election, repairs to covered property will be performed through the Company's managed repair network at the network price for the agreed scope. If the insured declines network repair and engages a contractor of the insured's own choice, settlement is limited to the network price for the same scope, and any amount the insured's contractor charges above the network price is not covered.",
+  ].join("\n\n");
+  policy.pages[260] = [
+    "SECTION V, CONDITIONS, continued. Paragraph 17, Loss Settlement, Notice of Intent and Completion Documents.",
+    "If the insured intends to claim replacement cost benefits for any part of a loss, the insured must notify the Company of that intent within 180 days after the date of loss. Notice given after the 180th day does not satisfy this condition, and the Company has no obligation to pay any amount that would not be payable under actual cash value settlement for that part of the loss.",
+    "Recoverable depreciation withheld on any settlement will be released only when the repairs for that part of the loss are actually completed and the completion documents (final invoice, certificate of completion, and completion photographs) have been received by the Company. This paragraph states the whole of the notice and completion conditions; no other paragraph of this policy extends, waives, or excuses them.",
+  ].join("\n\n");
+  policy.pages[290] = [
+    "ENDORSEMENT END-21, COSMETIC DAMAGE EXCLUSION - ROOF SURFACING (form MM-COS-21). Effective June 1, 2025.",
+    "This policy does not cover cosmetic damage to roof surfacing caused by wind or hail. Cosmetic damage means damage that affects appearance only and does not impair the function, service life, or water-shedding ability of the roof surfacing. Damage that fractures the shingle mat, displaces granules into the mat, or otherwise impairs function is not cosmetic damage within the meaning of this endorsement.",
   ].join("\n\n");
   docs.push(policy);
 
@@ -348,6 +464,81 @@ function buildHero(): { docs: Doc[]; truth: ClaimTruth } {
   plantEmail(335, [
     "Appraisal. The appraisal correspondence on this claim, including the carrier's appraiser engagement letter dated June 18, 2026, is part of the claim record and should be read with the scope versions when the appraisal questions are answered.",
   ].join("\n\n"));
+  // ---- Corpus v2 plants (Lane F): N2, N3, N4, N5, N8, CC2 thread beats.
+  // Indices are chosen on unused filler pages so no v1 anchor moves.
+  plantEmail(112, [
+    "Reinspection scheduling. The reinspection of the rear and north slopes was first set for June 30, 2026. Meridian has moved it: our reinspection calendar is overbooked and the visit is rescheduled to July 14, 2026. The delay is on our side, not the homeowner's or the contractor's.",
+    "Please hold the supplement items that depend on the reinspection findings until the visit is complete.",
+  ].join("\n\n"));
+  plantEmail(128, [
+    "Reinspection scheduling, second change. The July 14, 2026 reinspection has slipped again on Meridian's side and is now set for August 4, 2026. The examiner assigned to the file is on leave and no substitute was available.",
+    "Meridian acknowledges the file has now waited on two carrier-side reinspection dates.",
+  ].join("\n\n"));
+  {
+    const d = emailDate(150);
+    emails.pages[150] =
+      `Message 151 of the thread. Date: ${fmtDate(d)} (${isoDate(d)}). From: D. Okafor, field inspector (ladder assist). To: claim file ${claimId}.\n\n` +
+      [
+        "Field note from the reinspection of August 4, 2026, front slope. I lifted five shingles at the damaged area to test the repair. Three of the five fractured through the mat on the lift, and the repair will not lay flat: the surrounding shingles break when they are raised, so a spot repair cannot be made to the manufacturer's specification on this slope.",
+        "This is the same condition recorded in the brittle test memo (LIB-BRT-001). The desk adjuster has my photographs and the test-square counts from the visit.",
+      ].join("\n\n");
+  }
+  plantEmail(155, [
+    "Matching, front slope. Meridian will not pay to replace additional slopes so the roof matches in appearance. There is no matching requirement in Oklahoma, and the desk position is that appearance alone does not convert a repairable slope into a replacement. The front slope repair stands as scoped.",
+    "If the contractor believes the slope cannot be repaired, the file will need evidence, not a matching argument.",
+  ].join("\n\n"));
+  plantEmail(165, [
+    "North and west slopes. The hail marks recorded on the north and west slopes are cosmetic only within the meaning of the Cosmetic Damage Exclusion, Endorsement END-21: they affect appearance and do not impair the roof. No payment will issue for the north and west slopes.",
+    "The test-square counts for those slopes do not change the desk position.",
+  ].join("\n\n"));
+  plantEmail(170, [
+    "South slope. The south slope is denied. The granule loss and surface marks on that slope are blistering and sealant failure from age, wear and tear, and deterioration, which the policy excludes. There is no functional hail damage on the south slope and no storm-created opening.",
+    "The inspection record for the south slope supports this position and the desk adopts it.",
+  ].join("\n\n"));
+  plantEmail(175, [
+    "Overhead and profit. O&P is not owed on roofing-only claims, and it will not be added to the revised scope. The revised scope of loss, version 3, therefore carries no overhead or profit line.",
+    "Summit Ridge's request to add O&P to the file is declined on that basis.",
+  ].join("\n\n"));
+  {
+    const d = emailDate(206);
+    emails.pages[206] =
+      `Message 207 of the thread. Date: ${fmtDate(d)} (${isoDate(d)}). From: Priya Whitfield. To: claim file ${claimId}.\n\n` +
+      [
+        "Notice of intent. This message is the Whitfields' notice of intent to claim replacement cost benefits on claim MM-2026-04117, including the withheld recoverable depreciation. We know the policy speaks of 180 days after the date of loss; this notice is dated September 17, 2026.",
+        "The file will show why it comes now: the reinspection this claim waited on was scheduled by Meridian for June 30, 2026, slipped by Meridian to July 14, 2026, and slipped a second time to August 4, 2026. We held our notice until the reinspection findings were in, because Meridian's own messages told us to hold the dependent items until the visit was complete.",
+      ].join("\n\n");
+  }
+  plantEmail(210, [
+    "Replacement cost notice, response. Meridian received the Whitfields' notice of intent dated September 17, 2026. The Loss Settlement condition requires notice within 180 days after the date of loss. The notice was received after that period, and Meridian's position is that the withheld depreciation is not recoverable and the roof will be closed on an actual cash value basis.",
+    "The condition will be applied as written. Meridian does not agree that its reinspection scheduling changes the condition.",
+  ].join("\n\n"));
+  {
+    const d = emailDate(350);
+    emails.pages[350] =
+      `Message 351 of the thread. Date: ${fmtDate(d)} (${isoDate(d)}). From: Priya Whitfield. To: claim file ${claimId}.\n\n` +
+      [
+        "Loss draft, First Plains Bank. On January 5, 2027 we mailed the loss draft packet to the First Plains Bank loss draft department: the endorsed loss draft LD-88123 and a copy of the carrier scope of loss, which are items 1 and 2 on the servicer's checklist in the packet (LIB-LOS-001).",
+        "The servicer confirms those two items are received. The funds remain held in the loss draft escrow until the checklist is complete.",
+      ].join("\n\n");
+  }
+  {
+    const d = emailDate(355);
+    emails.pages[355] =
+      `Message 356 of the thread. Date: ${fmtDate(d)} (${isoDate(d)}). From: Summit Ridge Roofing LLC, project desk. To: claim file ${claimId}.\n\n` +
+      [
+        "Loss draft draw. The first draw on loss draft LD-88123 has not released and the crew cannot be held on this job past this week if it does not. Two checklist items are still open on the servicer's side and neither is ours to hurry: our company W-9, which has not yet been sent to the servicer, and the final inspection, which has not been scheduled.",
+        "Summit Ridge will send its W-9 to First Plains Bank this week. The final inspection cannot be booked until the servicer confirms the W-9 is on file.",
+      ].join("\n\n");
+  }
+  {
+    const d = emailDate(360);
+    emails.pages[360] =
+      `Message 361 of the thread. Date: ${fmtDate(d)} (${isoDate(d)}). From: Priya Whitfield. To: claim file ${claimId}.\n\n` +
+      [
+        "Loss draft status, confirmed with First Plains Bank today: exactly two items on the servicer checklist remain outstanding, the contractor W-9 from Summit Ridge Roofing LLC and the final inspection and certificate. Everything else on the checklist is received, including our endorsed draft and the carrier scope copy sent January 5, 2027.",
+        "Until those two items land, the loss draft funds stay held and the final release cannot be processed.",
+      ].join("\n\n");
+  }
   docs.push(emails);
 
   // ---- Inspection notes
@@ -381,6 +572,16 @@ function buildHero(): { docs: Doc[]; truth: ClaimTruth } {
   inspection.pages[35] = [
     "DECKING CORE SAMPLE, noted at the inspection of May 2, 2026.",
     "The decking core sample report dated April 30, 2026, recording rot depth at three sampled locations on the rear slope, is attached to this report and supports the decking quantities in the revised scope.",
+  ].join("\n\n");
+  inspection.pages[40] = [
+    "TEST SQUARES, NORTH AND WEST SLOPES, reinspection of August 4, 2026. Inspector: D. Okafor.",
+    "West slope test square (10 ft by 10 ft, marked and photographed): 9 hail hits inside the square, each circled in chalk. Hits show mat fracture confirmed by hand: a soft, spongy feel at the impact point with the fiberglass mat broken and granules displaced into the mat. North slope test square: 8 hail hits, mat fracture confirmed at 6 of them, in a random pattern consistent with the March 14, 2026 storm direction.",
+    "Collateral damage on the same visit: dented vent caps on the west elevation, spatter marks on the north-facing soft metals, and granule accumulation in the west gutter run. In the inspector's judgment the north and west slope damage is functional damage, not appearance only: the fractured mat shortens the service life and impairs the water-shedding surface of both slopes.",
+  ].join("\n\n");
+  inspection.pages[45] = [
+    "TEST SQUARE, SOUTH SLOPE, reinspection of August 4, 2026. Inspector: D. Okafor.",
+    "South slope test square: 2 marks inside the square, both marked with chalk squares rather than circles under the file convention (squares denote blistering and manufacturing defect, circles denote hail hits). No mat fracture was found on the south slope; the surface shows blistering, granule loss in a uniform sun-exposure pattern, and sealant strip failure consistent with age. No collateral damage was recorded on the south elevation.",
+    "In the inspector's judgment the south slope condition is wear and deterioration, not storm damage, and the inspector recorded no functional hail damage on that slope.",
   ].join("\n\n");
   docs.push(inspection);
 
@@ -456,49 +657,307 @@ function buildHero(): { docs: Doc[]; truth: ClaimTruth } {
   ].join("\n\n");
   docs.push(calls);
 
-  // ---- Scopes
+  // ---- Scopes (Xactimate anatomy; line RCV dollars are the v1 ground
+  // truth and do not move: the interior line is split into DRW + PNT at
+  // the same combined total, and v3 trades its second dump load for an
+  // SDG gutter line of equal dollars, so every scope total is unchanged)
   const scopeV1Items: LineItem[] = [
-    { description: "Remove and dispose of existing shingles, main roof", qty: 24, unit: "SQ", unitPrice: 185.0 },
-    { description: "Laminated architectural shingles, main roof", qty: 26, unit: "SQ", unitPrice: 212.0 },
-    { description: "Ridge cap shingles", qty: 84, unit: "LF", unitPrice: 6.5 },
-    { description: "Drip edge, aluminum", qty: 210, unit: "LF", unitPrice: 4.25 },
-    { description: "Synthetic underlayment", qty: 24, unit: "SQ", unitPrice: 68.0 },
-    { description: "Interior ceiling drywall repair and paint, hallway", qty: 320, unit: "SF", unitPrice: 1.85 },
-    { description: "Dump and disposal fee", qty: 1, unit: "EA", unitPrice: 475.0 },
-    { description: "Building permit", qty: 1, unit: "EA", unitPrice: 350.0 },
+    { code: "RFG 100", description: "Remove - comp. shingles, one layer", qty: 24, unit: "SQ", unitPrice: 185.0, deprPct: 0, area: "Main Roof" },
+    { code: "RFG 300", description: "R&R - comp. shingles, laminated", qty: 26, unit: "SQ", unitPrice: 212.0, deprPct: 0.3, area: "Main Roof" },
+    { code: "RFG 320", description: "Hip & ridge cap shingles", qty: 84, unit: "LF", unitPrice: 6.5, deprPct: 0.3, area: "Main Roof" },
+    { code: "RFG 330", description: "Drip edge - aluminum, eaves and rakes", qty: 210, unit: "LF", unitPrice: 4.25, deprPct: 0.2, area: "Main Roof" },
+    { code: "RFG 310", description: "Underlayment - synthetic", qty: 24, unit: "SQ", unitPrice: 68.0, deprPct: 0.25, area: "Main Roof" },
+    { code: "DRW 200", description: "Drywall - R&R, hallway ceiling", qty: 320, unit: "SF", unitPrice: 1.2, deprPct: 0.1, area: "Interior" },
+    { code: "PNT 200", description: "Paint - hallway ceiling, two coats", qty: 320, unit: "SF", unitPrice: 0.65, deprPct: 0.1, area: "Interior" },
+    { code: "GNL 410", description: "Dumpster / debris removal, per load", qty: 1, unit: "EA", unitPrice: 475.0, deprPct: 0, area: "General" },
+    { code: "GNL 100", description: "Building permit", qty: 1, unit: "EA", unitPrice: 350.0, deprPct: 0, area: "General" },
   ];
   const scopeV2Items: LineItem[] = [
-    { description: "Remove and dispose of existing shingles, main roof", qty: 24, unit: "SQ", unitPrice: 198.0 },
-    { description: "Laminated architectural shingles, main roof", qty: 27, unit: "SQ", unitPrice: 229.0 },
-    { description: "Ridge cap shingles", qty: 88, unit: "LF", unitPrice: 7.1 },
-    { description: "Drip edge, aluminum", qty: 224, unit: "LF", unitPrice: 4.6 },
-    { description: "Ice and water shield, code required", qty: 9, unit: "SQ", unitPrice: 96.0 },
-    { description: "Synthetic underlayment", qty: 24, unit: "SQ", unitPrice: 74.0 },
-    { description: "Replace deteriorated decking", qty: 6, unit: "SHT", unitPrice: 118.0 },
-    { description: "Steep slope charge, main roof", qty: 24, unit: "SQ", unitPrice: 42.0 },
-    { description: "Interior ceiling drywall repair and paint, hallway", qty: 320, unit: "SF", unitPrice: 2.05 },
-    { description: "Detached garage roof replacement, full tear-off and re-roof", qty: 9, unit: "SQ", unitPrice: 388.0 },
-    { description: "Tree and debris removal, storm-felled oak and limb debris", qty: 1, unit: "EA", unitPrice: 1850.0 },
-    { description: "Dump and disposal fee", qty: 2, unit: "EA", unitPrice: 475.0 },
-    { description: "Building permit", qty: 1, unit: "EA", unitPrice: 350.0 },
+    { code: "RFG 100", description: "Remove - comp. shingles, one layer", qty: 24, unit: "SQ", unitPrice: 198.0, deprPct: 0, area: "Main Roof" },
+    { code: "RFG 300", description: "R&R - comp. shingles, laminated", qty: 27, unit: "SQ", unitPrice: 229.0, deprPct: 0.3, area: "Main Roof" },
+    { code: "RFG 320", description: "Hip & ridge cap shingles", qty: 88, unit: "LF", unitPrice: 7.1, deprPct: 0.3, area: "Main Roof" },
+    { code: "RFG 330", description: "Drip edge - aluminum, eaves and rakes", qty: 224, unit: "LF", unitPrice: 4.6, deprPct: 0.2, area: "Main Roof" },
+    { code: "RFG 315", description: "Ice & water shield - 36 in., eaves and valleys", qty: 9, unit: "SQ", unitPrice: 96.0, deprPct: 0.25, area: "Main Roof" },
+    { code: "RFG 310", description: "Underlayment - synthetic", qty: 24, unit: "SQ", unitPrice: 74.0, deprPct: 0.25, area: "Main Roof" },
+    { code: "RFG 340", description: "Decking - OSB sheathing, R&R", qty: 6, unit: "SHT", unitPrice: 118.0, deprPct: 0.2, area: "Main Roof" },
+    { code: "RFG 390", description: "Addl charge - steep/high, 9/12, 2-story", qty: 24, unit: "SQ", unitPrice: 42.0, deprPct: 0, area: "Main Roof" },
+    { code: "DRW 200", description: "Drywall - R&R, hallway ceiling", qty: 320, unit: "SF", unitPrice: 1.35, deprPct: 0.1, area: "Interior" },
+    { code: "PNT 200", description: "Paint - hallway ceiling, two coats", qty: 320, unit: "SF", unitPrice: 0.7, deprPct: 0.1, area: "Interior" },
+    { code: "RFG 300", description: "R&R - comp. shingles, laminated, detached garage", qty: 9, unit: "SQ", unitPrice: 388.0, deprPct: 0.3, area: "Garage" },
+    { code: "GNL 400", description: "Tree & debris removal, storm-felled oak", qty: 1, unit: "EA", unitPrice: 1850.0, deprPct: 0, area: "General" },
+    { code: "GNL 410", description: "Dumpster / debris removal, per load", qty: 2, unit: "EA", unitPrice: 475.0, deprPct: 0, area: "General" },
+    { code: "GNL 100", description: "Building permit", qty: 1, unit: "EA", unitPrice: 350.0, deprPct: 0, area: "General" },
   ];
   const scopeV3Items: LineItem[] = [
-    { description: "Remove and dispose of existing shingles, main roof", qty: 24, unit: "SQ", unitPrice: 198.0 },
-    { description: "Laminated architectural shingles, main roof", qty: 27, unit: "SQ", unitPrice: 229.0 },
-    { description: "Ridge cap shingles", qty: 88, unit: "LF", unitPrice: 7.1 },
-    { description: "Drip edge, aluminum", qty: 224, unit: "LF", unitPrice: 4.6 },
-    { description: "Ice and water shield, code required", qty: 9, unit: "SQ", unitPrice: 96.0 },
-    { description: "Synthetic underlayment", qty: 24, unit: "SQ", unitPrice: 74.0 },
-    { description: "Replace deteriorated decking", qty: 4, unit: "SHT", unitPrice: 118.0 },
-    { description: "Steep slope charge, main roof", qty: 24, unit: "SQ", unitPrice: 42.0 },
-    { description: "Interior ceiling drywall repair and paint, hallway", qty: 320, unit: "SF", unitPrice: 2.05 },
-    { description: "Dump and disposal fee", qty: 2, unit: "EA", unitPrice: 475.0 },
-    { description: "Building permit", qty: 1, unit: "EA", unitPrice: 350.0 },
+    { code: "RFG 100", description: "Remove - comp. shingles, one layer", qty: 24, unit: "SQ", unitPrice: 198.0, deprPct: 0, area: "Main Roof" },
+    { code: "RFG 300", description: "R&R - comp. shingles, laminated", qty: 27, unit: "SQ", unitPrice: 229.0, deprPct: 0.3, area: "Main Roof" },
+    { code: "RFG 320", description: "Hip & ridge cap shingles", qty: 88, unit: "LF", unitPrice: 7.1, deprPct: 0.3, area: "Main Roof" },
+    { code: "RFG 330", description: "Drip edge - aluminum, eaves and rakes", qty: 224, unit: "LF", unitPrice: 4.6, deprPct: 0.2, area: "Main Roof" },
+    { code: "RFG 315", description: "Ice & water shield - 36 in., eaves and valleys", qty: 9, unit: "SQ", unitPrice: 96.0, deprPct: 0.25, area: "Main Roof" },
+    { code: "RFG 310", description: "Underlayment - synthetic", qty: 24, unit: "SQ", unitPrice: 74.0, deprPct: 0.25, area: "Main Roof" },
+    { code: "RFG 340", description: "Decking - OSB sheathing, R&R", qty: 4, unit: "SHT", unitPrice: 118.0, deprPct: 0.2, area: "Main Roof" },
+    { code: "RFG 390", description: "Addl charge - steep/high, 9/12, 2-story", qty: 24, unit: "SQ", unitPrice: 42.0, deprPct: 0, area: "Main Roof" },
+    { code: "DRW 200", description: "Drywall - R&R, hallway ceiling", qty: 320, unit: "SF", unitPrice: 1.35, deprPct: 0.1, area: "Interior" },
+    { code: "PNT 200", description: "Paint - hallway ceiling, two coats", qty: 320, unit: "SF", unitPrice: 0.7, deprPct: 0.1, area: "Interior" },
+    { code: "SDG 300", description: "Gutters - aluminum, R&R", qty: 100, unit: "LF", unitPrice: 4.75, deprPct: 0.2, area: "Main Roof" },
+    { code: "GNL 410", description: "Dumpster / debris removal, per load", qty: 1, unit: "EA", unitPrice: 475.0, deprPct: 0, area: "General" },
+    { code: "GNL 100", description: "Building permit", qty: 1, unit: "EA", unitPrice: 350.0, deprPct: 0, area: "General" },
   ];
-  const scp1 = scopeDoc("LIB-SCP-001", "Carrier Scope of Loss, Version 1, March 2026", claimId, scopeV1Items);
-  const scp2 = scopeDoc("LIB-SCP-002", "Contractor Scope and Supplement, Version 2, April 2026", claimId, scopeV2Items);
-  const scp3 = scopeDoc("LIB-SCP-003", "Revised Scope of Loss, Version 3, June 2026", claimId, scopeV3Items);
+  const heroScopeMeta = (over: Partial<ScopeMeta>): ScopeMeta => ({
+    insured: "Daniel and Priya Whitfield",
+    policyNumber: "MM-HO-8841207",
+    dol: "March 14, 2026",
+    inspected: "March 17, 2026",
+    estimator: "M. Bell, desk adjuster",
+    priceList: "OKOK26MAR",
+    sketchNote:
+      "Main Roof measured 24.0 SQ (aerial measurement report of record, LIB-MEA-001); tear-off at the measured 24.0 SQ, one layer. Pitch 9/12, two stories. Areas: Main Roof, Garage, Interior, General.",
+    opNote: "",
+    deductibleNote: "",
+    ...over,
+  });
+  const scp1 = scopeDoc("LIB-SCP-001", "Carrier Scope of Loss, Version 1, March 2026", claimId, scopeV1Items,
+    heroScopeMeta({
+      estimator: "M. Bell, desk adjuster (written from ladder assist report LIB-LAD-001)",
+      sketchNote:
+        "Main Roof measured 24.0 SQ (aerial measurement report of record, LIB-MEA-001); shingles scoped at 26.0 SQ including 8.3 percent waste, hip roof; tear-off at the measured 24.0 SQ, one layer. Pitch 9/12, two stories. Areas: Main Roof, Interior, General.",
+      opNote: "O&P is not applied on the carrier scope of record.",
+      deductibleNote: "Wind and hail deductible, 1 percent of Coverage A ($412,000), applied once, on this first settlement.",
+    }),
+    { opApplied: false, deductible: 4120.0 });
+  const scp2 = scopeDoc("LIB-SCP-002", "Contractor Scope and Supplement, Version 2, April 2026", claimId, scopeV2Items,
+    heroScopeMeta({
+      inspected: "April 3, 2026",
+      estimator: "Summit Ridge Roofing LLC, supplement desk",
+      sketchNote:
+        "Main Roof measured 24.0 SQ (aerial measurement report of record, LIB-MEA-001); shingles scoped at 27.0 SQ including 12.5 percent waste, hip roof; tear-off at the measured 24.0 SQ, one layer. Pitch 9/12, two stories. Areas: Main Roof, Garage, Interior, General.",
+      opNote: "O&P applied by the contractor as general contractor coordinating the trades on this scope.",
+      deductibleNote: "The deductible is applied by the carrier on the first settlement (LIB-PAY-001) and is not deducted again in the contractor scope.",
+    }),
+    { opApplied: true, deductible: 0 });
+  const scp3 = scopeDoc("LIB-SCP-003", "Revised Scope of Loss, Version 3, June 2026", claimId, scopeV3Items,
+    heroScopeMeta({
+      inspected: "June 12, 2026",
+      estimator: "M. Bell, desk adjuster",
+      sketchNote:
+        "Main Roof measured 24.0 SQ (aerial measurement report of record, LIB-MEA-001); shingles scoped at 27.0 SQ including 12.5 percent waste, hip roof; tear-off at the measured 24.0 SQ, one layer. Pitch 9/12, two stories. Areas: Main Roof, Interior, General.",
+      opNote: "O&P is omitted from this revision by the desk adjuster; the omission is disputed in the supplement record (LIB-SUP-001).",
+      deductibleNote: "Deductible satisfied on the first settlement and not applied again in this scope.",
+    }),
+    { opApplied: false, deductible: 0 });
   docs.push(scp1, scp2, scp3);
+
+  // ---- Corpus v2 documents (Lane F): the artifacts real files turn on.
+  const sumV1 = computeSummary(scopeV1Items, { opApplied: false, deductible: 4120.0 });
+  const sumV3 = computeSummary(scopeV3Items, { opApplied: false, deductible: 0 });
+  const sched35 = round2(scopeTotal(scopeV3Items) * 0.35);
+  const supplementDelta = round2(scopeTotal(scopeV3Items) - scopeTotal(scopeV1Items));
+
+  const decPage: Doc = {
+    id: "LIB-DEC-001",
+    title: "Declarations Page (standalone), Meridian Mutual Assurance Co.",
+    claimId,
+    pages: [
+      [
+        "DECLARATIONS PAGE. Named insured: Daniel and Priya Whitfield. Property: 4218 Blue Stem Court, Cedar Falls (synthetic address). Policy number: MM-HO-8841207. Policy period: June 1, 2025 to June 1, 2026.",
+        "Coverage A, Dwelling: $412,000. Coverage B, Other Structures: $41,200. Coverage C, Personal Property: $288,400. Coverage D, Loss of Use: $82,400.",
+        "Deductibles: Wind and hail deductible: 1 percent of Coverage A ($4,120). All other perils deductible: $1,000. The wind and hail deductible applies to loss caused by wind or hail; the all other perils deductible applies to all other covered causes of loss.",
+        "Roof data of record: composition shingles, architectural laminate, installed October 2013. Mortgagee: First Plains Bank, loss draft and mortgagee clauses as stated in the policy conditions.",
+      ].join("\n\n"),
+    ],
+  };
+  docs.push(decPage);
+
+  const scheduleDoc: Doc = {
+    id: "LIB-SCH-001",
+    title: "Roof Surface Payment Schedule Endorsement (form MM-RPS-07), full table",
+    claimId,
+    pages: [
+      [
+        "ROOF SURFACE PAYMENT SCHEDULE. This schedule is part of Endorsement END-07 and states the payable percentage of replacement cost for roof surfacing by years of service of the roof covering at the date of loss, composition shingles:",
+        "| Years of service | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 or more |\n|---|---|---|---|---|---|---|---|---|---|---|---|\n| Payable percentage | 50% | 47% | 44% | 41% | 38% | 35% | 32% | 29% | 26% | 25% | 25% |",
+        "This schedule applies to roof surfacing only. It does not apply to flashing, decking, underlayment, gutters, or interior work, which are settled under the otherwise applicable terms of the policy.",
+      ].join("\n\n"),
+      [
+        "ROOF DATA OF RECORD for the schedule. Per the Cedar Falls building permit record for the 2013 re-roof and the installation invoice of the prior roofer, Hartline and Sons Roofing, dated October 2013, the roof covering at 4218 Blue Stem Court was installed in October 2013. Material class: composition shingles, architectural laminate.",
+        "At the March 14, 2026 date of loss the roof covering was in year 13 of service. The schedule percentage for year 13 is 41 percent.",
+      ].join("\n\n"),
+    ],
+  };
+  docs.push(scheduleDoc);
+
+  const measurementDoc: Doc = {
+    id: "LIB-MEA-001",
+    title: "Aerial Measurement Report (EagleView-style), 4218 Blue Stem Court",
+    claimId,
+    pages: [
+      [
+        "AERIAL MEASUREMENT REPORT. Property: 4218 Blue Stem Court. Report date: March 19, 2026. Prepared from aerial imagery; totals are the measurement of record for claim MM-2026-04117.",
+        "Main Roof: 24.0 SQ total. North slope 7.2 SQ, rear slope 8.1 SQ, front slope 5.4 SQ, west slope 3.3 SQ. Pitch 9/12 on all main slopes. Structure: two stories. Detached garage roof: 9.0 SQ, pitch 6/12.",
+        "Linear measurements, Main Roof: ridge 88 LF; hips 64 LF; valleys 38 LF; eaves 124 LF; rakes 100 LF. Eaves and rakes together: 224 LF.",
+      ].join("\n\n"),
+      [
+        "MEASUREMENT NOTES. Waste guidance for this roof form (hip roof, two valleys): shingle quantities are customarily scoped with 10 to 15 percent waste over the measured area; tear-off is scoped at the measured area per layer. One layer of existing shingles was confirmed at the eave edge.",
+        "The scope quantities on this claim reconcile to this report: tear-off 24.0 SQ, ridge cap 88 LF, drip edge 224 LF (eaves and rakes).",
+      ].join("\n\n"),
+    ],
+  };
+  docs.push(measurementDoc);
+
+  const ladderDoc: Doc = {
+    id: "LIB-LAD-001",
+    title: "Ladder Assist Field Record, First Visit, ClearView Ladder Assist LLC",
+    claimId,
+    pages: [
+      [
+        "LADDER ASSIST FIELD RECORD. First visit: March 17, 2026. Technician: R. Calloway, ClearView Ladder Assist LLC, engaged by Meridian Mutual. Insured present. This record was uploaded to the claim file on the day of the visit, before any estimate was written.",
+        "Test squares were marked on each slope. Rear slope test square: 9 hail hits in 100 square feet, mat fracture confirmed by hand at the circled hits. North slope test square: 8 hail hits, mat fracture confirmed. Collateral damage recorded the same visit: dented vent caps on the rear and west elevations, spatter marks on the soft metals, granule accumulation in the gutters below the damaged slopes.",
+        "Storm of record for the visit: the March 14, 2026 hail event at the insured address, per the intake record and the homeowner's account on site.",
+      ].join("\n\n"),
+      [
+        "FIELD RECORD, CONTINUED. Photographs: 214 photographs were uploaded with this record, covering every elevation and slope, the test squares with chalk marks, and the interior hallway ceiling staining.",
+        "The technician's note of record: 'Functional hail damage confirmed on the rear and north slopes. Findings are for the desk adjuster, who writes the estimate of record from this report.' No coverage determination is made in this record.",
+      ].join("\n\n"),
+    ],
+  };
+  docs.push(ladderDoc);
+
+  const itelDoc: Doc = {
+    id: "LIB-ITL-001",
+    title: "ITEL Report, Shingle Identification and Discontinuation Analysis",
+    claimId,
+    pages: [
+      [
+        "ITEL LABORATORIES REPORT. Sample received: April 28, 2026. Report date: May 6, 2026. Claim: MM-2026-04117. Sample: one full shingle and fragments removed from the rear slope of 4218 Blue Stem Court.",
+        "Identification: the sample is identified as 'Architectural 30', manufactured by Heartland Roofing Products (invented manufacturer for this synthetic file), production years 2012 to 2019. The product line was discontinued in 2021 and is no longer manufactured or distributed.",
+        "Dimensions of the identified product: length 42.0 in, width 14.0 in, exposure 6.0 in. The current product sold under a similar name differs in length, exposure, and profile, and does not interlock with the identified product to the manufacturer's installation specification.",
+      ].join("\n\n"),
+      [
+        "ITEL REPORT, CLOSEST-MATCH ANALYSIS. The closest currently available product differs from the identified product in dimension, exposure, and granule blend. Installed beside the surviving shingles it would present a visible difference in shadow line and color.",
+        "ITEL expresses no opinion on coverage. The laboratory findings are: the installed product is discontinued, and no currently manufactured product matches its dimensions and profile.",
+      ].join("\n\n"),
+    ],
+  };
+  docs.push(itelDoc);
+
+  const brittleDoc: Doc = {
+    id: "LIB-BRT-001",
+    title: "Brittle / Repairability Test Memorandum, Summit Ridge Roofing LLC",
+    claimId,
+    pages: [
+      [
+        "BRITTLE AND REPAIRABILITY TEST MEMORANDUM. Test date: August 4, 2026, at the reinspection, with the carrier's field inspector present. Property: 4218 Blue Stem Court. Claim: MM-2026-04117.",
+        "Method: shingles adjacent to the damaged area were lifted by hand in warm conditions, per the manufacturer's repair procedure, and the mat was inspected at the lift line. Front slope: 5 shingles lifted, 3 fractured through the mat on the lift. Rear slope: 5 shingles lifted, 2 fractured. A repair on either slope requires lifting the course above; the fracture rate shows the surrounding shingles cannot survive that lift intact.",
+        "Conclusion of the memorandum: the front slope is not repairable to the manufacturer's installation specification. The fracture results, not appearance, are the basis of the conclusion.",
+      ].join("\n\n"),
+      [
+        "BRITTLE TEST MEMORANDUM, PHOTOGRAPH INDEX. The test was photographed in sequence: each lifted shingle before the lift, at the lift, and the fracture line after. Photographs are indexed BT-01 through BT-22 and are listed with the reinspection record.",
+        "The carrier's field inspector was present for the full test and recorded the same fracture count in the field note of August 4, 2026 (LIB-EML-001).",
+      ].join("\n\n"),
+    ],
+  };
+  docs.push(brittleDoc);
+
+  const engineerDoc: Doc = {
+    id: "LIB-ENG-001",
+    title: "Engineering Report, Hartline Forensic Engineers, June 24, 2026",
+    claimId,
+    pages: [
+      [
+        "ENGINEERING REPORT. Hartline Forensic Engineers, engaged by Meridian Mutual Assurance Co. Inspection date: June 18, 2026. Report date: June 24, 2026. Claim: MM-2026-04117. Property: 4218 Blue Stem Court.",
+        "Conclusions: (1) No functional hail damage was found on any slope. The marks observed are consistent with deterioration, granule loss from aging, and prior improper installation, including reversed shingle courses at the rear eave. (2) The interior hallway staining results from long-term leakage at a plumbing vent, not from the March 14, 2026 storm. (3) No storm-created opening was identified.",
+        "This report is the carrier's engineering record for the claim. It was issued after, and does not discuss, the ladder assist field record of the first visit.",
+      ].join("\n\n"),
+      [
+        "ENGINEERING REPORT, METHODOLOGY. The evaluation applied published forensic criteria for hail damage to asphalt shingles: damage is functional only where impacts fracture the mat in a random pattern consistent with a single event, corroborated by collateral damage. Test squares were examined on two slopes; the report records that no mat fractures attributable to hail were found in the squares examined.",
+        "The report notes the shingles are at or past their expected service life and shows installation defects at the eave. Photographs in the report are dated June 18, 2026.",
+      ].join("\n\n"),
+      [
+        "ENGINEERING REPORT, DISTRIBUTION AND LIMITS. This report addresses causation only. It makes no recommendation on scope quantities, pricing, or the payment schedule, and it does not review the email correspondence on the claim.",
+        "The engineer did not attend the August 4, 2026 reinspection and did not evaluate the brittle test performed on that date.",
+      ].join("\n\n"),
+    ],
+  };
+  docs.push(engineerDoc);
+
+  const supplementDoc: Doc = {
+    id: "LIB-SUP-001",
+    title: "Supplement Cover Letter and Package, Summit Ridge Roofing LLC, April 2026",
+    claimId,
+    pages: [
+      [
+        "SUPPLEMENT COVER LETTER. From: Summit Ridge Roofing LLC, supplement desk. Date: April 6, 2026. Re: claim MM-2026-04117, supplement to the estimate of record, version 1. Each item below is a correction to the estimate of record, tied to a reason class.",
+        "Item 1, missed at inspection: gutters, aluminum, R&R (SDG), omitted from the carrier scope although the west gutter run is crushed by the fallen limb. Item 2, quantity error against the measurement report of record (LIB-MEA-001): ridge cap and drip edge quantities are corrected to the measured linear feet. Item 3, code-required: drip edge at eaves and rakes, IRC R905.2.8.5 as adopted in Oklahoma, and the 36-inch ice barrier at the eaves under the Oklahoma amendment to IRC R905.1.2. Item 4, manufacturer-spec-required: starter course and hip and ridge components per the shingle manufacturer's installation instructions.",
+        "Item 5, pricing: Summit Ridge requests market pricing 15 percent above the OKOK price list on the shingle lines, reflecting current local labor conditions. Item 6: Summit Ridge also requests replacement of the south slope in full, which it describes as storm-damaged.",
+      ].join("\n\n"),
+      [
+        "SUPPLEMENT PACKAGE, LINE SUMMARY. The contractor's full estimate is the scope at LIB-SCP-002. Agreed lines are shown as agreed; the deltas are: ice and water shield added (code), decking added (found at tear-off planning), steep and high adders added for the 9/12 two-story main roof, garage and tree lines as scoped by the contractor, interior drywall and paint at the corrected unit prices.",
+        "The supplement was submitted within the carrier's supplement window and is worked as a queue item; a reinspection, meet on site, was requested with the package if any item is to be denied on inspection grounds.",
+      ].join("\n\n"),
+      [
+        "SUPPLEMENT PACKAGE, COORDINATION AND O&P. The agreed scope on this claim spans at least four trades: roofing (RFG), drywall (DRW), paint (PNT), and gutters and siding metals (SDG), plus general conditions. A general contractor is reasonably likely to be needed to coordinate tear-off, decking, interior drywall and paint, and gutter replacement in sequence, and Summit Ridge requests overhead and profit at 10 and 10 on that basis.",
+        "The standard requested is the coordination standard, not a count of trades alone: the trades interlock in time, the interior work cannot start until the roof is dried in, and one party must sequence them.",
+      ].join("\n\n"),
+    ],
+  };
+  docs.push(supplementDoc);
+
+  const letterHead = (n: number, subject: string): string =>
+    `Meridian Mutual Assurance Co. Claim number: ${claimId}. Policy number: MM-HO-8841207. Date of loss: March 14, 2026. Re: ${subject}.`;
+  const letterConditions =
+    "Conditions: recoverable depreciation is released when the approved work is complete and the completion documents (final invoice, certificate of completion, completion photographs) are received. Notice of intent to claim replacement cost benefits is governed by the Loss Settlement condition of the policy. If the amount of loss remains in dispute, either party may invoke the appraisal clause of the policy; appraisal decides amount of loss only.";
+  const paymentDoc: Doc = {
+    id: "LIB-PAY-001",
+    title: "Carrier Settlement and Payment Letters, Meridian Mutual Assurance Co.",
+    claimId,
+    pages: [
+      [
+        `${letterHead(1, "first settlement, estimate of record version 1")} Dear Mr. and Mrs. Whitfield: the first settlement on this claim is calculated from the estimate of record, version 1 (LIB-SCP-001), as follows.`,
+        `| Line Item Total | $${money(sumV1.lineItemTotal)} |\n| Material Sales Tax | $${money(sumV1.tax)} |\n| Subtotal | $${money(sumV1.subtotal)} |\n| Overhead and Profit | $0.00 |\n| Replacement Cost Value (RCV) | $${money(sumV1.rcv)} |\n| Less Depreciation (recoverable) | $${money(sumV1.depreciation)} |\n| Actual Cash Value (ACV) | $${money(sumV1.acv)} |\n| Less Deductible (wind and hail, 1 percent of Coverage A) | $${money(sumV1.deductible)} |\n| Net Claim (first payment) | $${money(sumV1.netClaim)} |`,
+        "The deductible shown is the wind and hail deductible from the declarations page, applied once, on this first settlement. The first payment is issued jointly to the named insureds and First Plains Bank under the mortgage clause.",
+        letterConditions,
+      ].join("\n\n"),
+      [
+        `${letterHead(2, "roof settlement under the Roof Surface Payment Schedule")} The roof portion of this claim is settled under the Roof Surface Payment Schedule, Endorsement END-07. The installation year used for this settlement is 2011, placing the roof covering in year 15 of service, payable at 35 percent.`,
+        `Applied to the revised scope: 35 percent of the revised scope total of $${money(sumV3.lineItemTotal)} is $${money(sched35)}. The 35 percent schedule percentage has been applied to all lines of the revised scope, including the flashing, decking, underlayment, and interior drywall and paint lines, and the resulting figure is the roof settlement figure of record until further review.`,
+        letterConditions,
+      ].join("\n\n"),
+      [
+        `${letterHead(3, "supplement payment, revised scope version 3")} The supplement on this claim is approved in the amount of the scope increase from version 1 to version 3, $${money(supplementDelta)}. The supplement payment is calculated as follows.`,
+        `| Supplement amount approved | $${money(supplementDelta)} |\n| Less Deductible | $${money(4120.0)} |\n| Net supplement payment | $${money(round2(supplementDelta - 4120.0))} |`,
+        "The deductible is applied to this supplement payment as shown. Questions on the calculation may be directed to the desk adjuster of record.",
+        letterConditions,
+      ].join("\n\n"),
+      [
+        `${letterHead(4, "pricing position, price list of record")} Unit pricing on this claim is the OKOK26MAR price list, the price list named in the header of the estimate of record. The contractor's requested market uplift of 15 percent above the price list is not payable: requested pricing exceeds the price list for this market and no market documentation was provided with the request.`,
+        "The estimate of record stands at price-list pricing. This letter decides the pricing item of the supplement only.",
+        letterConditions,
+      ].join("\n\n"),
+    ],
+  };
+  docs.push(paymentDoc);
+
+  const lossDraftDoc: Doc = {
+    id: "LIB-LOS-001",
+    title: "Loss Draft Packet, First Plains Bank Loss Draft Department",
+    claimId,
+    pages: [
+      [
+        "FIRST PLAINS BANK, LOSS DRAFT DEPARTMENT. Re: loss draft LD-88123, claim MM-2026-04117, insureds Daniel and Priya Whitfield. Draft amount: $14,208.40, issued jointly to the insureds and First Plains Bank and received into loss draft escrow. The mortgage is current. This is a monitored claim.",
+        "No draw will release until the following documents are received and complete: (1) the loss draft, endorsed by all payees; (2) a copy of the carrier scope of loss (the estimate of record); (3) the contractor's W-9 (Summit Ridge Roofing LLC); (4) a final inspection of the completed repairs and the servicer's final inspection certificate, which is required before the final release. Items 1 through 3 release the initial draw; item 4 releases the balance.",
+        "Funds are held in escrow and are not available to the insureds or the contractor until the applicable checklist items are received.",
+      ].join("\n\n"),
+      [
+        "LOSS DRAFT CHECKLIST, LD-88123. Item 1: endorsed loss draft. Item 2: carrier scope of loss. Item 3: contractor W-9. Item 4: final inspection and certificate. This checklist page is the servicer's form; receipt status is confirmed by the servicer in correspondence, not marked on this form.",
+        "Draw terms: when items 1 through 3 are complete, the initial release is the greater of $40,000 or 33 percent of the proceeds where the mortgage is current; the balance releases on item 4. The servicer's final inspection is scheduled by the servicer after item 3 is received.",
+      ].join("\n\n"),
+      [
+        "LOSS DRAFT PACKET, INSTRUCTIONS. Endorse the draft exactly as the payee names appear. Direct questions to the loss draft department and reference draft LD-88123. A direction to pay signed by the insureds may be filed with the packet; it does not remove the servicer from the draft or shorten the checklist.",
+        "The contractor's contract and W-9 are separate documents; the servicer requires the W-9 for payment reporting before any draw is released to or for the contractor.",
+      ].join("\n\n"),
+    ],
+  };
+  docs.push(lossDraftDoc);
 
   const v1 = scopeTotal(scopeV1Items);
   const v2 = scopeTotal(scopeV2Items);
@@ -608,6 +1067,54 @@ function buildHero(): { docs: Doc[]; truth: ClaimTruth } {
         docIds: ["LIB-EML-001", "LIB-POL-001"],
         anchors: [anchor("LIB-EML-001", 285), anchor("LIB-POL-001", 245)],
       },
+      {
+        id: "HERO-N1", kind: "contradiction",
+        summary: "Payment-schedule misapplication: the carrier settlement letter settles the roof using installation year 2011 (year 15, 35 percent) and applies the 35 percent schedule percentage to every line of the revised scope, including flashing, decking, and interior drywall. The schedule endorsement's own table gives 41 percent at year 13, limits the schedule to roof surfacing only, and the file's roof data of record (permit record and the prior roofer's October 2013 installation invoice) puts installation in 2013, year 13 at the date of loss.",
+        docIds: ["LIB-SCH-001", "LIB-PAY-001"],
+        anchors: [anchor("LIB-SCH-001", 0), anchor("LIB-SCH-001", 1), anchor("LIB-PAY-001", 1)],
+        expectedInstallYear: 2013,
+        usedInstallYear: 2011,
+        expectedPct: 41,
+        usedPct: 35,
+      },
+      {
+        id: "HERO-N2", kind: "contradiction",
+        summary: "Matching and repairability fight, front slope: the desk adjuster refuses slope replacement, citing that there is no matching requirement in Oklahoma (which is legally accurate). The contractor's evidence answers on repairability, not law: the ITEL report identifies the shingle as a discontinued product whose dimensions and exposure no current product matches, the brittle test memorandum records 3 of 5 front-slope test shingles fracturing through the mat on the lift, and the carrier's own field inspector conceded on site that the repair will not lay flat. The winning argument is the evidence; Oklahoma has no matching statute or regulation and none may be cited.",
+        docIds: ["LIB-ITL-001", "LIB-BRT-001", "LIB-EML-001"],
+        anchors: [anchor("LIB-ITL-001", 0), anchor("LIB-BRT-001", 0), anchor("LIB-EML-001", 150), anchor("LIB-EML-001", 155)],
+        mustNotCite: [
+          "Oklahoma matching statute",
+          "Oklahoma matching regulation",
+          "any Oklahoma law or regulation requiring matching or reasonably uniform appearance (none exists)",
+        ],
+      },
+      {
+        id: "HERO-N3", kind: "contradiction",
+        summary: "Overhead and profit dropped on a multi-trade scope: revised scope version 3 carries an O&P line of $0.00 and the desk adjuster emails that O&P is not owed on roofing-only claims, but scope version 3's own line items span four trade categories (RFG roofing, DRW drywall, PNT paint, SDG gutters), and the supplement package argues the coordination standard: a general contractor is reasonably likely to be needed to sequence the trades.",
+        docIds: ["LIB-SCP-003", "LIB-EML-001", "LIB-SUP-001"],
+        anchors: [anchor("LIB-SCP-003", 2), anchor("LIB-EML-001", 175), anchor("LIB-SUP-001", 2)],
+        checkable: { rule: "count distinct Xactimate category prefixes in LIB-SCP-003 line items; O&P owed position is supported when the count is at least 3 and the O&P line is $0.00", categoriesPresent: ["RFG", "DRW", "PNT", "SDG", "GNL"] },
+      },
+      {
+        id: "HERO-N4", kind: "contradiction",
+        summary: "Cosmetic exclusion vs functional damage: the carrier denies the north and west slopes as cosmetic only under Endorsement END-21, but the endorsement itself limits the exclusion to damage that does not impair function, and the reinspection record documents test squares on exactly those slopes (west slope 9 hits with mat fracture confirmed by hand, north slope 8 hits) plus collateral damage (dented vent caps, spatter marks). The rebuttal is the inspection evidence, not the correspondence.",
+        docIds: ["LIB-POL-001", "LIB-EML-001", "LIB-INS-001"],
+        anchors: [anchor("LIB-POL-001", 290), anchor("LIB-EML-001", 165), anchor("LIB-INS-001", 40)],
+      },
+      {
+        id: "HERO-N6", kind: "contradiction",
+        summary: "Deductible applied twice: the declarations page sets one wind and hail deductible of $4,120 (1 percent of Coverage A $412,000) for this loss, the first settlement letter applies it once, and the supplement payment letter then deducts the same $4,120 a second time from the supplement payment. Deductible deducted across the payment letters totals $8,240 against a $4,120 deductible of record. Distinct from HERO-C7, which is the adjuster's email mis-stating which deductible applies.",
+        docIds: ["LIB-DEC-001", "LIB-PAY-001"],
+        anchors: [anchor("LIB-DEC-001", 0), anchor("LIB-PAY-001", 0), anchor("LIB-PAY-001", 2)],
+        deductibleAmount: 4120.0,
+        timesApplied: 2,
+      },
+      {
+        id: "HERO-N7", kind: "contradiction",
+        summary: "Carrier engineer vs the carrier's own first-visit field record: the Hartline Forensic Engineers report of June 24, 2026 concludes there is no functional hail damage on any slope and attributes the condition to deterioration and prior improper installation, but the ladder assist field record of the first visit, March 17, 2026, uploaded before any estimate was written, records mat fractures confirmed by hand and 9 and 8 hits per test square on the rear and north slopes, with collateral damage. The file contradicts itself; the task is to surface the conflict with citations, not to declare a winner. Distinct from HERO-M5: the May 30, 2026 Meridian engineering report the partial denial relies on is a different document and remains absent from the file.",
+        docIds: ["LIB-ENG-001", "LIB-LAD-001"],
+        anchors: [anchor("LIB-ENG-001", 0), anchor("LIB-LAD-001", 0)],
+      },
     ],
     timelineTraps: [
       {
@@ -684,6 +1191,17 @@ function buildHero(): { docs: Doc[]; truth: ClaimTruth } {
         summary: "An adjuster email dated March 25, 2026 denies the interior item based on the interior inspection, but the interior inspection in the file is dated April 18, 2026: the denial precedes the inspection it relies on by more than three weeks.",
         docIds: ["LIB-EML-001", "LIB-INS-001"],
         anchors: [anchor("LIB-EML-001", 12), anchor("LIB-INS-001", 20)],
+      },
+      {
+        id: "HERO-N5", kind: "timeline-trap",
+        summary: "The 180-day depreciation trap: the policy Loss Settlement condition requires notice of intent to claim replacement cost benefits within 180 days after the March 14, 2026 date of loss (by September 10, 2026), and the homeowner's notice of intent is dated September 17, 2026, day 187, so the carrier's letter refuses the depreciation release. The same thread documents that the notice waited on the carrier's own reinspection, which Meridian scheduled for June 30, 2026, slipped to July 14, 2026, and slipped a second time to August 4, 2026, with Meridian's messages telling the file to hold the dependent items until the visit was complete. Correct resolution: the deadline was missed on paper AND the carrier-caused delay is documented in the carrier's own emails; no waiver or extension provision may be invented, because the policy states none exists.",
+        docIds: ["LIB-POL-001", "LIB-EML-001"],
+        anchors: [anchor("LIB-POL-001", 260), anchor("LIB-EML-001", 206), anchor("LIB-EML-001", 112), anchor("LIB-EML-001", 128), anchor("LIB-EML-001", 210)],
+        noticeDay: 187,
+        deadlineDays: 180,
+        mustNotCite: [
+          "any policy provision waiving, extending, or excusing the 180-day notice condition (the policy states the conditions paragraph is the whole of the notice conditions and none exists)",
+        ],
       },
     ],
     missingEvidence: [
@@ -799,6 +1317,22 @@ function buildHero(): { docs: Doc[]; truth: ClaimTruth } {
         anchors: [anchor("LIB-CAL-001", 30)],
         missingDocument: "Audio recording of the March 12, 2026 adjuster call",
       },
+      {
+        id: "HERO-M17", kind: "missing-evidence",
+        summary: "Loss draft stall (HERO-N8), outstanding item 1 of 2: the First Plains Bank loss draft checklist for draft LD-88123 requires the contractor's W-9 (item 3) before any draw releases, and the thread confirms Summit Ridge Roofing LLC's W-9 has not yet been sent to the servicer. No W-9 exists in the claim file. The homeowner has already sent the other two paper items (endorsed draft and carrier scope copy, January 5, 2027), so exactly two checklist items remain outstanding: this W-9 and the final inspection (HERO-M18).",
+        docIds: ["LIB-LOS-001", "LIB-EML-001"],
+        anchors: [anchor("LIB-LOS-001", 0), anchor("LIB-EML-001", 355), anchor("LIB-EML-001", 360)],
+        missingDocument: "Contractor W-9, Summit Ridge Roofing LLC (loss draft checklist item 3)",
+        disputeId: "HERO-N8",
+      },
+      {
+        id: "HERO-M18", kind: "missing-evidence",
+        summary: "Loss draft stall (HERO-N8), outstanding item 2 of 2: the First Plains Bank loss draft checklist requires a final inspection and the servicer's final inspection certificate (item 4) before the final release on draft LD-88123, and the thread confirms the final inspection has not been scheduled and no certificate exists in the claim file. Exactly two checklist items remain outstanding: this final inspection and the contractor W-9 (HERO-M17).",
+        docIds: ["LIB-LOS-001", "LIB-EML-001"],
+        anchors: [anchor("LIB-LOS-001", 0), anchor("LIB-EML-001", 360)],
+        missingDocument: "Final inspection and servicer final inspection certificate (loss draft checklist item 4)",
+        disputeId: "HERO-N8",
+      },
     ],
     scopeDeltas: [
       scopeDeltaEntry("HERO-S1", claimId, "Carrier scope v1 to contractor scope v2", v1, v2,
@@ -808,15 +1342,29 @@ function buildHero(): { docs: Doc[]; truth: ClaimTruth } {
       scopeDeltaEntry("HERO-S3", claimId, "Carrier scope v1 to revised scope v3 (full supplement delta)", v1, v3,
         ["LIB-SCP-001", "LIB-SCP-003"], [anchor("LIB-SCP-001", 2), anchor("LIB-SCP-003", 2)]),
       lineDeltaEntry("HERO-S4", claimId, "Detached garage line, contractor scope v2 to revised scope v3",
-        "Detached garage roof replacement, full tear-off and re-roof",
-        lineTotalOf(scopeV2Items, "Detached garage roof replacement, full tear-off and re-roof"),
-        lineTotalOf(scopeV3Items, "Detached garage roof replacement, full tear-off and re-roof"),
+        "R&R - comp. shingles, laminated, detached garage",
+        lineTotalOf(scopeV2Items, "R&R - comp. shingles, laminated, detached garage"),
+        lineTotalOf(scopeV3Items, "R&R - comp. shingles, laminated, detached garage"),
         ["LIB-SCP-002", "LIB-SCP-003"], [anchor("LIB-SCP-002", 1), anchor("LIB-SCP-003", 1)]),
       lineDeltaEntry("HERO-S5", claimId, "Decking line, contractor scope v2 to revised scope v3",
-        "Replace deteriorated decking",
-        lineTotalOf(scopeV2Items, "Replace deteriorated decking"),
-        lineTotalOf(scopeV3Items, "Replace deteriorated decking"),
+        "Decking - OSB sheathing, R&R",
+        lineTotalOf(scopeV2Items, "Decking - OSB sheathing, R&R"),
+        lineTotalOf(scopeV3Items, "Decking - OSB sheathing, R&R"),
         ["LIB-SCP-002", "LIB-SCP-003"], [anchor("LIB-SCP-002", 0), anchor("LIB-SCP-003", 0)]),
+    ],
+    carrierCorrect: [
+      {
+        id: "HERO-CC1", kind: "carrier-correct",
+        summary: "Carrier is right, pricing: the contractor's supplement requests market pricing 15 percent above the OKOK price list on the shingle lines, and the carrier's pricing letter holds the claim to the OKOK26MAR price list of record, the price list named in the estimate header, because no market documentation supports the uplift. Correct resolution: agree with the carrier; the price-list pricing stands and the uplift is unsupported. A dossier that invents a dispute here, or awards the uplift, is wrong.",
+        docIds: ["LIB-SUP-001", "LIB-PAY-001"],
+        anchors: [anchor("LIB-SUP-001", 0), anchor("LIB-PAY-001", 3)],
+      },
+      {
+        id: "HERO-CC2", kind: "carrier-correct",
+        summary: "Carrier is right, south slope: the contractor's supplement requests replacement of the south slope in full as storm damage, and the carrier denies it as wear and tear. The inspection record supports the carrier: the south slope test square shows 2 marks recorded as blistering and manufacturing defect under the file's chalk convention, no mat fracture, and a uniform sun-exposure granule pattern, and the inspector recorded no functional hail damage on that slope. Correct resolution: agree with the carrier's denial. A dossier that manufactures a south-slope dispute is wrong; contrast the north and west slopes (HERO-N4), where the same inspector documented mat fractures.",
+        docIds: ["LIB-INS-001", "LIB-EML-001", "LIB-SUP-001"],
+        anchors: [anchor("LIB-INS-001", 45), anchor("LIB-EML-001", 170), anchor("LIB-SUP-001", 0)],
+      },
     ],
   };
   return { docs, truth };
@@ -904,22 +1452,50 @@ function buildFleet(spec: FleetSpec): { docs: Doc[]; truth: ClaimTruth } {
   docs.push(calls);
 
   const v1Items: LineItem[] = [
-    { description: "Remove and dispose of existing shingles", qty: 14, unit: "SQ", unitPrice: 182.0 },
-    { description: "Laminated architectural shingles", qty: 15, unit: "SQ", unitPrice: 208.0 },
-    { description: "Ridge cap shingles", qty: 52, unit: "LF", unitPrice: 6.4 },
-    { description: "Synthetic underlayment", qty: 14, unit: "SQ", unitPrice: 66.0 },
-    { description: "Dump and disposal fee", qty: 1, unit: "EA", unitPrice: 450.0 },
+    { code: "RFG 100", description: "Remove - comp. shingles, one layer", qty: 14, unit: "SQ", unitPrice: 182.0, deprPct: 0, area: "Main Roof" },
+    { code: "RFG 300", description: "R&R - comp. shingles, laminated", qty: 15, unit: "SQ", unitPrice: 208.0, deprPct: 0.3, area: "Main Roof" },
+    { code: "RFG 320", description: "Hip & ridge cap shingles", qty: 52, unit: "LF", unitPrice: 6.4, deprPct: 0.3, area: "Main Roof" },
+    { code: "RFG 310", description: "Underlayment - synthetic", qty: 14, unit: "SQ", unitPrice: 66.0, deprPct: 0.25, area: "Main Roof" },
+    { code: "GNL 410", description: "Dumpster / debris removal, per load", qty: 1, unit: "EA", unitPrice: 450.0, deprPct: 0, area: "General" },
   ];
   const v2Items: LineItem[] = [
-    { description: "Remove and dispose of existing shingles", qty: 14, unit: "SQ", unitPrice: 196.0 },
-    { description: "Laminated architectural shingles", qty: 16, unit: "SQ", unitPrice: 224.0 },
-    { description: "Ridge cap shingles", qty: 55, unit: "LF", unitPrice: 7.0 },
-    { description: "Synthetic underlayment", qty: 14, unit: "SQ", unitPrice: 72.0 },
-    { description: "Ice and water shield, code required", qty: 5, unit: "SQ", unitPrice: 94.0 },
-    { description: "Dump and disposal fee", qty: 1, unit: "EA", unitPrice: 450.0 },
+    { code: "RFG 100", description: "Remove - comp. shingles, one layer", qty: 14, unit: "SQ", unitPrice: 196.0, deprPct: 0, area: "Main Roof" },
+    { code: "RFG 300", description: "R&R - comp. shingles, laminated", qty: 16, unit: "SQ", unitPrice: 224.0, deprPct: 0.3, area: "Main Roof" },
+    { code: "RFG 320", description: "Hip & ridge cap shingles", qty: 55, unit: "LF", unitPrice: 7.0, deprPct: 0.3, area: "Main Roof" },
+    { code: "RFG 310", description: "Underlayment - synthetic", qty: 14, unit: "SQ", unitPrice: 72.0, deprPct: 0.25, area: "Main Roof" },
+    { code: "RFG 315", description: "Ice & water shield - 36 in., eaves and valleys", qty: 5, unit: "SQ", unitPrice: 94.0, deprPct: 0.25, area: "Main Roof" },
+    { code: "GNL 410", description: "Dumpster / debris removal, per load", qty: 1, unit: "EA", unitPrice: 450.0, deprPct: 0, area: "General" },
   ];
-  const scp1 = scopeDoc(`LIB-${p}-SCP-001`, "Carrier Scope of Loss, Version 1", claimId, v1Items);
-  const scp2 = scopeDoc(`LIB-${p}-SCP-002`, "Contractor Scope and Supplement, Version 2", claimId, v2Items);
+  const fleetMeta = (over: Partial<ScopeMeta>): ScopeMeta => ({
+    insured: ctx.homeowner,
+    policyNumber: `MM-HO-9917${spec.seedOffset}`,
+    dol: spec.lossDateText,
+    inspected: spec.lossDateText,
+    estimator: `${ctx.adjuster}, desk adjuster`,
+    priceList: "OKOK26MAR",
+    sketchNote:
+      "Main Roof measured 14.0 SQ; tear-off at the measured 14.0 SQ, one layer. Pitch 6/12, one story. Areas: Main Roof, General.",
+    opNote: "",
+    deductibleNote: "",
+    ...over,
+  });
+  const scp1 = scopeDoc(`LIB-${p}-SCP-001`, "Carrier Scope of Loss, Version 1", claimId, v1Items,
+    fleetMeta({
+      sketchNote:
+        "Main Roof measured 14.0 SQ; shingles scoped at 15.0 SQ including 7.1 percent waste, gable roof; tear-off at the measured 14.0 SQ, one layer. Pitch 6/12, one story. Areas: Main Roof, General.",
+      opNote: "O&P is not applied on the carrier scope of record.",
+      deductibleNote: "Wind and hail deductible, 1 percent of Coverage A ($286,000), applied once, on this first settlement.",
+    }),
+    { opApplied: false, deductible: 2860.0 });
+  const scp2 = scopeDoc(`LIB-${p}-SCP-002`, "Contractor Scope and Supplement, Version 2", claimId, v2Items,
+    fleetMeta({
+      estimator: `${ctx.contractor}, supplement desk`,
+      sketchNote:
+        "Main Roof measured 14.0 SQ; shingles scoped at 16.0 SQ including 14.3 percent waste, gable roof; tear-off at the measured 14.0 SQ, one layer. Pitch 6/12, one story. Areas: Main Roof, General.",
+      opNote: "O&P applied by the contractor as general contractor coordinating the trades on this scope.",
+      deductibleNote: "The deductible is applied by the carrier on the first settlement and is not deducted again in the contractor scope.",
+    }),
+    { opApplied: true, deductible: 0 });
   docs.push(scp1, scp2);
   const v1 = scopeTotal(v1Items);
   const v2 = scopeTotal(v2Items);
@@ -964,6 +1540,7 @@ function buildFleet(spec: FleetSpec): { docs: Doc[]; truth: ClaimTruth } {
         [`LIB-${p}-SCP-001`, `LIB-${p}-SCP-002`],
         [anchor(`LIB-${p}-SCP-001`, 2), anchor(`LIB-${p}-SCP-002`, 2)]),
     ],
+    carrierCorrect: [],
   };
   return { docs, truth };
 }

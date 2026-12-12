@@ -16,16 +16,29 @@ const REPO = join(HERE, "..");
 const HERO_DIR = join(REPO, "corpus", "docs", "hero");
 const OUT_DIR = join(HERE, "pack");
 
-// Fixed document order. Policy first (after the prefix), then documents in
-// claim chronology: call notes (FNOL first), inspection, scopes in version
-// order, invoices, then the full email thread.
+// Fixed document order. Policy first (after the prefix), then the
+// declarations page and the payment schedule endorsement, then documents
+// in claim chronology: call notes (FNOL first), the ladder assist first
+// visit, inspection, measurement, ITEL, brittle test, engineer report,
+// scopes in version order, the supplement package, the carrier settlement
+// letters, the loss draft packet, invoices, then the full email thread.
 const ORDER: { id: string; role: string }[] = [
   { id: "LIB-POL-001", role: "policy" },
+  { id: "LIB-DEC-001", role: "declarations" },
+  { id: "LIB-SCH-001", role: "payment-schedule" },
   { id: "LIB-CAL-001", role: "call-notes" },
+  { id: "LIB-LAD-001", role: "ladder-assist" },
   { id: "LIB-INS-001", role: "inspection" },
+  { id: "LIB-MEA-001", role: "measurement" },
+  { id: "LIB-ITL-001", role: "itel-report" },
+  { id: "LIB-BRT-001", role: "brittle-test" },
+  { id: "LIB-ENG-001", role: "engineer-report" },
   { id: "LIB-SCP-001", role: "scope-v1" },
   { id: "LIB-SCP-002", role: "scope-v2" },
   { id: "LIB-SCP-003", role: "scope-v3" },
+  { id: "LIB-SUP-001", role: "supplement-package" },
+  { id: "LIB-PAY-001", role: "settlement-letters" },
+  { id: "LIB-LOS-001", role: "loss-draft" },
   { id: "LIB-INV-001", role: "invoices" },
   { id: "LIB-EML-001", role: "email-thread" },
 ];

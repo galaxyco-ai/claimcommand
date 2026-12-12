@@ -71,18 +71,18 @@ const OBSERVATIONS = [
 ];
 
 const ACTIONS = [
-  "Photographs were taken from the ladder and from the roof surface and added to the file",
-  "The area was measured twice and the measurements were reconciled against the sketch",
-  "A chalk outline was drawn so the damage pattern can be compared against the photo set",
+  "Photographs were taken from the ladder and from the roof surface and uploaded to the claim file",
+  "The area was measured twice and the measurements were reconciled against the EagleView totals of record",
+  "Hits inside the test square were circled in chalk and blistering was squared, per the file convention",
   "The homeowner was present for this portion of the inspection and confirmed the history",
   "Temporary covering was checked and found secure for the time being",
-  "The findings were noted for the scope writer before the estimate was drafted",
+  "The ladder assist uploaded the photo set, and the desk adjuster is writing the estimate of record from the report",
   "Samples were not removed at this visit, pending the carrier's direction",
-  "The contractor representative walked the slope with the inspector",
+  "The contractor representative walked the slope with the inspector, meet on site",
   "Moisture readings were taken at three points and recorded in the visit notes",
   "The slope was photographed from the ground because the pitch made walking it unsafe",
   "A brittle test was performed on a sample tab and the result was photographed",
-  "The measurement was checked against the satellite imagery on file and agreed",
+  "The measurement was checked against the aerial measurement report and agreed to the square",
 ];
 
 const CORRESPONDENCE = [
@@ -90,17 +90,19 @@ const CORRESPONDENCE = [
   "Following up on our call, this note confirms the items we discussed and the documents each side still owes the file.",
   "The file has been reviewed again this week. Nothing about the coverage position has changed, and the open items below remain outstanding.",
   "Please treat this message as the current status summary. Earlier summaries in this thread are superseded where they conflict with this one.",
-  "We are still waiting on the field notes before the next version of the estimate can be finalized. Once they arrive the scope will be reissued.",
-  "The supplement package was received and logged. Each line will be answered in the order it appears in the contractor's estimate.",
+  "The estimate of record will issue from the desk adjuster once the ladder assist report is uploaded. The field visit alone does not set the scope.",
+  "Your supplement has been assigned for review at the supplement desk. Each line will be answered in the order it appears in the contractor's estimate.",
   "For the record, the homeowner asked that all scheduling go through the contractor's office until the interior work is complete.",
   "The payment ledger was reconciled against the invoices on file. Any difference is called out in the scope comparison, not in this thread.",
-  "Weather delayed the scheduled inspection once. The rescheduled date is reflected in the call notes and in the task list.",
+  "The reinspection was rescheduled once. The new date is reflected in the call notes and in the task list, and the contractor is invited to meet on site.",
   "This claim remains open. The next step belongs to the party named in the most recent task entry, and the file will note when it is done.",
-  "The desk review compared the latest scope against the prior version line by line. The differences are itemized in the scope documents, not in this thread.",
+  "The desk review compared the revised estimate against the prior version line by line. The differences are itemized in the scope documents, not in this thread.",
   "A second reviewer looked at the coverage questions this week and concurred with the positions already stated in this thread.",
   "The homeowner reported that the temporary covering is holding through the recent rain, and no new interior damage was reported on this call.",
   "Production scheduling is waiting on material availability. The supplier confirmed the shingle order is placed but has not confirmed a delivery date.",
-  "The mortgage company asked for the standard documentation packet again. It was sent from the ledger documents already on file.",
+  "The mortgage company's loss draft department asked for the standard documentation packet again. It was sent from the ledger documents already on file.",
+  "The direction to pay signed by the homeowner is noted; it does not change the loss draft checklist the servicer is working from.",
+  "Recoverable depreciation stays withheld until the completion documents are in. That release is a paperwork step, not a new coverage decision.",
 ];
 
 const ADMIN = [
@@ -140,8 +142,7 @@ export function fillerParagraph(rng: () => number, ctx: FillerContext, uniq?: st
     const s3 = `${cap(pick(rng, SUBJECTS))} ${pick(rng, OBSERVATIONS)}, and the inspector's notes record the condition in the same terms used in the photo captions.`;
     const s4 = pick(rng, ACTIONS) + ".";
     body = [s1, s2, s3, s4].join(" ");
-  }
-  if (kind < 0.85) {
+  } else if (kind < 0.85) {
     const c1 = pick(rng, CORRESPONDENCE);
     const c2 = pick(rng, CORRESPONDENCE);
     const c3 = pick(rng, [
@@ -151,16 +152,17 @@ export function fillerParagraph(rng: () => number, ctx: FillerContext, uniq?: st
       `Reference claim ${ctx.claimNumber} in any reply so the message is filed against the correct loss.`,
     ]);
     body = [c1, c2, c3].join(" ");
+  } else {
+    const a1 = pick(rng, ADMIN);
+    const a2 = pick(rng, CORRESPONDENCE);
+    const a3 = pick(rng, [
+      `${ctx.homeowner}'s property file, claim ${ctx.claimNumber}, remains the controlling record for this loss.`,
+      `This entry belongs to claim ${ctx.claimNumber} and is retained with the rest of the claim record.`,
+      `Entered for the ${ctx.carrier} claim file on the ${ctx.homeowner} loss, claim ${ctx.claimNumber}.`,
+      `The claim support unit maintains this record for claim ${ctx.claimNumber} until the claim is closed.`,
+    ]);
+    body = [a1, a2, a3].join(" ");
   }
-  const a1 = pick(rng, ADMIN);
-  const a2 = pick(rng, CORRESPONDENCE);
-  const a3 = pick(rng, [
-    `${ctx.homeowner}'s property file, claim ${ctx.claimNumber}, remains the controlling record for this loss.`,
-    `This entry belongs to claim ${ctx.claimNumber} and is retained with the rest of the claim record.`,
-    `Entered for the ${ctx.carrier} claim file on the ${ctx.homeowner} loss, claim ${ctx.claimNumber}.`,
-    `The claim support unit maintains this record for claim ${ctx.claimNumber} until the claim is closed.`,
-  ]);
-  body = [a1, a2, a3].join(" ");
   if (uniq) {
     const detail = pick(rng, DETAILS);
     body = `${body} ${detail(uniq, int(rng, 3, 48), int(rng, 1, 11))}`;

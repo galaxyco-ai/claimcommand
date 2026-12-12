@@ -29,7 +29,7 @@ import {
 const POLICY_DOC = "LIB-POL-001";
 const TOP_K_TOPIC = 6;
 const TOP_K_TIMELINE = 10;
-const TOP_K_MONEY = 12;
+const TOP_K_MONEY = 24; // within the scope-document metadata filter (~14 chunks total)
 
 const EXCLUSIONARY =
   /deleted in its entirety|excludes|excluded|exclusion|no coverage|does not cover|not covered|actual cash value schedule/i;
@@ -267,9 +267,21 @@ export function buildRagDossier(docs: SourceDoc[], claim: GTClaim): RagResult {
   );
 
   // --- Q-MONEY: totals from retrieved scope chunks only ------------------
+  // The money question uses a document-type metadata filter (standard RAG
+  // practice): retrieval runs over the scope documents only, top-k within
+  // them. Without the filter the scope tables rank below hundreds of
+  // prose chunks and the baseline sees no rows at all; with it, the
+  // baseline's money competence is exactly "whatever rows retrieval
+  // returned", which is the honest comparison.
   const moneyQuery = DOSSIER_QUESTIONS.find((q) => q.id === "Q-MONEY")!.question;
-  const moneyChunks = index.search(`${moneyQuery} scope of loss line items total`, TOP_K_MONEY);
-  const ROW_RE = /\| ([^|]+?) \| ([\d.]+) \| (\w+) \| \$([\d,]+\.\d\d) \| \$([\d,]+\.\d\d) \|/;
+  const moneyChunks = index
+    .search(`${moneyQuery} scope of loss line items total`, Number.MAX_SAFE_INTEGER)
+    .filter((r) => r.chunk.docId.startsWith("LIB-SCP-"))
+    .slice(0, TOP_K_MONEY);
+  // Xactimate row anatomy (corpus v2): | CODE | description | qty | unit |
+  // unit price | RCV | depreciation | ACV |. Totals are the RCV column.
+  const ROW_RE =
+    /\| ([A-Z]{3} \d{3}) \| ([^|]+?) \| ([\d.]+) \| (\w+) \| \$([\d,]+\.\d\d) \| \$([\d,]+\.\d\d) \| \$([\d,]+\.\d\d) \| \$([\d,]+\.\d\d) \|/;
   const rowsByDoc = new Map<string, Map<string, { total: number; anchor: string; row: string }>>();
   for (const r of moneyChunks) {
     if (!r.chunk.docId.startsWith("LIB-SCP-")) continue;
@@ -277,8 +289,8 @@ export function buildRagDossier(docs: SourceDoc[], claim: GTClaim): RagResult {
     for (const line of r.chunk.text.split("\n")) {
       const m = line.match(ROW_RE);
       if (!m) continue;
-      perDoc.set(m[1].trim(), {
-        total: Number(m[5].replace(/,/g, "")),
+      perDoc.set(m[2].trim(), {
+        total: Number(m[6].replace(/,/g, "")),
         anchor: r.chunk.anchor,
         row: line.trim(),
       });

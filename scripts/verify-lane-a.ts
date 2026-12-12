@@ -52,6 +52,7 @@ interface GTClaim {
   timelineTraps: GTEntry[];
   missingEvidence: GTEntry[];
   scopeDeltas: GTEntry[];
+  carrierCorrect: GTEntry[];
 }
 
 function main(): void {
@@ -85,7 +86,7 @@ function main(): void {
   };
   const corpus = loadCorpus();
   let entryCount = 0;
-  const counts = { contradictions: 0, timelineTraps: 0, missingEvidence: 0, scopeDeltas: 0 };
+  const counts = { contradictions: 0, timelineTraps: 0, missingEvidence: 0, scopeDeltas: 0, carrierCorrect: 0 };
   for (const claim of gt.claims) {
     for (const docId of claim.documents) {
       if (!corpus.has(docId)) failures.push(`${claim.claimId}: document ${docId} missing from corpus`);
@@ -95,6 +96,7 @@ function main(): void {
       ["timelineTraps", claim.timelineTraps],
       ["missingEvidence", claim.missingEvidence],
       ["scopeDeltas", claim.scopeDeltas],
+      ["carrierCorrect", claim.carrierCorrect ?? []],
     ];
     for (const [name, entries] of groups) {
       counts[name] += entries.length;
@@ -119,10 +121,11 @@ function main(): void {
   }
 
   const hero = gt.claims[0];
-  if (hero.contradictions.length < 12) failures.push("Hero claim has fewer than 12 contradictions");
-  if (hero.timelineTraps.length < 8) failures.push("Hero claim has fewer than 8 timeline traps");
-  if (hero.missingEvidence.length < 10) failures.push("Hero claim has fewer than 10 missing-evidence items");
+  if (hero.contradictions.length < 22) failures.push("Hero claim has fewer than 22 contradictions (16 v1 + N1, N2, N3, N4, N6, N7)");
+  if (hero.timelineTraps.length < 13) failures.push("Hero claim has fewer than 13 timeline traps (12 v1 + N5)");
+  if (hero.missingEvidence.length < 18) failures.push("Hero claim has fewer than 18 missing-evidence items (16 v1 + N8 pair)");
   if (hero.scopeDeltas.length < 4) failures.push("Hero claim has fewer than 4 scope deltas");
+  if ((hero.carrierCorrect ?? []).length < 2) failures.push("Hero claim has fewer than 2 carrier-correct calibration items");
   if (gt.claims.length < 3) failures.push("Fewer than 3 claims generated (hero + 2 fleet)");
 
   console.log("=== Lane A verification ===");
@@ -137,7 +140,8 @@ function main(): void {
   console.log(`Corpus documents loaded: ${corpus.size}`);
   console.log(
     `Ground truth: ${counts.contradictions} contradictions, ${counts.timelineTraps} timeline traps, ` +
-      `${counts.missingEvidence} missing-evidence, ${counts.scopeDeltas} scope deltas ` +
+      `${counts.missingEvidence} missing-evidence, ${counts.scopeDeltas} scope deltas, ` +
+      `${counts.carrierCorrect} carrier-correct ` +
       `(${entryCount} entries across ${gt.claims.length} claims)`,
   );
 

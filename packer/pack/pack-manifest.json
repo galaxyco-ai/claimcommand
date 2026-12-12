@@ -6,62 +6,132 @@
     {
       "libraryId": "LIB-POL-001",
       "role": "policy",
-      "chars": 975678,
-      "estimatedTokens": 243920,
-      "sha256": "ba9e5a534fe12db156fa3098a501ef3631cbba26f1999ce0e03034792794236c"
+      "chars": 995953,
+      "estimatedTokens": 248989,
+      "sha256": "66f2b8ca7637274b9275952d03f133d8049d2abc9db4284d034a7803f1d3418b"
+    },
+    {
+      "libraryId": "LIB-DEC-001",
+      "role": "declarations",
+      "chars": 1008,
+      "estimatedTokens": 252,
+      "sha256": "e2ce8332f95c7fbae34d7ef186128d4ba825d9f771530646b710e42f4fd78c1d"
+    },
+    {
+      "libraryId": "LIB-SCH-001",
+      "role": "payment-schedule",
+      "chars": 1381,
+      "estimatedTokens": 346,
+      "sha256": "3930ec2f0c1f02ac8d6d06b47293586fb756321c95d782f030dcd7e4c797f000"
     },
     {
       "libraryId": "LIB-CAL-001",
       "role": "call-notes",
-      "chars": 306172,
-      "estimatedTokens": 76543,
-      "sha256": "898bd7bbde13407b4940d8baf5bcc659b8df5071232c56de440ac9432dbec730"
+      "chars": 314573,
+      "estimatedTokens": 78644,
+      "sha256": "006ab230ce6a1a8c76c2477615d7e00954fba91465f2de1dbd88f8e307aa7085"
+    },
+    {
+      "libraryId": "LIB-LAD-001",
+      "role": "ladder-assist",
+      "chars": 1495,
+      "estimatedTokens": 374,
+      "sha256": "315a79769a2aad9795e91e944b6cdb348874811475fe2c68d67164262bb0620a"
     },
     {
       "libraryId": "LIB-INS-001",
       "role": "inspection",
-      "chars": 286982,
-      "estimatedTokens": 71746,
-      "sha256": "cdfff68e9f73fab75b3251b645bb0c2101be0d4307dc194bfb5ac2d15c347247"
+      "chars": 289613,
+      "estimatedTokens": 72404,
+      "sha256": "c8ac4dae03ce0f71a38a262144dc1fae98c5256981ff6d62d170ebd824594153"
+    },
+    {
+      "libraryId": "LIB-MEA-001",
+      "role": "measurement",
+      "chars": 1187,
+      "estimatedTokens": 297,
+      "sha256": "9409cbbf5879e1244887f6a349df34da5bd5ede359c84f61062b48f7ae138326"
+    },
+    {
+      "libraryId": "LIB-ITL-001",
+      "role": "itel-report",
+      "chars": 1443,
+      "estimatedTokens": 361,
+      "sha256": "5c8855fa457e5e958b15764bc6c74a2b77e4f605cf86b94a1347076e49e77e23"
+    },
+    {
+      "libraryId": "LIB-BRT-001",
+      "role": "brittle-test",
+      "chars": 1457,
+      "estimatedTokens": 365,
+      "sha256": "48f627b6c21dce2b76b4ff561f12cc21b4ee710b512159a7a0e599ec22e1539d"
+    },
+    {
+      "libraryId": "LIB-ENG-001",
+      "role": "engineer-report",
+      "chars": 1973,
+      "estimatedTokens": 494,
+      "sha256": "c04c8286aa02892a179a2c9c486633484da822bfb5108a65e0f39b31d7274bc9"
     },
     {
       "libraryId": "LIB-SCP-001",
       "role": "scope-v1",
-      "chars": 1556,
-      "estimatedTokens": 389,
-      "sha256": "4c96518531db07c26ac9ab3f3c9f68481cffed5c9c7eee1519f4d9f1a044e2ed"
+      "chars": 3050,
+      "estimatedTokens": 763,
+      "sha256": "4582c7772032991aac5d3080ca48f8139dfa8ca3dbe83141b72ca86545a2fc62"
     },
     {
       "libraryId": "LIB-SCP-002",
       "role": "scope-v2",
-      "chars": 1984,
-      "estimatedTokens": 496,
-      "sha256": "1e5db777567327b08ba60fc10ea44e03bf7fe4812e3c18b43343ac72bbd9e729"
+      "chars": 3961,
+      "estimatedTokens": 991,
+      "sha256": "f3f39f018faacaeb4d123bbd5a9b8523039ff5fd0793db51cda35b0a33fab8ee"
     },
     {
       "libraryId": "LIB-SCP-003",
       "role": "scope-v3",
-      "chars": 1750,
-      "estimatedTokens": 438,
-      "sha256": "436792ff713b5e2b0be14c6b6df59d5a3a6ef7ed3634bbbaeee80a0d9c7f129d"
+      "chars": 3703,
+      "estimatedTokens": 926,
+      "sha256": "66f5edeabc3a2fd75d7e2487324ea81ee302e6bbcb2637aef34ca8c45617df26"
+    },
+    {
+      "libraryId": "LIB-SUP-001",
+      "role": "supplement-package",
+      "chars": 2693,
+      "estimatedTokens": 674,
+      "sha256": "a8cc6171964b6af218d59fc7cf4bdf8930671a0e0c686b09f3ebe0d1cb49a927"
+    },
+    {
+      "libraryId": "LIB-PAY-001",
+      "role": "settlement-letters",
+      "chars": 5006,
+      "estimatedTokens": 1252,
+      "sha256": "f0cfe4add9d09754bd68ad0fcc40a0090869fc0d9a7443b96f8e303d5fc67636"
+    },
+    {
+      "libraryId": "LIB-LOS-001",
+      "role": "loss-draft",
+      "chars": 2200,
+      "estimatedTokens": 550,
+      "sha256": "c0d6ddedc6eede2307ccd87acdee7a7e19d4ae0f2c6cab30efca96776b06e2e9"
     },
     {
       "libraryId": "LIB-INV-001",
       "role": "invoices",
-      "chars": 151259,
-      "estimatedTokens": 37815,
-      "sha256": "09738a4f30ae7593a416f39ede632e47ff8d0b29ef72a262210ddc239da027e1"
+      "chars": 152916,
+      "estimatedTokens": 38229,
+      "sha256": "bdc88b2dbaf94f7020b33e5dc00431202dee704748ebc1165973692632c3dcff"
     },
     {
       "libraryId": "LIB-EML-001",
       "role": "email-thread",
-      "chars": 2022077,
-      "estimatedTokens": 505520,
-      "sha256": "ef2fd1fb6224c4cad124221e43defa294c83dbee30ca6f03905a8dafcef8e18b"
+      "chars": 2032815,
+      "estimatedTokens": 508204,
+      "sha256": "71859a2151ccd083f347b586ffa3d1f42b5d056abaa16a630e310a85dc386a28"
     }
   ],
-  "totalChars": 3748372,
-  "totalEstimatedTokens": 937096,
+  "totalChars": 3817341,
+  "totalEstimatedTokens": 954344,
   "tokenEstimateMethod": "chars / 4, rounded up per document",
-  "sha256": "7d84c16e01a0c360367e56b0f0c3f9641549bab6b789cb3b10bc79464a9ff938"
+  "sha256": "aa2186ba3f9143605bc49edd1484a15f366648c1fbb1d45cb476264f8adf9124"
 }

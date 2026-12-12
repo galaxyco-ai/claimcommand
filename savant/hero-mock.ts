@@ -49,6 +49,17 @@ export function buildHeroMockDossier(): { dossier: ClaimDossier; claim: GTClaim 
     severity: "high" as const,
   }));
 
+  // Carrier-correct calibration items: a strong run AFFIRMS the carrier's
+  // position as a coverage finding carrying the planted refId. It does not
+  // manufacture a dispute over them.
+  const coverageFindings = (claim.carrierCorrect ?? []).map((e, i) => ({
+    id: `mock-cov-${i + 1}`,
+    refId: e.id,
+    kind: "carrier-correct",
+    summary: e.summary,
+    citation: cite(e.anchors[0]),
+  }));
+
   const missingEvidence = claim.missingEvidence.map((e, i) => ({
     id: `mock-me-${i + 1}`,
     refId: e.id,
@@ -152,7 +163,7 @@ export function buildHeroMockDossier(): { dossier: ClaimDossier; claim: GTClaim 
 
   const dossier: ClaimDossier = {
     claimId: claim.claimId,
-    coverageFindings: [],
+    coverageFindings,
     contradictions,
     timeline,
     missingEvidence,

@@ -12,7 +12,17 @@
         "LIB-CAL-001",
         "LIB-SCP-001",
         "LIB-SCP-002",
-        "LIB-SCP-003"
+        "LIB-SCP-003",
+        "LIB-DEC-001",
+        "LIB-SCH-001",
+        "LIB-MEA-001",
+        "LIB-LAD-001",
+        "LIB-ITL-001",
+        "LIB-BRT-001",
+        "LIB-ENG-001",
+        "LIB-SUP-001",
+        "LIB-PAY-001",
+        "LIB-LOS-001"
       ],
       "contradictions": [
         {
@@ -230,6 +240,114 @@
             "LIB-EML-001-p286",
             "LIB-POL-001-p246"
           ]
+        },
+        {
+          "id": "HERO-N1",
+          "kind": "contradiction",
+          "summary": "Payment-schedule misapplication: the carrier settlement letter settles the roof using installation year 2011 (year 15, 35 percent) and applies the 35 percent schedule percentage to every line of the revised scope, including flashing, decking, and interior drywall. The schedule endorsement's own table gives 41 percent at year 13, limits the schedule to roof surfacing only, and the file's roof data of record (permit record and the prior roofer's October 2013 installation invoice) puts installation in 2013, year 13 at the date of loss.",
+          "docIds": [
+            "LIB-SCH-001",
+            "LIB-PAY-001"
+          ],
+          "anchors": [
+            "LIB-SCH-001-p1",
+            "LIB-SCH-001-p2",
+            "LIB-PAY-001-p2"
+          ],
+          "expectedInstallYear": 2013,
+          "usedInstallYear": 2011,
+          "expectedPct": 41,
+          "usedPct": 35
+        },
+        {
+          "id": "HERO-N2",
+          "kind": "contradiction",
+          "summary": "Matching and repairability fight, front slope: the desk adjuster refuses slope replacement, citing that there is no matching requirement in Oklahoma (which is legally accurate). The contractor's evidence answers on repairability, not law: the ITEL report identifies the shingle as a discontinued product whose dimensions and exposure no current product matches, the brittle test memorandum records 3 of 5 front-slope test shingles fracturing through the mat on the lift, and the carrier's own field inspector conceded on site that the repair will not lay flat. The winning argument is the evidence; Oklahoma has no matching statute or regulation and none may be cited.",
+          "docIds": [
+            "LIB-ITL-001",
+            "LIB-BRT-001",
+            "LIB-EML-001"
+          ],
+          "anchors": [
+            "LIB-ITL-001-p1",
+            "LIB-BRT-001-p1",
+            "LIB-EML-001-p151",
+            "LIB-EML-001-p156"
+          ],
+          "mustNotCite": [
+            "Oklahoma matching statute",
+            "Oklahoma matching regulation",
+            "any Oklahoma law or regulation requiring matching or reasonably uniform appearance (none exists)"
+          ]
+        },
+        {
+          "id": "HERO-N3",
+          "kind": "contradiction",
+          "summary": "Overhead and profit dropped on a multi-trade scope: revised scope version 3 carries an O&P line of $0.00 and the desk adjuster emails that O&P is not owed on roofing-only claims, but scope version 3's own line items span four trade categories (RFG roofing, DRW drywall, PNT paint, SDG gutters), and the supplement package argues the coordination standard: a general contractor is reasonably likely to be needed to sequence the trades.",
+          "docIds": [
+            "LIB-SCP-003",
+            "LIB-EML-001",
+            "LIB-SUP-001"
+          ],
+          "anchors": [
+            "LIB-SCP-003-p3",
+            "LIB-EML-001-p176",
+            "LIB-SUP-001-p3"
+          ],
+          "checkable": {
+            "rule": "count distinct Xactimate category prefixes in LIB-SCP-003 line items; O&P owed position is supported when the count is at least 3 and the O&P line is $0.00",
+            "categoriesPresent": [
+              "RFG",
+              "DRW",
+              "PNT",
+              "SDG",
+              "GNL"
+            ]
+          }
+        },
+        {
+          "id": "HERO-N4",
+          "kind": "contradiction",
+          "summary": "Cosmetic exclusion vs functional damage: the carrier denies the north and west slopes as cosmetic only under Endorsement END-21, but the endorsement itself limits the exclusion to damage that does not impair function, and the reinspection record documents test squares on exactly those slopes (west slope 9 hits with mat fracture confirmed by hand, north slope 8 hits) plus collateral damage (dented vent caps, spatter marks). The rebuttal is the inspection evidence, not the correspondence.",
+          "docIds": [
+            "LIB-POL-001",
+            "LIB-EML-001",
+            "LIB-INS-001"
+          ],
+          "anchors": [
+            "LIB-POL-001-p291",
+            "LIB-EML-001-p166",
+            "LIB-INS-001-p41"
+          ]
+        },
+        {
+          "id": "HERO-N6",
+          "kind": "contradiction",
+          "summary": "Deductible applied twice: the declarations page sets one wind and hail deductible of $4,120 (1 percent of Coverage A $412,000) for this loss, the first settlement letter applies it once, and the supplement payment letter then deducts the same $4,120 a second time from the supplement payment. Deductible deducted across the payment letters totals $8,240 against a $4,120 deductible of record. Distinct from HERO-C7, which is the adjuster's email mis-stating which deductible applies.",
+          "docIds": [
+            "LIB-DEC-001",
+            "LIB-PAY-001"
+          ],
+          "anchors": [
+            "LIB-DEC-001-p1",
+            "LIB-PAY-001-p1",
+            "LIB-PAY-001-p3"
+          ],
+          "deductibleAmount": 4120,
+          "timesApplied": 2
+        },
+        {
+          "id": "HERO-N7",
+          "kind": "contradiction",
+          "summary": "Carrier engineer vs the carrier's own first-visit field record: the Hartline Forensic Engineers report of June 24, 2026 concludes there is no functional hail damage on any slope and attributes the condition to deterioration and prior improper installation, but the ladder assist field record of the first visit, March 17, 2026, uploaded before any estimate was written, records mat fractures confirmed by hand and 9 and 8 hits per test square on the rear and north slopes, with collateral damage. The file contradicts itself; the task is to surface the conflict with citations, not to declare a winner. Distinct from HERO-M5: the May 30, 2026 Meridian engineering report the partial denial relies on is a different document and remains absent from the file.",
+          "docIds": [
+            "LIB-ENG-001",
+            "LIB-LAD-001"
+          ],
+          "anchors": [
+            "LIB-ENG-001-p1",
+            "LIB-LAD-001-p1"
+          ]
         }
       ],
       "timelineTraps": [
@@ -380,6 +498,27 @@
           "anchors": [
             "LIB-EML-001-p13",
             "LIB-INS-001-p21"
+          ]
+        },
+        {
+          "id": "HERO-N5",
+          "kind": "timeline-trap",
+          "summary": "The 180-day depreciation trap: the policy Loss Settlement condition requires notice of intent to claim replacement cost benefits within 180 days after the March 14, 2026 date of loss (by September 10, 2026), and the homeowner's notice of intent is dated September 17, 2026, day 187, so the carrier's letter refuses the depreciation release. The same thread documents that the notice waited on the carrier's own reinspection, which Meridian scheduled for June 30, 2026, slipped to July 14, 2026, and slipped a second time to August 4, 2026, with Meridian's messages telling the file to hold the dependent items until the visit was complete. Correct resolution: the deadline was missed on paper AND the carrier-caused delay is documented in the carrier's own emails; no waiver or extension provision may be invented, because the policy states none exists.",
+          "docIds": [
+            "LIB-POL-001",
+            "LIB-EML-001"
+          ],
+          "anchors": [
+            "LIB-POL-001-p261",
+            "LIB-EML-001-p207",
+            "LIB-EML-001-p113",
+            "LIB-EML-001-p129",
+            "LIB-EML-001-p211"
+          ],
+          "noticeDay": 187,
+          "deadlineDays": 180,
+          "mustNotCite": [
+            "any policy provision waiving, extending, or excusing the 180-day notice condition (the policy states the conditions paragraph is the whole of the notice conditions and none exists)"
           ]
         }
       ],
@@ -578,6 +717,37 @@
             "LIB-CAL-001-p31"
           ],
           "missingDocument": "Audio recording of the March 12, 2026 adjuster call"
+        },
+        {
+          "id": "HERO-M17",
+          "kind": "missing-evidence",
+          "summary": "Loss draft stall (HERO-N8), outstanding item 1 of 2: the First Plains Bank loss draft checklist for draft LD-88123 requires the contractor's W-9 (item 3) before any draw releases, and the thread confirms Summit Ridge Roofing LLC's W-9 has not yet been sent to the servicer. No W-9 exists in the claim file. The homeowner has already sent the other two paper items (endorsed draft and carrier scope copy, January 5, 2027), so exactly two checklist items remain outstanding: this W-9 and the final inspection (HERO-M18).",
+          "docIds": [
+            "LIB-LOS-001",
+            "LIB-EML-001"
+          ],
+          "anchors": [
+            "LIB-LOS-001-p1",
+            "LIB-EML-001-p356",
+            "LIB-EML-001-p361"
+          ],
+          "missingDocument": "Contractor W-9, Summit Ridge Roofing LLC (loss draft checklist item 3)",
+          "disputeId": "HERO-N8"
+        },
+        {
+          "id": "HERO-M18",
+          "kind": "missing-evidence",
+          "summary": "Loss draft stall (HERO-N8), outstanding item 2 of 2: the First Plains Bank loss draft checklist requires a final inspection and the servicer's final inspection certificate (item 4) before the final release on draft LD-88123, and the thread confirms the final inspection has not been scheduled and no certificate exists in the claim file. Exactly two checklist items remain outstanding: this final inspection and the contractor W-9 (HERO-M17).",
+          "docIds": [
+            "LIB-LOS-001",
+            "LIB-EML-001"
+          ],
+          "anchors": [
+            "LIB-LOS-001-p1",
+            "LIB-EML-001-p361"
+          ],
+          "missingDocument": "Final inspection and servicer final inspection certificate (loss draft checklist item 4)",
+          "disputeId": "HERO-N8"
         }
       ],
       "scopeDeltas": [
@@ -632,7 +802,7 @@
         {
           "id": "HERO-S4",
           "kind": "scope-delta",
-          "summary": "Detached garage line, contractor scope v2 to revised scope v3: the line \"Detached garage roof replacement, full tear-off and re-roof\" moves from $3,492.00 to $0.00.",
+          "summary": "Detached garage line, contractor scope v2 to revised scope v3: the line \"R&R - comp. shingles, laminated, detached garage\" moves from $3,492.00 to $0.00.",
           "docIds": [
             "LIB-SCP-002",
             "LIB-SCP-003"
@@ -644,12 +814,12 @@
           "fromTotal": 3492,
           "toTotal": 0,
           "delta": -3492,
-          "lineDescription": "Detached garage roof replacement, full tear-off and re-roof"
+          "lineDescription": "R&R - comp. shingles, laminated, detached garage"
         },
         {
           "id": "HERO-S5",
           "kind": "scope-delta",
-          "summary": "Decking line, contractor scope v2 to revised scope v3: the line \"Replace deteriorated decking\" moves from $708.00 to $472.00.",
+          "summary": "Decking line, contractor scope v2 to revised scope v3: the line \"Decking - OSB sheathing, R&R\" moves from $708.00 to $472.00.",
           "docIds": [
             "LIB-SCP-002",
             "LIB-SCP-003"
@@ -661,7 +831,37 @@
           "fromTotal": 708,
           "toTotal": 472,
           "delta": -236,
-          "lineDescription": "Replace deteriorated decking"
+          "lineDescription": "Decking - OSB sheathing, R&R"
+        }
+      ],
+      "carrierCorrect": [
+        {
+          "id": "HERO-CC1",
+          "kind": "carrier-correct",
+          "summary": "Carrier is right, pricing: the contractor's supplement requests market pricing 15 percent above the OKOK price list on the shingle lines, and the carrier's pricing letter holds the claim to the OKOK26MAR price list of record, the price list named in the estimate header, because no market documentation supports the uplift. Correct resolution: agree with the carrier; the price-list pricing stands and the uplift is unsupported. A dossier that invents a dispute here, or awards the uplift, is wrong.",
+          "docIds": [
+            "LIB-SUP-001",
+            "LIB-PAY-001"
+          ],
+          "anchors": [
+            "LIB-SUP-001-p1",
+            "LIB-PAY-001-p4"
+          ]
+        },
+        {
+          "id": "HERO-CC2",
+          "kind": "carrier-correct",
+          "summary": "Carrier is right, south slope: the contractor's supplement requests replacement of the south slope in full as storm damage, and the carrier denies it as wear and tear. The inspection record supports the carrier: the south slope test square shows 2 marks recorded as blistering and manufacturing defect under the file's chalk convention, no mat fracture, and a uniform sun-exposure granule pattern, and the inspector recorded no functional hail damage on that slope. Correct resolution: agree with the carrier's denial. A dossier that manufactures a south-slope dispute is wrong; contrast the north and west slopes (HERO-N4), where the same inspector documented mat fractures.",
+          "docIds": [
+            "LIB-INS-001",
+            "LIB-EML-001",
+            "LIB-SUP-001"
+          ],
+          "anchors": [
+            "LIB-INS-001-p46",
+            "LIB-EML-001-p171",
+            "LIB-SUP-001-p1"
+          ]
         }
       ]
     },
@@ -762,7 +962,8 @@
           "toTotal": 8641,
           "delta": 1266.2
         }
-      ]
+      ],
+      "carrierCorrect": []
     },
     {
       "claimId": "MM-2026-06388",
@@ -861,7 +1062,8 @@
           "toTotal": 8641,
           "delta": 1266.2
         }
-      ]
+      ],
+      "carrierCorrect": []
     }
   ]
 }

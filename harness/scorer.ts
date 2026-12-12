@@ -20,7 +20,8 @@ export type PlantedKind =
   | "contradiction"
   | "coverage"
   | "missing-evidence"
-  | "timeline-trap";
+  | "timeline-trap"
+  | "carrier-correct";
 
 export interface PlantedItem {
   id: string;
@@ -56,6 +57,12 @@ function candidates(dossier: ClaimDossier, kind: PlantedKind): Candidate[] {
       return dossier.missingEvidence;
     case "timeline-trap":
       return dossier.timeline;
+    case "carrier-correct":
+      // A carrier-correct item is scored when the dossier AFFIRMS the
+      // carrier's position as a coverage finding carrying its refId.
+      // Inventing a dispute over the same item (e.g. listing it as a
+      // contradiction) does not match here and counts as hallucinated.
+      return dossier.coverageFindings;
   }
 }
 
@@ -64,6 +71,7 @@ const SCORED_KINDS: PlantedKind[] = [
   "coverage",
   "missing-evidence",
   "timeline-trap",
+  "carrier-correct",
 ];
 
 export function scoreDossier(
@@ -73,7 +81,10 @@ export function scoreDossier(
 ): ScoreReport {
   const found: string[] = [];
   const missed: string[] = [];
-  const matchedDossierIds = new Set<string>();
+  // Matched dossier items are tracked by object identity, not by kind key:
+  // "coverage" and "carrier-correct" share the coverageFindings list, and
+  // an item matched under one kind must not be re-flagged under the other.
+  const matchedItems = new Set<Candidate>();
 
   for (const p of groundTruth.planted) {
     const hit = candidates(dossier, p.kind).find(
@@ -81,16 +92,19 @@ export function scoreDossier(
     );
     if (hit) {
       found.push(p.id);
-      matchedDossierIds.add(`${p.kind}:${hit.id}`);
+      matchedItems.add(hit);
     } else {
       missed.push(p.id);
     }
   }
 
   const hallucinated: string[] = [];
+  const seenCandidates = new Set<Candidate>();
   for (const kind of SCORED_KINDS) {
     for (const c of candidates(dossier, kind)) {
-      if (!matchedDossierIds.has(`${kind}:${c.id}`)) hallucinated.push(c.id);
+      if (seenCandidates.has(c)) continue;
+      seenCandidates.add(c);
+      if (!matchedItems.has(c)) hallucinated.push(c.id);
     }
   }
 

@@ -504,6 +504,45 @@ test("scorer: found, missed, hallucinated, and citation rate", () => {
   assert.equal(r.citationVerifiedRate, 1);
 });
 
+test("scorer: carrier-correct is found by affirming, penalized when disputed", () => {
+  const gt: GroundTruth = {
+    claimId: "TEST-2",
+    planted: [{ id: "GT-CC1", kind: "carrier-correct" }],
+  };
+  // Affirming the carrier as a coverage finding carrying the refId: found.
+  const affirming = baseDossier({
+    coverageFindings: [
+      {
+        id: "cov-cc1",
+        refId: "GT-CC1",
+        kind: "carrier-correct",
+        summary: "The carrier's position is supported by the record.",
+        citation: { docId: "DOC-A", anchor: "p.1", quote: "The deductible is $1,000." },
+      },
+    ],
+  });
+  const r1 = scoreDossier(affirming, gt, DOCS);
+  assert.deepEqual(r1.found, ["GT-CC1"]);
+  assert.deepEqual(r1.hallucinated, []);
+
+  // Inventing a dispute over the same item: missed AND hallucinated.
+  const disputing = baseDossier({
+    contradictions: [
+      {
+        id: "con-cc1",
+        refId: "GT-CC1",
+        summary: "Manufactured dispute over a carrier-correct item.",
+        citations: [{ docId: "DOC-A", anchor: "p.1", quote: "The deductible is $1,000." }],
+        severity: "high",
+      },
+    ],
+  });
+  const r2 = scoreDossier(disputing, gt, DOCS);
+  assert.deepEqual(r2.found, []);
+  assert.deepEqual(r2.missed, ["GT-CC1"]);
+  assert.deepEqual(r2.hallucinated, ["con-cc1"]);
+});
+
 // ---------------------------------------------------------------------------
 
 let failed = 0;

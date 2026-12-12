@@ -84,6 +84,7 @@ export interface GTClaim {
   timelineTraps: GTEntry[];
   missingEvidence: GTEntry[];
   scopeDeltas: (GTEntry & { fromTotal: number; toTotal: number; delta: number })[];
+  carrierCorrect: GTEntry[];
 }
 
 interface GTFile {
@@ -108,6 +109,7 @@ export function scorerGroundTruth(claim: GTClaim): GroundTruth {
       ...claim.contradictions.map((e) => ({ id: e.id, kind: "contradiction" as const, description: e.summary })),
       ...claim.timelineTraps.map((e) => ({ id: e.id, kind: "timeline-trap" as const, description: e.summary })),
       ...claim.missingEvidence.map((e) => ({ id: e.id, kind: "missing-evidence" as const, description: e.summary })),
+      ...(claim.carrierCorrect ?? []).map((e) => ({ id: e.id, kind: "carrier-correct" as const, description: e.summary })),
     ],
   };
 }
@@ -117,16 +119,23 @@ export function scorerGroundTruth(claim: GTClaim): GroundTruth {
 // ---------------------------------------------------------------------------
 
 export interface ScopeLine {
+  code: string; // Xactimate category + selector, e.g. "RFG 300"
   description: string;
   qty: number;
   unit: string;
   unitPrice: number;
-  lineTotal: number;
+  lineTotal: number; // the line RCV column
+  depreciation: number;
+  acv: number;
   rowText: string; // the verbatim table row, usable as a citation quote
   anchor: string;
 }
 
-const ROW_RE = /\| ([^|]+?) \| ([\d.]+) \| (\w+) \| \$([\d,]+\.\d\d) \| \$([\d,]+\.\d\d) \|/;
+// Xactimate row anatomy (corpus v2): | CODE | description | qty | unit |
+// unit price | RCV | depreciation | ACV |. Area subheader rows and summary
+// lines do not match and are ignored. Line totals are the RCV column.
+const ROW_RE =
+  /\| ([A-Z]{3} \d{3}) \| ([^|]+?) \| ([\d.]+) \| (\w+) \| \$([\d,]+\.\d\d) \| \$([\d,]+\.\d\d) \| \$([\d,]+\.\d\d) \| \$([\d,]+\.\d\d) \|/;
 
 export function parseScopeLines(docText: string, docId: string): ScopeLine[] {
   const lines: ScopeLine[] = [];
@@ -140,11 +149,14 @@ export function parseScopeLines(docText: string, docId: string): ScopeLine[] {
       const m = raw.match(ROW_RE);
       if (!m) continue;
       lines.push({
-        description: m[1].trim(),
-        qty: Number(m[2]),
-        unit: m[3],
-        unitPrice: Number(m[4].replace(/,/g, "")),
-        lineTotal: Number(m[5].replace(/,/g, "")),
+        code: m[1].trim(),
+        description: m[2].trim(),
+        qty: Number(m[3]),
+        unit: m[4],
+        unitPrice: Number(m[5].replace(/,/g, "")),
+        lineTotal: Number(m[6].replace(/,/g, "")),
+        depreciation: Number(m[7].replace(/,/g, "")),
+        acv: Number(m[8].replace(/,/g, "")),
         rowText: raw.trim(),
         anchor: anchor || docId,
       });
