@@ -303,6 +303,41 @@ test("client: strict wire dossier is normalized before validation", async () => 
   assert.equal(r.dossier.nextTasks[0].dueHint, undefined);
 });
 
+test("client: onRawResponse fires with the verbatim content BEFORE validation rejects an invalid dossier", async () => {
+  // The Lane I reduced-pack defect: a real response came back, validation
+  // rejected it, and nothing had persisted the raw content, so the dossier
+  // was unrecoverable. The hook must fire first, with the exact bytes.
+  const rawContent = JSON.stringify({ claimId: "WIRE-BAD", coverageFindings: "not-an-array" });
+  const payload = {
+    choices: [{ message: { content: rawContent } }],
+    usage: { prompt_tokens: 42, completion_tokens: 7 },
+  };
+  const fakeFetch = (async () => ({
+    ok: true,
+    status: 200,
+    text: async () => "",
+    json: async () => payload,
+  })) as unknown as typeof fetch;
+  const c = new SavantClient({
+    apiKey: "test-key-not-real",
+    fetchImpl: fakeFetch,
+    sleepImpl: async () => {},
+  });
+  const seen: Array<{ content: string | null; promptTokens: number }> = [];
+  await assert.rejects(
+    c.runDossier("pack", {
+      onRawResponse: (raw) => {
+        seen.push({ content: raw.content, promptTokens: raw.usage.promptTokens });
+      },
+    }),
+    /schema validation/,
+    "an invalid dossier must still be rejected",
+  );
+  assert.equal(seen.length, 1, "the raw-response hook must fire even when the dossier is invalid");
+  assert.equal(seen[0].content, rawContent, "hook receives the verbatim completion, unparsed");
+  assert.equal(seen[0].promptTokens, 42, "hook receives usage captured before validation");
+});
+
 // ---------------------------------------------------------------------------
 // Schema
 // ---------------------------------------------------------------------------

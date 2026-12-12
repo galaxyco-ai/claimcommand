@@ -11,9 +11,18 @@
 // The raw dossier and the citation-verified dossier are saved into the run
 // directory as the demo replay artifacts. Harness steps are identical to
 // the mock pipeline; only the dossier source changes.
+//
+// PERSIST-FIRST DISCIPLINE (Lane K fix, the Lane I reduced-pack lesson):
+// the run directory is created BEFORE the model call, and the verbatim
+// completion is written to response-raw.txt the moment it arrives (via
+// the client's onRawResponse hook), before any validation runs. If the
+// dossier then fails validation, FAILURE.md and a schemaValid=false
+// report are written into the same directory and NO score is claimed.
+// The earlier version validated first and threw, destroying the only
+// copy of a real model response (the reduced-pack dossier, unrecoverable).
 
 import { execFileSync } from "node:child_process";
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { SavantClient } from "../savant/savant.js";
 import { validateDossier } from "../savant/schema.js";
@@ -27,7 +36,8 @@ import {
   loadGroundTruth,
   heroClaim,
   scorerGroundTruth,
-  writeRunReport,
+  writeRunReportTo,
+  stamp,
   scoreTableMd,
   parseScopeLines,
   scopeTotal,
@@ -98,12 +108,78 @@ async function main(): Promise<void> {
   }
 
   // ---- Live run -----------------------------------------------------------
+  const isHero = claimArg === "hero";
+  const kind = isHero ? "savant-live" : "savant-live-fleet";
+  const label = isHero
+    ? `Savant Whole-File Pass (LIVE, subq-savant-1.4)${variant ? ` [${variant}]` : ""}`
+    : `Savant Whole-File Pass (LIVE pilot, fleet claim ${claim.claimId})`;
+
+  // Run directory created UP FRONT so the raw response lands on disk the
+  // moment it returns, before any validation runs (sectioned-runner
+  // discipline, now on the broad-ask path too).
+  const dir = join(REPO, "runs", `${stamp()}-${kind}`);
+  mkdirSync(dir, { recursive: true });
+
   const ledgerPath = join(REPO, "runs", "live-ledger.jsonl");
   const client = new SavantClient({ mock: false, ledgerPath });
   console.log(
     `LIVE run: claim ${claim.claimId}, pack ~${packTokens} est tokens, effort ${effort}. Calling subq-savant-1.4...`,
   );
-  const run = await client.runDossier(packText, { effort, promptVersion: "dossier-v1.1" });
+  console.log(`Run directory: ${dir}`);
+  let run;
+  try {
+    run = await client.runDossier(packText, {
+      effort,
+      promptVersion: "dossier-v1.1",
+      onRawResponse: ({ content, usage }) => {
+        if (content !== null) {
+          writeFileSync(join(dir, "response-raw.txt"), content + "\n", "utf8");
+        }
+        writeFileSync(join(dir, "response-usage.json"), JSON.stringify(usage, null, 2) + "\n", "utf8");
+      },
+    });
+  } catch (e) {
+    // Evidence first, no score claimed: the raw response (when one came
+    // back) is already on disk via onRawResponse. Record the failure in
+    // the run directory and in a schemaValid=false report, then exit
+    // nonzero so the failure is visible to automation.
+    const msg = e instanceof Error ? e.message : String(e);
+    const sgt = scorerGroundTruth(claim);
+    writeFileSync(
+      join(dir, "FAILURE.md"),
+      `# Live run: FAILED before scoring\n\nThe model call returned, but the dossier could not be carried into the harness (validation or response error), so no harness scoring was possible and no score is claimed.\n\nError: ${msg}\n\nThe verbatim completion, if one was returned, is saved in this directory as response-raw.txt with response-usage.json (usage captured before validation). Per-call ledger discipline: a failed parse appends no ledger entry in the client, so response-usage.json is the usage record for this attempt.\n`,
+      "utf8",
+    );
+    const failReport: RunReport = {
+      kind,
+      mock: false,
+      label,
+      generatedAt: new Date().toISOString(),
+      claimId: claim.claimId,
+      packHash: packHashExpected,
+      packEstimatedTokens: packTokens,
+      schemaValid: false,
+      citations: { total: 0, verified: 0, verifiedRate: 1, struck: [] },
+      money: { ok: false, recomputed: null, discrepancies: [] },
+      timeline: { ok: false, issues: [] },
+      score: {
+        planted: sgt.planted.length, found: 0, missed: sgt.planted.length, hallucinated: 0,
+        foundIds: [], missedIds: [], hallucinatedIds: [], citationVerifiedRate: null,
+      },
+      dollars: { checks: [], allCorrect: false },
+      notes: [
+        ...(variant
+          ? [`VARIANT DISCLOSURE: this run used the ${variant}. It is NOT the canonical single full-pack configuration; it is labeled as a variant here, in the README, and in comparison.md wherever its numbers appear.`]
+          : []),
+        "OUTCOME: FAILED before scoring. The dossier did not survive validation (or the response errored); see FAILURE.md in this run directory. The raw response was persisted before validation (response-raw.txt) and is NOT lost.",
+        `Error: ${msg}`,
+      ],
+    };
+    writeRunReportTo(dir, failReport);
+    console.error(`LIVE run FAILED before scoring: ${msg}`);
+    console.error(`Failure evidence written to ${dir}`);
+    process.exit(1);
+  }
   console.log(
     `LIVE run returned in ${run.latencyMs} ms. usage: in=${run.usage.promptTokens} out=${run.usage.completionTokens} cached=${run.usage.cachedTokens} reasoning=${run.usage.reasoningTokens ?? 0}`,
   );
@@ -150,13 +226,10 @@ async function main(): Promise<void> {
   };
   dollars.allCorrect = dollars.checks.every((c) => c.ok) && money.ok;
 
-  const isHero = claimArg === "hero";
   const report: RunReport = {
-    kind: isHero ? "savant-live" : "savant-live-fleet",
+    kind,
     mock: false,
-    label: isHero
-      ? `Savant Whole-File Pass (LIVE, subq-savant-1.4)${variant ? ` [${variant}]` : ""}`
-      : `Savant Whole-File Pass (LIVE pilot, fleet claim ${claim.claimId})`,
+    label,
     generatedAt: new Date().toISOString(),
     claimId: claim.claimId,
     packHash: run.ledger.packHash,
@@ -188,12 +261,12 @@ async function main(): Promise<void> {
         : []),
       "LIVE run: real subq-savant-1.4 call via the SubQ API. Dossier source is the model; every verification and scoring step is the deterministic harness, unchanged from mock mode.",
       `Latency ${run.latencyMs} ms; usage in=${run.usage.promptTokens}, out=${run.usage.completionTokens}, cached=${run.usage.cachedTokens}, reasoning=${run.usage.reasoningTokens ?? 0}; estimated cost $${run.ledger.estimatedCostUsd.toFixed(4)} at list prices.`,
-      "dossier.json (raw model output) and dossier-verified.json (after the citation verifier struck unverifiable assertions) are saved in this run directory as the demo replay artifacts.",
+      "response-raw.txt (the verbatim model completion, persisted the moment it arrived, before validation), dossier.json (raw model output, parsed) and dossier-verified.json (after the citation verifier struck unverifiable assertions) are saved in this run directory as the demo replay artifacts.",
       "No separate low-effort extraction pass exists in the pipeline: the dossier call is the single structured pass, so there was no extraction step to run.",
     ],
   };
 
-  const dir = writeRunReport(report);
+  writeRunReportTo(dir, report);
   writeFileSync(join(dir, "dossier.json"), JSON.stringify(run.dossier, null, 2) + "\n", "utf8");
   writeFileSync(join(dir, "dossier-verified.json"), JSON.stringify(verified, null, 2) + "\n", "utf8");
   console.log(`Report written to ${dir}`);

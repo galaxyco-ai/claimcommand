@@ -256,12 +256,16 @@ export interface RunReport {
   notes: string[];
 }
 
-export function writeRunReport(report: RunReport): string {
-  const dir = join(REPO, "runs", `${stamp()}-${report.kind}`);
+/** Write a run report into a caller-chosen directory (created if needed). */
+export function writeRunReportTo(dir: string, report: RunReport): string {
   mkdirSync(dir, { recursive: true });
   writeFileSync(join(dir, "report.json"), JSON.stringify(report, null, 2) + "\n", "utf8");
   writeFileSync(join(dir, "report.md"), renderReportMd(report), "utf8");
   return dir;
+}
+
+export function writeRunReport(report: RunReport): string {
+  return writeRunReportTo(join(REPO, "runs", `${stamp()}-${report.kind}`), report);
 }
 
 export function scoreTableMd(r: RunReport): string {

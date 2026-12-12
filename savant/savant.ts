@@ -113,6 +113,13 @@ export interface DossierRunOptions {
   // other than the full dossier schema (e.g. a subset for a split pass).
   schema?: Record<string, unknown>;
   schemaName?: string;
+  // Evidence hook (runDossier only): invoked with the RAW completion
+  // content and the usage the moment a live response arrives, BEFORE any
+  // parsing or validation runs. Callers persist it so a dossier that
+  // later fails validation is never lost. The Lane I reduced-pack run is
+  // the lesson: the pipeline validated first, the client threw, and the
+  // only copy of a real model response was thrown away unrecoverable.
+  onRawResponse?: (raw: { content: string | null; usage: Usage }) => void;
 }
 
 export interface StructuredRunResult {
@@ -231,9 +238,19 @@ export class SavantClient {
         cachedTokens: 0,
         reasoningTokens: 0,
       };
+      opts.onRawResponse?.({ content: JSON.stringify(dossier), usage });
     } else {
       const data = await this.postWithRetry(body);
       usage = parseUsage(data);
+      // Persist-first discipline: hand the caller the verbatim completion
+      // BEFORE parseDossier can throw on it. A validation failure must
+      // never destroy the only copy of the model's response.
+      const rawContent = (data as { choices?: Array<{ message?: { content?: unknown } }> })
+        ?.choices?.[0]?.message?.content;
+      opts.onRawResponse?.({
+        content: typeof rawContent === "string" ? rawContent : null,
+        usage,
+      });
       dossier = parseDossier(data);
     }
 
