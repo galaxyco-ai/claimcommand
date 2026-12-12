@@ -1,0 +1,19 @@
+{
+  "claimId": "PA-2026-31148",
+  "supplementLines": [
+    {
+      "argument": "Carrier v1 allowed 26 SQ at $176 ($4,576); carrier v3 now allows 26 SQ at $188 ($4,888), matching contractor v2. No remaining supplement on this line; the v1-to-v3 change is $312.",
+      "carrierAmount": 4888,
+      "citation": {
+        "anchor": "LIB-SCP-003-p1",
+        "docId": "LIB-SCP-003",
+        "quote": "| RFG 100 | Remove - comp. shingles, one layer | 26 | SQ | $188.00 | $4,888.00 | $0.00 | $4,888.00 |"
+      },
+      "contractorAmount": 4888,
+      "delta": 0,
+      "description": "RFG 100 - Remove comp. shingles, one layer",
+      "id": "RFG100",
+      "refId": "RFG100"
+    }
+  ]
+}

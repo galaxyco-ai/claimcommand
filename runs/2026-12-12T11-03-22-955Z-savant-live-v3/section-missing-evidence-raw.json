@@ -1,0 +1,236 @@
+{
+  "claimId": "",
+  "missingEvidence": [
+    {
+      "citation": {
+        "anchor": "LIB-CRM-001-p1",
+        "docId": "LIB-CRM-001",
+        "quote": "Also attached to the referral in the CRM: the National Weather Service storm report for March 3, 2026, confirming hail at the property address on the date of loss."
+      },
+      "description": "National Weather Service storm report for March 3, 2026, said to be attached to the CRM referral but not present in the pack (expected from Red Plains Roofing LLC / JobNimbus referral packet).",
+      "expectedFrom": "Red Plains Roofing LLC / JobNimbus referral packet",
+      "id": "MISS-001",
+      "refId": "LIB-CRM-001-p1"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-CRM-001-p1",
+        "docId": "LIB-CRM-001",
+        "quote": "the signed repair contract between the homeowners and Red Plains Roofing LLC, received with the referral packet and filed with this record."
+      },
+      "description": "Signed repair contract between the homeowners and Red Plains Roofing LLC, received with the referral packet but not present in the pack (expected from the homeowners / Red Plains Roofing LLC).",
+      "expectedFrom": "homeowners / Red Plains Roofing LLC",
+      "id": "MISS-002",
+      "refId": "LIB-CRM-001-p1"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-PHO-001-p1",
+        "docId": "LIB-PHO-001",
+        "quote": "Set A: carrier inspection photographs, March 12, 2026 (Marek Field Services), entries in this log. Set B: contractor site photographs, April 2026, sets PS-2201 through PS-2209. Set C: south slope test square photographs, set PS-2210 through PS-2226, received August 9, 2026 and attached to this log. Set D: build and completion photographs, September and October 2026."
+      },
+      "description": "Actual photograph images indexed by the photo log for Sets A-D (carrier March 12 inspection, contractor April sets PS-2201 through PS-2209, south slope test squares PS-2210 through PS-2226, and build/completion photographs, including the completion photographs required by the Loss Settlement condition); only the text log entries are in the pack (expected from Marek Field Services, Red Plains Roofing LLC, and Prairie Alliance Mutual Insurance Co. as applicable).",
+      "expectedFrom": "Marek Field Services / Red Plains Roofing LLC / Prairie Alliance Mutual Insurance Co.",
+      "id": "MISS-003",
+      "refId": "LIB-PHO-001-p1"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-NOT-001-p12",
+        "docId": "LIB-NOT-001",
+        "quote": "JobNimbus sync: the contractor's complete photo set was received and uploaded to the job, 214 photographs including the rear slope and the hallway ceiling, before the referral was sent."
+      },
+      "description": "The contractor's complete 214-photograph set, including the rear slope and hallway ceiling, referenced as received and uploaded but not present as images in the pack (expected from Red Plains Roofing LLC).",
+      "expectedFrom": "Red Plains Roofing LLC",
+      "id": "MISS-004",
+      "refId": "LIB-NOT-001-p12"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-POL-001-p1",
+        "docId": "LIB-POL-001",
+        "quote": "This document contains excerpts of the policy only; the complete policy form is not part of this claim file."
+      },
+      "description": "Complete policy form for PA-HO-2204917; only excerpts are in the pack (expected from Prairie Alliance Mutual Insurance Co. / policyholder).",
+      "expectedFrom": "Prairie Alliance Mutual Insurance Co. / policyholder",
+      "id": "MISS-005",
+      "refId": "LIB-POL-001-p1"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-NOT-001-p6",
+        "docId": "LIB-NOT-001",
+        "quote": "He said his own recorded statement, given to the carrier on March 5, 2026, was transcribed and filed with the claim by the carrier's intake unit, and he referred us to that transcript for his account of the storm."
+      },
+      "description": "Homeowner's March 5, 2026 recorded-statement transcript, referenced as transcribed and filed by the carrier's intake unit but not present in the pack (expected from Prairie Alliance Mutual Insurance Co. intake unit).",
+      "expectedFrom": "Prairie Alliance Mutual Insurance Co. intake unit",
+      "id": "MISS-006",
+      "refId": "LIB-NOT-001-p6"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-NOT-001-p68",
+        "docId": "LIB-NOT-001",
+        "quote": "The direction to pay signed by the homeowner is noted; it does not change the loss draft checklist the servicer is working from."
+      },
+      "description": "Signed direction to pay from the homeowner, referenced repeatedly but not present in the pack (expected from the homeowner).",
+      "expectedFrom": "homeowner",
+      "id": "MISS-007",
+      "refId": "LIB-NOT-001-p68"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-NOT-001-p78",
+        "docId": "LIB-NOT-001",
+        "quote": "The contractor sent a copy of the city building permit to the carrier by email, and a copy was sent for this file. Permit number and issue date are on the copy."
+      },
+      "description": "City building permit copy showing permit number and issue date, referenced as sent to the carrier and this file but not present in the pack (expected from Red Plains Roofing LLC / city permit office).",
+      "expectedFrom": "Red Plains Roofing LLC / city permit office",
+      "id": "MISS-008",
+      "refId": "LIB-NOT-001-p78"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-NOT-001-p122",
+        "docId": "LIB-NOT-001",
+        "quote": "A shingle sample from the rear slope was sent to the laboratory for identification and discontinued-product analysis on August 3, 2026, at the contractor's request. The laboratory report is expected before the build and will be filed when it arrives."
+      },
+      "description": "Laboratory report for the rear-slope shingle sample sent August 3, 2026; referenced as expected before the build but not present in the pack (expected from the laboratory / Red Plains Roofing LLC).",
+      "expectedFrom": "laboratory / Red Plains Roofing LLC",
+      "id": "MISS-009",
+      "refId": "LIB-NOT-001-p122"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-EML-001-p263",
+        "docId": "LIB-EML-001",
+        "quote": "The installed shingle was discontinued in 2021 and cannot be matched in color or profile; the manufacturer's discontinuation letter is attached to this email."
+      },
+      "description": "Manufacturer's discontinuation letter, referenced as attached to the July 22, 2026 email but not present in the pack (expected from the manufacturer / Red Plains Roofing LLC).",
+      "expectedFrom": "manufacturer / Red Plains Roofing LLC",
+      "id": "MISS-010",
+      "refId": "LIB-EML-001-p263"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-EML-001-p276",
+        "docId": "LIB-EML-001",
+        "quote": "Per our engineer's report, the front slope shows no functional hail damage, and the creasing noted by your crew is consistent with foot traffic and installation. The desk is relying on the engineer's findings on this slope."
+      },
+      "description": "Engineer's report on the front slope, relied on by the desk for denial but not present in the pack (expected from Prairie Alliance Mutual Insurance Co. / its engineer).",
+      "expectedFrom": "Prairie Alliance Mutual Insurance Co. / its engineer",
+      "id": "MISS-011",
+      "refId": "LIB-EML-001-p276"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-NOT-001-p68",
+        "docId": "LIB-NOT-001",
+        "quote": "The contractor's moisture readings for the hallway ceiling and the attic deck, taken July 14, 2026, are in the attached readings log; the readings show the deck dry and the ceiling at 9 percent moisture, and the adjuster was walked through them on the call."
+      },
+      "description": "Attached moisture readings log for the July 14, 2026 hallway-ceiling and attic-deck readings, referenced but not present in the pack (expected from Red Plains Roofing LLC).",
+      "expectedFrom": "Red Plains Roofing LLC",
+      "id": "MISS-012",
+      "refId": "LIB-NOT-001-p68"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-EML-001-p218",
+        "docId": "LIB-EML-001",
+        "quote": "Attached is our supplement package for this claim: the contractor's scope version 2, the comparison sheet, and the supporting photographs."
+      },
+      "description": "Supplement comparison sheet from the July 6, 2026 supplement package; scope version 2 is present, but the comparison sheet is not in the pack (expected from Red Plains Roofing LLC).",
+      "expectedFrom": "Red Plains Roofing LLC",
+      "id": "MISS-013",
+      "refId": "LIB-EML-001-p218"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-NOT-001-p121",
+        "docId": "LIB-NOT-001",
+        "quote": "The carrier will not move the supplement further until the contractor supplies the south slope test square photographs and the decking supplier invoice behind the decking line. Both items are demanded in the carrier's counterargument position."
+      },
+      "description": "Decking supplier invoice supporting the decking line, demanded by the carrier but not present in the pack (expected from Red Plains Roofing LLC / decking supplier).",
+      "expectedFrom": "Red Plains Roofing LLC / decking supplier",
+      "id": "MISS-014",
+      "refId": "LIB-NOT-001-p121"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-SCP-001-p1",
+        "docId": "LIB-SCP-001",
+        "quote": "Estimator: D. Kessler, desk adjuster (written from the Marek Field Services inspection record of March 12, 2026)."
+      },
+      "description": "Marek Field Services inspection record of March 12, 2026, used to write carrier scope version 1 but not present in the pack (expected from Marek Field Services / Prairie Alliance Mutual Insurance Co.).",
+      "expectedFrom": "Marek Field Services / Prairie Alliance Mutual Insurance Co.",
+      "id": "MISS-015",
+      "refId": "LIB-SCP-001-p1"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-EML-001-p330",
+        "docId": "LIB-EML-001",
+        "quote": "The second increase is approved in the amount of 1,512.50, per the Marek reinspection report of August 13, 2026."
+      },
+      "description": "Marek reinspection report of August 13, 2026, referenced as the basis for the second increase but not present in the pack (expected from Marek Field Services / Prairie Alliance Mutual Insurance Co.).",
+      "expectedFrom": "Marek Field Services / Prairie Alliance Mutual Insurance Co.",
+      "id": "MISS-016",
+      "refId": "LIB-EML-001-p330"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-NOT-001-p161",
+        "docId": "LIB-NOT-001",
+        "quote": "Increase number 2 logged: 1,512.50, per the carrier's approval letter of August 13, 2026."
+      },
+      "description": "Carrier's August 13, 2026 approval letter for increase number 2, referenced but not present in the pack (expected from Prairie Alliance Mutual Insurance Co.).",
+      "expectedFrom": "Prairie Alliance Mutual Insurance Co.",
+      "id": "MISS-017",
+      "refId": "LIB-NOT-001-p161"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-NOT-001-p328",
+        "docId": "LIB-NOT-001",
+        "quote": "The city final inspection passed on October 5, 2026 and the inspection certificate will follow for the file."
+      },
+      "description": "City final inspection certificate for the October 5, 2026 passed inspection, referenced as following for the file but not present in the pack (expected from the city / Red Plains Roofing LLC).",
+      "expectedFrom": "city / Red Plains Roofing LLC",
+      "id": "MISS-018",
+      "refId": "LIB-NOT-001-p328"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-INV-001-p51",
+        "docId": "LIB-INV-001",
+        "quote": "The invoice references the certificate of completion and the completion photographs, and notes that the contractor's Form W-9 will follow for payment processing."
+      },
+      "description": "Contractor's Form W-9, referenced as following for payment processing but not present in the pack (expected from Red Plains Roofing LLC).",
+      "expectedFrom": "Red Plains Roofing LLC",
+      "id": "MISS-019",
+      "refId": "LIB-INV-001-p51"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-NOT-001-p92",
+        "docId": "LIB-NOT-001",
+        "quote": "Inbound email summary (automated): the carrier's email of July 24, 2026 is summarized by the mail system as follows: the carrier approved the full supplement as submitted, and the remaining items will be handled at the final invoice. Filed to the claim from the summary."
+      },
+      "description": "Original carrier email of July 24, 2026 approving the full supplement; only an automated summary is in the pack (expected from Prairie Alliance Mutual Insurance Co.).",
+      "expectedFrom": "Prairie Alliance Mutual Insurance Co.",
+      "id": "MISS-020",
+      "refId": "LIB-NOT-001-p92"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-NOT-001-p68",
+        "docId": "LIB-NOT-001",
+        "quote": "The direction to pay signed by the homeowner is noted; it does not change the loss draft checklist the servicer is working from."
+      },
+      "description": "The loss draft checklist the servicer is working from, referenced but not present in the pack (expected from First Plains Mortgage / the mortgagee's loss draft department).",
+      "expectedFrom": "First Plains Mortgage / mortgagee loss draft department",
+      "id": "MISS-021",
+      "refId": "LIB-NOT-001-p68"
+    }
+  ]
+}
