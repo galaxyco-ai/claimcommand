@@ -1,0 +1,82 @@
+{
+  "packFile": "pack-v3/context-pack.txt",
+  "claimId": "PA-2026-31148",
+  "corpus": "v3",
+  "prefixTokens": 229,
+  "documents": [
+    {
+      "libraryId": "LIB-CRM-001",
+      "role": "crm-referral",
+      "chars": 25696,
+      "estimatedTokens": 6424,
+      "sha256": "cabb9eddc1f5cdc192e3bfef1068e1d53dc9c0ea725f2b50a7faf129224b3c83"
+    },
+    {
+      "libraryId": "LIB-SCP-001",
+      "role": "scope-v1-existing",
+      "chars": 3364,
+      "estimatedTokens": 841,
+      "sha256": "4145fc5856a2d4b7258e323e584a9347a57acbf2900d50e0af2bab54cba5fcac"
+    },
+    {
+      "libraryId": "LIB-NOT-001",
+      "role": "claim-notes",
+      "chars": 905729,
+      "estimatedTokens": 226433,
+      "sha256": "667f589333e8ad62a01097b651e59f0c12d858fd1b0180e1362f6f9bcaffb69c"
+    },
+    {
+      "libraryId": "LIB-EML-001",
+      "role": "email-thread",
+      "chars": 1008209,
+      "estimatedTokens": 252053,
+      "sha256": "2aa5f8e47e2fd574b0095d336fcbedf04daf6200d551fe3a5d307feeed949fdd"
+    },
+    {
+      "libraryId": "LIB-SCP-002",
+      "role": "scope-v2-supplement",
+      "chars": 3988,
+      "estimatedTokens": 997,
+      "sha256": "26f01b2a5e19322c30a392629f9e9a096565da750335eae6769d75f8c335e433"
+    },
+    {
+      "libraryId": "LIB-SCP-003",
+      "role": "scope-v3-revised",
+      "chars": 3796,
+      "estimatedTokens": 949,
+      "sha256": "0c3fff5f430d1723462545bd1f4cb8059032dac4ae31a762d010f5f0dff23ff9"
+    },
+    {
+      "libraryId": "LIB-INV-001",
+      "role": "invoices",
+      "chars": 179822,
+      "estimatedTokens": 44956,
+      "sha256": "053c24c52795db834e18542bc5c22f35ee9c24dc44d4f5d5b7ff92842c73d745"
+    },
+    {
+      "libraryId": "LIB-PHO-001",
+      "role": "photo-log",
+      "chars": 429030,
+      "estimatedTokens": 107258,
+      "sha256": "8d289cf77164721ccbe6a8ec0c9d3ef7014f410194b99f779e7c13c392b3bac4"
+    },
+    {
+      "libraryId": "LIB-MEA-001",
+      "role": "measurement",
+      "chars": 1219,
+      "estimatedTokens": 305,
+      "sha256": "ee890cccb03300a8b5a0935c6a6c54765b6629a38c7f578381e177dad7c154a0"
+    },
+    {
+      "libraryId": "LIB-POL-001",
+      "role": "policy-excerpts",
+      "chars": 90558,
+      "estimatedTokens": 22640,
+      "sha256": "9ad3b3ade363ae68a3dc030a717bd3b60bc87873bde73cd84369e80fa81e4e1b"
+    }
+  ],
+  "totalChars": 2652325,
+  "totalEstimatedTokens": 663085,
+  "tokenEstimateMethod": "chars / 4, rounded up per document",
+  "sha256": "9df73e35d50f3381a22c122db16e0a612572e61d694d516da1657b12657bc968"
+}

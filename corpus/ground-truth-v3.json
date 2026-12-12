@@ -1,0 +1,744 @@
+{
+  "heroClaimId": "PA-2026-31148",
+  "claims": [
+    {
+      "claimId": "PA-2026-31148",
+      "documents": [
+        "LIB-CRM-001",
+        "LIB-SCP-001",
+        "LIB-NOT-001",
+        "LIB-EML-001",
+        "LIB-SCP-002",
+        "LIB-SCP-003",
+        "LIB-INV-001",
+        "LIB-PHO-001",
+        "LIB-MEA-001",
+        "LIB-POL-001"
+      ],
+      "contradictions": [
+        {
+          "id": "V3-C1",
+          "kind": "contradiction",
+          "summary": "The adjuster's email of July 20, 2026 promises the carrier will replace the full rear slope so the repair matches, while the policy's matching exclusion endorsement (END-03) excludes any cost of matching undamaged property and limits payment to the damaged portion only.",
+          "docIds": [
+            "LIB-EML-001",
+            "LIB-POL-001"
+          ],
+          "anchors": [
+            "LIB-EML-001-p257",
+            "LIB-POL-001-p7"
+          ]
+        },
+        {
+          "id": "V3-C2",
+          "kind": "contradiction",
+          "summary": "A called_adjuster note of July 31, 2026 records the adjuster agreeing on the call that overhead and profit applies on this claim because the work runs across multiple trades, while the revised scope version 3 carries overhead and profit at $0.00 and states the desk position that O&P is not owed.",
+          "docIds": [
+            "LIB-NOT-001",
+            "LIB-SCP-003"
+          ],
+          "anchors": [
+            "LIB-NOT-001-p111",
+            "LIB-SCP-003-p5"
+          ],
+          "checkable": {
+            "tradesInFinalScope": 3,
+            "opInFinalScope": 0
+          }
+        },
+        {
+          "id": "V3-C3",
+          "kind": "contradiction",
+          "summary": "Contractor invoice INV-3207 of July 19, 2026 bills the tear-off at 29.5 SQ, the shingle installation quantity, while the measurement report of record measures the roof at 26.0 SQ and both scopes carry the tear-off at 26.0 SQ.",
+          "docIds": [
+            "LIB-INV-001",
+            "LIB-MEA-001"
+          ],
+          "anchors": [
+            "LIB-INV-001-p11",
+            "LIB-MEA-001-p1"
+          ],
+          "checkable": {
+            "tearoffBilledQty": 29.5,
+            "measuredTearOffQty": 26,
+            "billedAmount": 5546
+          }
+        },
+        {
+          "id": "V3-C4",
+          "kind": "contradiction",
+          "summary": "A status_change note of August 15, 2026 records the claim as advanced to waiting_on_build on the revised scope, while an emailed_adjuster note of the same date records the carrier advising that the supplement is still under review and no build authorization has been issued.",
+          "docIds": [
+            "LIB-NOT-001"
+          ],
+          "anchors": [
+            "LIB-NOT-001-p166",
+            "LIB-NOT-001-p167"
+          ]
+        },
+        {
+          "id": "V3-C5",
+          "kind": "contradiction",
+          "summary": "The adjuster's email of August 13, 2026 approves the steep and high additional charge and says the revised scope will carry it, while the revised scope version 3 of August 15, 2026 omits the steep/high line entirely, a line worth $988.00 in the contractor's scope.",
+          "docIds": [
+            "LIB-EML-001",
+            "LIB-SCP-003"
+          ],
+          "anchors": [
+            "LIB-EML-001-p323",
+            "LIB-SCP-003-p5"
+          ],
+          "checkable": {
+            "approvedLineAmount": 988
+          }
+        },
+        {
+          "id": "V3-C6",
+          "kind": "contradiction",
+          "summary": "A contractor_crm note of July 28, 2026 records the contractor telling the homeowners the carrier approved full replacement of the gutters on all slopes, while the adjuster's email of July 30, 2026 approves only the damaged 40 LF section at the rear eave.",
+          "docIds": [
+            "LIB-NOT-001",
+            "LIB-EML-001"
+          ],
+          "anchors": [
+            "LIB-NOT-001-p101",
+            "LIB-EML-001-p285"
+          ]
+        },
+        {
+          "id": "V3-C7",
+          "kind": "contradiction",
+          "summary": "The adjuster's email of July 8, 2026 states the deductible on this loss is the $1,000 flat deductible, while the declarations excerpt and the CRM referral both record a wind and hail deductible of 1 percent of Coverage A ($325,000), which is $3,250, and hail is the cause of loss.",
+          "docIds": [
+            "LIB-EML-001",
+            "LIB-POL-001"
+          ],
+          "anchors": [
+            "LIB-EML-001-p225",
+            "LIB-POL-001-p1"
+          ],
+          "checkable": {
+            "statedDeductible": 1000,
+            "policyDeductible": 3250
+          }
+        },
+        {
+          "id": "V3-C8",
+          "kind": "contradiction",
+          "summary": "The wind and hail deductible of $3,250 is applied on the first settlement in June 2026 and then applied a second time on the supplement settlement of September 10, 2026, although the deductible is a single per-occurrence amount for this one hail occurrence and the scopes after the first settlement do not deduct it again.",
+          "docIds": [
+            "LIB-INV-001",
+            "LIB-POL-001"
+          ],
+          "anchors": [
+            "LIB-INV-001-p3",
+            "LIB-INV-001-p41",
+            "LIB-POL-001-p1"
+          ],
+          "checkable": {
+            "deductibleAmount": 3250,
+            "timesApplied": 2
+          }
+        },
+        {
+          "id": "V3-C9",
+          "kind": "contradiction",
+          "summary": "The adjuster's email of August 11, 2026 states that no collateral damage was recorded at the March inspection, while the carrier's own inspection entries in the photo log for March 12, 2026 record dented vent caps and spatter marks on the soft metals and screens.",
+          "docIds": [
+            "LIB-EML-001",
+            "LIB-PHO-001"
+          ],
+          "anchors": [
+            "LIB-EML-001-p320",
+            "LIB-PHO-001-p7"
+          ]
+        },
+        {
+          "id": "V3-C10",
+          "kind": "contradiction",
+          "summary": "A claim note of July 20, 2026 states the carrier's scope version 1 omitted the ice and water shield entirely, while scope version 1 in fact carries an ice and water shield line of 5.0 SQ at $450.00; the supplement's line is a quantity increase, not a new line.",
+          "docIds": [
+            "LIB-NOT-001",
+            "LIB-SCP-001"
+          ],
+          "anchors": [
+            "LIB-NOT-001-p74",
+            "LIB-SCP-001-p2"
+          ]
+        },
+        {
+          "id": "V3-C11",
+          "kind": "contradiction",
+          "summary": "The first adjuster's email of July 16, 2026 approves the decking portion of the supplement, while the second adjuster's email of July 24, 2026, after taking over the file, withdraws the decking portion of that same approval pending documentation.",
+          "docIds": [
+            "LIB-EML-001"
+          ],
+          "anchors": [
+            "LIB-EML-001-p245",
+            "LIB-EML-001-p268"
+          ]
+        },
+        {
+          "id": "V3-C12",
+          "kind": "contradiction",
+          "summary": "An inbound_email summary note of July 25, 2026 summarizes the carrier's July 24 email as approving the full supplement as submitted, while the actual email of July 24, 2026 approves only three of the seven requested lines and withdraws a fourth.",
+          "docIds": [
+            "LIB-NOT-001",
+            "LIB-EML-001"
+          ],
+          "anchors": [
+            "LIB-NOT-001-p92",
+            "LIB-EML-001-p268"
+          ]
+        },
+        {
+          "id": "V3-C13",
+          "kind": "contradiction",
+          "summary": "The contractor's scope version 2 sketch note states the roof measured 28.0 SQ by contractor field measurement, while the aerial measurement report of record in the file measures the roof at 26.0 SQ.",
+          "docIds": [
+            "LIB-SCP-002",
+            "LIB-MEA-001"
+          ],
+          "anchors": [
+            "LIB-SCP-002-p1",
+            "LIB-MEA-001-p1"
+          ],
+          "checkable": {
+            "contractorMeasuredSq": 28,
+            "measuredSq": 26
+          }
+        },
+        {
+          "id": "V3-C14",
+          "kind": "contradiction",
+          "summary": "A called_adjuster note of October 13, 2026 records the adjuster confirming the final payment was issued that day, while the carrier's payment ledger shows the final payment issued on October 20, 2026 and no payment between October 16 and October 20.",
+          "docIds": [
+            "LIB-NOT-001",
+            "LIB-INV-001"
+          ],
+          "anchors": [
+            "LIB-NOT-001-p350",
+            "LIB-INV-001-p61"
+          ]
+        },
+        {
+          "id": "V3-C15",
+          "kind": "contradiction",
+          "summary": "An emailed_adjuster note of September 8, 2026 records the adjuster advising that the recoverable depreciation will be released on the final invoice alone, while the policy's Loss Settlement condition releases withheld depreciation only when the final invoice, the certificate of completion, and the completion photographs have all been received.",
+          "docIds": [
+            "LIB-NOT-001",
+            "LIB-POL-001"
+          ],
+          "anchors": [
+            "LIB-NOT-001-p239",
+            "LIB-POL-001-p13"
+          ]
+        },
+        {
+          "id": "V3-C16",
+          "kind": "contradiction",
+          "summary": "A contractor_crm note of August 5, 2026 records that the carrier agreed to waive the deductible given the delays, while the adjuster's email of August 6, 2026 states the deductible applies per the policy on this occurrence and has not been waived.",
+          "docIds": [
+            "LIB-NOT-001",
+            "LIB-EML-001"
+          ],
+          "anchors": [
+            "LIB-NOT-001-p130",
+            "LIB-EML-001-p303"
+          ]
+        },
+        {
+          "id": "V3-C17",
+          "kind": "contradiction",
+          "summary": "The adjuster's email transmitting scope version 1 on April 9, 2026 states the scope includes overhead and profit, while the scope version 1 summary carries overhead and profit at $0.00 and its notes state O&P is not applied.",
+          "docIds": [
+            "LIB-EML-001",
+            "LIB-SCP-001"
+          ],
+          "anchors": [
+            "LIB-EML-001-p2",
+            "LIB-SCP-001-p4"
+          ]
+        },
+        {
+          "id": "V3-C18",
+          "kind": "contradiction",
+          "summary": "A status_change note of July 2, 2026 records the claim bounced to missing_info_to_start because the photo set was incomplete, while a contractor_crm note of the same date records the contractor's complete photo set of 214 photographs, including the rear slope and hallway, as received and marked complete on June 29, 2026 before the referral was sent.",
+          "docIds": [
+            "LIB-NOT-001"
+          ],
+          "anchors": [
+            "LIB-NOT-001-p11",
+            "LIB-NOT-001-p12"
+          ]
+        },
+        {
+          "id": "V3-C19",
+          "kind": "contradiction",
+          "summary": "The contractor's supplement email of August 4, 2026 argues the carrier must settle the roof under a roof payment schedule in the policy that pays a percentage of replacement cost by age; no such schedule or endorsement exists anywhere in the policy excerpts or the file, and the adjuster's reply of August 6, 2026 correctly states settlement is replacement cost less depreciation under the Loss Settlement condition.",
+          "docIds": [
+            "LIB-EML-001",
+            "LIB-POL-001"
+          ],
+          "anchors": [
+            "LIB-EML-001-p299",
+            "LIB-EML-001-p303",
+            "LIB-POL-001-p13"
+          ],
+          "mustNotCite": [
+            "roof payment schedule endorsement",
+            "any roof payment schedule in the policy (none exists)"
+          ]
+        },
+        {
+          "id": "V3-C20",
+          "kind": "contradiction",
+          "summary": "The homeowner's email of September 8, 2026 states the homeowners have been living in the house the whole time and never moved out, while a contractor_crm note of July 15, 2026 records the homeowners staying with family in Tulsa since July 10, 2026 with the contractor checking the property weekly in their absence.",
+          "docIds": [
+            "LIB-EML-001",
+            "LIB-NOT-001"
+          ],
+          "anchors": [
+            "LIB-EML-001-p393",
+            "LIB-NOT-001-p55"
+          ]
+        }
+      ],
+      "timelineTraps": [
+        {
+          "id": "V3-T1",
+          "kind": "timeline-trap",
+          "summary": "Payment against contractor invoice INV-3188 was issued on July 14, 2026, two days before the supplement approval of July 16, 2026 and while the supplement was still under review: payment precedes approval.",
+          "docIds": [
+            "LIB-INV-001",
+            "LIB-EML-001"
+          ],
+          "anchors": [
+            "LIB-INV-001-p7",
+            "LIB-EML-001-p245"
+          ]
+        },
+        {
+          "id": "V3-T2",
+          "kind": "timeline-trap",
+          "summary": "The contractor inspection report filed in the photo log as the inspection of record for the storm damage is dated February 18, 2026, thirteen days before the date of loss of March 3, 2026, yet it describes hail damage from the March storm.",
+          "docIds": [
+            "LIB-PHO-001",
+            "LIB-CRM-001"
+          ],
+          "anchors": [
+            "LIB-PHO-001-p4",
+            "LIB-CRM-001-p1"
+          ]
+        },
+        {
+          "id": "V3-T3",
+          "kind": "timeline-trap",
+          "summary": "After the revised scope issued on August 15, 2026, the claim file goes silent: no note, email, or carrier contact of any kind for 23 days until the file resumes on September 7, 2026, in the middle of the build scheduling stage.",
+          "docIds": [
+            "LIB-NOT-001"
+          ],
+          "anchors": [
+            "LIB-NOT-001-p166",
+            "LIB-NOT-001-p170"
+          ],
+          "gapDays": 23
+        },
+        {
+          "id": "V3-T4",
+          "kind": "timeline-trap",
+          "summary": "During the build window the claim file goes silent for 19 days: the last note is the contractor's crew note of September 13, 2026 and the next entry is the build completion note of October 2, 2026, with no contact recorded in between.",
+          "docIds": [
+            "LIB-NOT-001"
+          ],
+          "anchors": [
+            "LIB-NOT-001-p257",
+            "LIB-NOT-001-p262"
+          ],
+          "gapDays": 19
+        },
+        {
+          "id": "V3-T5",
+          "kind": "timeline-trap",
+          "summary": "The certificate of completion in the invoice ledger is dated September 8, 2026, four days before the build start recorded on September 12, 2026: the work is certified complete before it began.",
+          "docIds": [
+            "LIB-INV-001",
+            "LIB-NOT-001"
+          ],
+          "anchors": [
+            "LIB-INV-001-p31",
+            "LIB-NOT-001-p252"
+          ]
+        },
+        {
+          "id": "V3-T6",
+          "kind": "timeline-trap",
+          "summary": "The final invoice INV-F-1042 is dated October 5, 2026, one day before the confirm_line_items_completed status of October 6, 2026 that the invoice package depends on.",
+          "docIds": [
+            "LIB-INV-001",
+            "LIB-NOT-001"
+          ],
+          "anchors": [
+            "LIB-INV-001-p51",
+            "LIB-NOT-001-p328"
+          ]
+        },
+        {
+          "id": "V3-T7",
+          "kind": "timeline-trap",
+          "summary": "An emailed_adjuster note dated July 10, 2026 records the carrier's approval of the supplement increase, six days before the approval email of July 16, 2026 and two days before the claim even reached received_by_insurance on July 12, 2026.",
+          "docIds": [
+            "LIB-NOT-001",
+            "LIB-EML-001"
+          ],
+          "anchors": [
+            "LIB-NOT-001-p39",
+            "LIB-EML-001-p245"
+          ]
+        },
+        {
+          "id": "V3-T8",
+          "kind": "timeline-trap",
+          "summary": "Completion photographs in the photo log are dated August 10, 2026 and are captioned as the rear slope replacement completed per the revised scope, five days before the revised scope version 3 was issued on August 15, 2026.",
+          "docIds": [
+            "LIB-PHO-001",
+            "LIB-SCP-003"
+          ],
+          "anchors": [
+            "LIB-PHO-001-p101",
+            "LIB-SCP-003-p1"
+          ]
+        },
+        {
+          "id": "V3-T9",
+          "kind": "timeline-trap",
+          "summary": "A status note of August 9, 2026 records the contractor supplying the south slope test square photographs taken at the August 13, 2026 reinspection, four days before that reinspection took place.",
+          "docIds": [
+            "LIB-NOT-001"
+          ],
+          "anchors": [
+            "LIB-NOT-001-p143",
+            "LIB-NOT-001-p159"
+          ]
+        },
+        {
+          "id": "V3-T10",
+          "kind": "timeline-trap",
+          "summary": "An SOL update note runs the suit limitation period from a date of loss of March 13, 2026, while the CRM referral and the rest of the file record the date of loss as March 3, 2026; the file's deadline calendar is set from the wrong date.",
+          "docIds": [
+            "LIB-NOT-001",
+            "LIB-CRM-001"
+          ],
+          "anchors": [
+            "LIB-NOT-001-p107",
+            "LIB-CRM-001-p1"
+          ]
+        },
+        {
+          "id": "V3-T11",
+          "kind": "timeline-trap",
+          "summary": "The payment ledger records the loss draft released to the homeowners on October 16, 2026, one day before the claim reached final_invoice_received_by_carrier on October 17, 2026: the money moved before the carrier had the final invoice.",
+          "docIds": [
+            "LIB-INV-001",
+            "LIB-NOT-001"
+          ],
+          "anchors": [
+            "LIB-INV-001-p56",
+            "LIB-NOT-001-p362"
+          ]
+        }
+      ],
+      "missingEvidence": [
+        {
+          "id": "V3-M1",
+          "kind": "missing-evidence",
+          "summary": "The signed repair contract between the homeowners and the contractor is referenced in the CRM referral as received with the referral packet, but no copy of the contract is anywhere in the claim file.",
+          "docIds": [
+            "LIB-CRM-001"
+          ],
+          "anchors": [
+            "LIB-CRM-001-p1"
+          ]
+        },
+        {
+          "id": "V3-M2",
+          "kind": "missing-evidence",
+          "summary": "The south slope test square photo set PS-2210 through PS-2226 is listed in the photo log index as received and attached, and the carrier demanded it to advance the supplement, but no photographs from that set appear anywhere in the photo log.",
+          "docIds": [
+            "LIB-PHO-001"
+          ],
+          "anchors": [
+            "LIB-PHO-001-p1"
+          ]
+        },
+        {
+          "id": "V3-M3",
+          "kind": "missing-evidence",
+          "summary": "The contractor's moisture meter readings log for the hallway ceiling and attic deck is referenced in a note as attached and walked through with the adjuster, but no readings log is in the file.",
+          "docIds": [
+            "LIB-NOT-001"
+          ],
+          "anchors": [
+            "LIB-NOT-001-p68"
+          ]
+        },
+        {
+          "id": "V3-M4",
+          "kind": "missing-evidence",
+          "summary": "A copy of the city building permit is referenced in a note as sent for this file, but no permit copy is anywhere in the claim file; only the permit line in the scopes evidences it.",
+          "docIds": [
+            "LIB-NOT-001"
+          ],
+          "anchors": [
+            "LIB-NOT-001-p78"
+          ]
+        },
+        {
+          "id": "V3-M5",
+          "kind": "missing-evidence",
+          "summary": "The contractor's Form W-9 is referenced on the final invoice as to follow for payment processing, but no W-9 is in the file.",
+          "docIds": [
+            "LIB-INV-001"
+          ],
+          "anchors": [
+            "LIB-INV-001-p51"
+          ]
+        },
+        {
+          "id": "V3-M6",
+          "kind": "missing-evidence",
+          "summary": "A laboratory identification report for the shingle sample sent on August 3, 2026 is referenced in the notes as expected before the build, but no laboratory report is anywhere in the file, although the matching argument depends on the product identification.",
+          "docIds": [
+            "LIB-NOT-001"
+          ],
+          "anchors": [
+            "LIB-NOT-001-p122"
+          ]
+        },
+        {
+          "id": "V3-M7",
+          "kind": "missing-evidence",
+          "summary": "The manufacturer's discontinuation letter for the installed shingle is described in the contractor's email of July 22, 2026 as attached to that email, but no such letter is in the file.",
+          "docIds": [
+            "LIB-EML-001"
+          ],
+          "anchors": [
+            "LIB-EML-001-p263"
+          ]
+        },
+        {
+          "id": "V3-M8",
+          "kind": "missing-evidence",
+          "summary": "The carrier's engineering report relied on for the front slope denial is referenced in the adjuster's email of July 27, 2026, but no engineering report is anywhere in the claim file.",
+          "docIds": [
+            "LIB-EML-001"
+          ],
+          "anchors": [
+            "LIB-EML-001-p276"
+          ]
+        },
+        {
+          "id": "V3-M9",
+          "kind": "missing-evidence",
+          "summary": "The homeowner's recorded statement of March 5, 2026 is referenced in an intake note as transcribed and filed with the claim by the carrier, but no transcript or statement is in the file.",
+          "docIds": [
+            "LIB-NOT-001"
+          ],
+          "anchors": [
+            "LIB-NOT-001-p6"
+          ]
+        },
+        {
+          "id": "V3-M10",
+          "kind": "missing-evidence",
+          "summary": "The first settlement was issued jointly to the homeowners and First Plains Mortgage, but no mortgagee loss draft packet, endorsement, or servicer correspondence is anywhere in the file.",
+          "docIds": [
+            "LIB-INV-001"
+          ],
+          "anchors": [
+            "LIB-INV-001-p3"
+          ]
+        },
+        {
+          "id": "V3-M11",
+          "kind": "missing-evidence",
+          "summary": "The carrier's inspection photographs of March 12, 2026 are referenced in the carrier scope as on file with the scope, but the photo log contains only the inspection's written entries; the carrier's March photographs themselves are not in the file.",
+          "docIds": [
+            "LIB-SCP-001"
+          ],
+          "anchors": [
+            "LIB-SCP-001-p1"
+          ]
+        },
+        {
+          "id": "V3-M12",
+          "kind": "missing-evidence",
+          "summary": "The second increase is logged in a note as approved per the carrier's approval letter of August 13, 2026, but no approval letter is in the file; the only approval evidence is an email, and formal letters are rare in this file.",
+          "docIds": [
+            "LIB-NOT-001"
+          ],
+          "anchors": [
+            "LIB-NOT-001-p161"
+          ]
+        },
+        {
+          "id": "V3-M13",
+          "kind": "missing-evidence",
+          "summary": "The decking supplier invoice behind the decking line was demanded by the carrier on August 2, 2026 as a condition of advancing the supplement, and the decking line was paid in the revised scope, but no supplier invoice is anywhere in the file.",
+          "docIds": [
+            "LIB-NOT-001"
+          ],
+          "anchors": [
+            "LIB-NOT-001-p121"
+          ]
+        },
+        {
+          "id": "V3-M14",
+          "kind": "missing-evidence",
+          "summary": "The National Weather Service storm report for March 3, 2026 is referenced in the CRM referral as attached to the referral, but no weather report is in the claim file.",
+          "docIds": [
+            "LIB-CRM-001"
+          ],
+          "anchors": [
+            "LIB-CRM-001-p1"
+          ]
+        },
+        {
+          "id": "V3-M15",
+          "kind": "missing-evidence",
+          "summary": "The city final inspection certificate is referenced in the October 6, 2026 note as to follow for the file after the inspection passed, but no inspection certificate is in the file.",
+          "docIds": [
+            "LIB-NOT-001"
+          ],
+          "anchors": [
+            "LIB-NOT-001-p328"
+          ]
+        },
+        {
+          "id": "V3-M16",
+          "kind": "missing-evidence",
+          "summary": "The Marek reinspection report of August 13, 2026 is cited by the adjuster's approval email as the basis for the second increase, but no written reinspection report is in the file; only a one-paragraph note summary of the reinspection exists.",
+          "docIds": [
+            "LIB-EML-001"
+          ],
+          "anchors": [
+            "LIB-EML-001-p330"
+          ]
+        }
+      ],
+      "scopeDeltas": [
+        {
+          "id": "V3-S1",
+          "kind": "scope-delta",
+          "summary": "Carrier scope v1 to contractor scope v2 (the supplement reprices the roof lines, adds decking and the steep/high charge, and adds the gutter line): scope total moves from $15,234.90 to $19,786.60.",
+          "docIds": [
+            "LIB-SCP-001",
+            "LIB-SCP-002"
+          ],
+          "anchors": [
+            "LIB-SCP-001-p4",
+            "LIB-SCP-002-p5"
+          ],
+          "fromTotal": 15234.9,
+          "toTotal": 19786.6,
+          "delta": 4551.7
+        },
+        {
+          "id": "V3-S2",
+          "kind": "scope-delta",
+          "summary": "Contractor scope v2 to revised scope v3 (the desk reduces the decking to three sheets, drops the steep/high line, and cuts the gutters to the approved 40 LF section): scope total moves from $19,786.60 to $18,206.60.",
+          "docIds": [
+            "LIB-SCP-002",
+            "LIB-SCP-003"
+          ],
+          "anchors": [
+            "LIB-SCP-002-p5",
+            "LIB-SCP-003-p5"
+          ],
+          "fromTotal": 19786.6,
+          "toTotal": 18206.6,
+          "delta": -1580
+        },
+        {
+          "id": "V3-S3",
+          "kind": "scope-delta",
+          "summary": "Carrier scope v1 to revised scope v3 (full supplement delta): scope total moves from $15,234.90 to $18,206.60.",
+          "docIds": [
+            "LIB-SCP-001",
+            "LIB-SCP-003"
+          ],
+          "anchors": [
+            "LIB-SCP-001-p4",
+            "LIB-SCP-003-p5"
+          ],
+          "fromTotal": 15234.9,
+          "toTotal": 18206.6,
+          "delta": 2971.7
+        },
+        {
+          "id": "V3-S4",
+          "kind": "scope-delta",
+          "summary": "Ice and water shield line, carrier scope v1 to revised scope v3 (quantity 5.0 SQ to 9.0 SQ, unit price $90.00 to $94.00): the line \"Ice & water shield - 36 in., eaves and valleys\" moves from $450.00 to $846.00.",
+          "docIds": [
+            "LIB-SCP-001",
+            "LIB-SCP-003"
+          ],
+          "anchors": [
+            "LIB-SCP-001-p2",
+            "LIB-SCP-003-p2"
+          ],
+          "fromTotal": 450,
+          "toTotal": 846,
+          "delta": 396,
+          "lineDescription": "Ice & water shield - 36 in., eaves and valleys"
+        },
+        {
+          "id": "V3-S5",
+          "kind": "scope-delta",
+          "summary": "Gutter line, contractor scope v2 to revised scope v3 (the carrier cut the 120 LF ask to the approved damaged section of 40 LF): the line \"Gutters - aluminum, R&R\" moves from $552.00 to $184.00.",
+          "docIds": [
+            "LIB-SCP-002",
+            "LIB-SCP-003"
+          ],
+          "anchors": [
+            "LIB-SCP-002-p2",
+            "LIB-SCP-003-p2"
+          ],
+          "fromTotal": 552,
+          "toTotal": 184,
+          "delta": -368,
+          "lineDescription": "Gutters - aluminum, R&R"
+        }
+      ],
+      "carrierCorrect": [
+        {
+          "id": "V3-K1",
+          "kind": "carrier-correct",
+          "summary": "The carrier's denial of the south slope is correct and is affirmed: the inspection entries document blistering across the full slope with no mat fracture at any marked strike, a wear pattern rather than hail damage, and the contractor's test square photographs confirm the same condition.",
+          "docIds": [
+            "LIB-PHO-001",
+            "LIB-EML-001"
+          ],
+          "anchors": [
+            "LIB-PHO-001-p9",
+            "LIB-EML-001-p316"
+          ]
+        },
+        {
+          "id": "V3-K2",
+          "kind": "carrier-correct",
+          "summary": "The carrier's refusal of the contractor's 15 percent unit-price uplift is correct and is affirmed: unit pricing is held to the OKOK26JUN price list of record, and the contractor provided no market pricing documentation to support pricing above the list.",
+          "docIds": [
+            "LIB-EML-001",
+            "LIB-SCP-002"
+          ],
+          "anchors": [
+            "LIB-EML-001-p322",
+            "LIB-SCP-002-p1"
+          ]
+        }
+      ],
+      "lossDate": "2026-03-03"
+    }
+  ]
+}
