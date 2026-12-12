@@ -1,6 +1,11 @@
 # App (Lane D)
 
-Screens, in build order, built against real run outputs:
+STATUS: specification only. No UI code exists in this repo yet; the engine,
+harness, corpora, and run evidence ship first, and these screens are the
+build order for the front end when it lands. Nothing here should be read as
+a running application.
+
+Screens, in build order, to be built against real run outputs:
 
 1. Command Brief (Roof Commander layer): fleet state, stuck claims, money owed.
 2. Pipeline Board: claims as cards in stages.
