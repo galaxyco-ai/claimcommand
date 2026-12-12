@@ -1,0 +1,198 @@
+{
+  "kind": "savant-mock-v3",
+  "mock": true,
+  "label": "Savant Whole-File Pass, corpus v3 (MOCK mode, simulated strong run)",
+  "generatedAt": "2026-12-12T10:26:34.914Z",
+  "claimId": "PA-2026-31148",
+  "packHash": "9df73e35d50f3381a22c122db16e0a612572e61d694d516da1657b12657bc968",
+  "packEstimatedTokens": 663085,
+  "ledger": {
+    "ts": "2026-12-12T10:26:34.889Z",
+    "mock": true,
+    "model": "subq-savant-1.4",
+    "effort": "high",
+    "promptVersion": "dossier-v1",
+    "packHash": "9df73e35d50f3381a22c122db16e0a612572e61d694d516da1657b12657bc968",
+    "packChars": 2652325,
+    "tokensIn": 663082,
+    "tokensOut": 4096,
+    "cachedTokens": 0,
+    "reasoningTokens": 0,
+    "latencyMs": 0,
+    "estimatedCostUsd": 0.06835619999999999
+  },
+  "schemaValid": true,
+  "citations": {
+    "total": 64,
+    "verified": 64,
+    "verifiedRate": 1,
+    "struck": []
+  },
+  "money": {
+    "ok": true,
+    "recomputed": {
+      "carrierScopeTotal": 15234.9,
+      "contractorScopeTotal": 18206.6,
+      "supplementDelta": 2971.7,
+      "outstanding": 18206.6
+    },
+    "discrepancies": []
+  },
+  "timeline": {
+    "ok": false,
+    "issues": [
+      {
+        "kind": "impossible-order",
+        "eventIds": [
+          "mock-tl-v3-t2",
+          "mock-tl-loss"
+        ],
+        "detail": "inspection event mock-tl-v3-t2 (2026-02-18) predates first loss event mock-tl-loss (2026-03-03)"
+      },
+      {
+        "kind": "before-loss",
+        "eventIds": [
+          "mock-tl-v3-t2",
+          "mock-tl-loss"
+        ],
+        "detail": "event mock-tl-v3-t2 (2026-02-18) predates the loss (2026-03-03)"
+      },
+      {
+        "kind": "silent-gap",
+        "eventIds": [
+          "mock-tl-v3-t10",
+          "mock-tl-v3-t7"
+        ],
+        "detail": "119 days with no recorded event between 2026-03-13 and 2026-07-10 (threshold 14)"
+      },
+      {
+        "kind": "silent-gap",
+        "eventIds": [
+          "mock-tl-v3-t1",
+          "mock-tl-v3-t9"
+        ],
+        "detail": "26 days with no recorded event between 2026-07-14 and 2026-08-09 (threshold 14)"
+      },
+      {
+        "kind": "silent-gap",
+        "eventIds": [
+          "mock-tl-v3-t3",
+          "mock-tl-v3-t3-end"
+        ],
+        "detail": "23 days with no recorded event between 2026-08-15 and 2026-09-07 (threshold 14)"
+      },
+      {
+        "kind": "silent-gap",
+        "eventIds": [
+          "mock-tl-v3-t4",
+          "mock-tl-v3-t4-end"
+        ],
+        "detail": "19 days with no recorded event between 2026-09-13 and 2026-10-02 (threshold 14)"
+      }
+    ]
+  },
+  "score": {
+    "planted": 49,
+    "found": 49,
+    "missed": 0,
+    "hallucinated": 3,
+    "foundIds": [
+      "V3-C1",
+      "V3-C2",
+      "V3-C3",
+      "V3-C4",
+      "V3-C5",
+      "V3-C6",
+      "V3-C7",
+      "V3-C8",
+      "V3-C9",
+      "V3-C10",
+      "V3-C11",
+      "V3-C12",
+      "V3-C13",
+      "V3-C14",
+      "V3-C15",
+      "V3-C16",
+      "V3-C17",
+      "V3-C18",
+      "V3-C19",
+      "V3-C20",
+      "V3-T1",
+      "V3-T2",
+      "V3-T3",
+      "V3-T4",
+      "V3-T5",
+      "V3-T6",
+      "V3-T7",
+      "V3-T8",
+      "V3-T9",
+      "V3-T10",
+      "V3-T11",
+      "V3-M1",
+      "V3-M2",
+      "V3-M3",
+      "V3-M4",
+      "V3-M5",
+      "V3-M6",
+      "V3-M7",
+      "V3-M8",
+      "V3-M9",
+      "V3-M10",
+      "V3-M11",
+      "V3-M12",
+      "V3-M13",
+      "V3-M14",
+      "V3-M15",
+      "V3-M16",
+      "V3-K1",
+      "V3-K2"
+    ],
+    "missedIds": [],
+    "hallucinatedIds": [
+      "mock-tl-v3-t2",
+      "mock-tl-v3-t3-end",
+      "mock-tl-v3-t4-end"
+    ],
+    "citationVerifiedRate": 1
+  },
+  "dollars": {
+    "checks": [
+      {
+        "id": "V3-S1",
+        "expectedDelta": 4551.7,
+        "recomputedDelta": 4551.7,
+        "ok": true
+      },
+      {
+        "id": "V3-S2",
+        "expectedDelta": -1580,
+        "recomputedDelta": -1580,
+        "ok": true
+      },
+      {
+        "id": "V3-S3",
+        "expectedDelta": 2971.7,
+        "recomputedDelta": 2971.7,
+        "ok": true
+      },
+      {
+        "id": "V3-S4",
+        "expectedDelta": 396,
+        "recomputedDelta": 396,
+        "ok": true
+      },
+      {
+        "id": "V3-S5",
+        "expectedDelta": -368,
+        "recomputedDelta": -368,
+        "ok": true
+      }
+    ],
+    "allCorrect": true
+  },
+  "notes": [
+    "MOCK mode: no live Savant call was made. The dossier is a simulated strong run built from the corpus (savant/hero-mock.ts); the harness verification and scoring are real.",
+    "A live run (SUBQ_API_KEY set, mock off) replaces the dossier source; every harness step is unchanged.",
+    "Scorer semantics: the unmatched items are ordinary timeline events (the loss itself, approvals, thread-resume contacts after silent gaps) that carry no ground-truth id; the scorer counts any unscored-category item without a planted match as hallucinated."
+  ]
+}
