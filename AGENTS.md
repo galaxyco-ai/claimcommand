@@ -52,7 +52,7 @@ Requires Node >= 20. No API key is needed for anything except live runs.
 
 ```sh
 npm install
-npm test                                   # 23 tests: engine, harness, scorer
+npm test                                   # 24 tests: engine, harness, scorer
 npm run typecheck                          # tsc --noEmit (strict)
 npm run verify:lane-a                      # regenerate corpus v2 + pack twice; proves pack hash stability and ground-truth anchor integrity
 ```

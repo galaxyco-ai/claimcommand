@@ -304,7 +304,7 @@ not exist).
   compare, leak check, pack builders
 - `runs/` - every run's report and replay artifacts, plus `live-ledger.jsonl`;
   this is the evidence store, append-only
-- `tests/` - the in-repo suite (`npm test`, 23 tests)
+- `tests/` - the in-repo suite (`npm test`, 24 tests)
 - `app/` - screen specifications in build order (spec only, no UI code yet)
 - `docs/` - the judge's index: demo replay, live reports, comparison evidence
 - `AGENTS.md` - how an arriving agent runs everything, and the invariants
@@ -314,7 +314,7 @@ not exist).
 ```sh
 npm install
 npm run verify:lane-a   # regenerate corpus + pack twice, prove hash stability
-npm test                # 23 tests: engine, harness, scorer
+npm test                # 24 tests: engine, harness, scorer
 npm run typecheck       # tsc --noEmit, strict
 ```
 
@@ -329,7 +329,7 @@ over the identical hero claim file and are graded by the same ground-truth
 scorer:
 
 ```sh
-npm test               # engine + harness suite, in-repo (23 tests)
+npm test               # engine + harness suite, in-repo (24 tests)
 npm run pipeline:mock  # Whole-File Pass in MOCK mode -> runs/<ts>-savant-mock/
 npm run pipeline:live -- --claim hero|fleet-002  # LIVE Whole-File Pass (SUBQ_API_KEY in env)
 npm run pipeline:rag   # RAG baseline (BM25 chunks)  -> runs/<ts>-rag-baseline/
