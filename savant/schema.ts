@@ -100,6 +100,186 @@ export interface ClaimDossier {
 }
 
 // ---------------------------------------------------------------------------
+// Strict wire schema (SubQ structured outputs, json_schema + strict: true)
+//
+// SubQ's documented schema rules (docs.subq.ai/using-the-api/structured-
+// outputs, verified 2026-12-12, R1 research): root type object; EVERY
+// property listed in required; additionalProperties: false on every object;
+// types limited to string, number, boolean, integer, enum, array, object.
+// The runtime types above have optional fields, which strict mode forbids,
+// so this wire variant expresses each optional field with a sentinel the
+// client strips on the way back in (see normalizeWireDossier):
+//   - refId / expectedFrom / dueHint: "" means absent
+//   - confidence: "unspecified" means absent
+//   - optional citation: an all-empty citation object means absent
+// The runtime validator below stays the source of truth after parsing.
+// ---------------------------------------------------------------------------
+
+const STRING = { type: "string" } as const;
+const NUMBER = { type: "number" } as const;
+
+function strictObject(
+  properties: Record<string, unknown>,
+): Record<string, unknown> {
+  return {
+    type: "object",
+    properties,
+    required: Object.keys(properties),
+    additionalProperties: false,
+  };
+}
+
+const CITATION_SCHEMA = strictObject({
+  docId: STRING,
+  anchor: STRING,
+  quote: STRING,
+});
+
+const CONFIDENCE_SCHEMA = {
+  type: "string",
+  enum: ["agreed", "model-only", "rules-only", "unspecified"],
+};
+
+export const DOSSIER_JSON_SCHEMA: Record<string, unknown> = strictObject({
+  claimId: STRING,
+  coverageFindings: {
+    type: "array",
+    items: strictObject({
+      id: STRING,
+      kind: STRING,
+      summary: STRING,
+      citation: CITATION_SCHEMA,
+      confidence: CONFIDENCE_SCHEMA,
+      refId: STRING,
+    }),
+  },
+  contradictions: {
+    type: "array",
+    items: strictObject({
+      id: STRING,
+      summary: STRING,
+      citations: { type: "array", items: CITATION_SCHEMA },
+      severity: { type: "string", enum: ["high", "medium", "low"] },
+      confidence: CONFIDENCE_SCHEMA,
+      refId: STRING,
+    }),
+  },
+  timeline: {
+    type: "array",
+    items: strictObject({
+      id: STRING,
+      date: STRING, // ISO date, YYYY-MM-DD (no native datetime type)
+      kind: {
+        type: "string",
+        enum: [
+          "loss",
+          "filing",
+          "inspection",
+          "approval",
+          "denial",
+          "repair-start",
+          "repair-complete",
+          "payment",
+          "contact",
+          "other",
+        ],
+      },
+      label: STRING,
+      citation: CITATION_SCHEMA,
+      refId: STRING,
+    }),
+  },
+  missingEvidence: {
+    type: "array",
+    items: strictObject({
+      id: STRING,
+      description: STRING,
+      expectedFrom: STRING,
+      citation: CITATION_SCHEMA,
+      refId: STRING,
+    }),
+  },
+  supplementLines: {
+    type: "array",
+    items: strictObject({
+      id: STRING,
+      description: STRING,
+      carrierAmount: NUMBER,
+      contractorAmount: NUMBER,
+      delta: NUMBER,
+      argument: STRING,
+      citation: CITATION_SCHEMA,
+      refId: STRING,
+    }),
+  },
+  money: strictObject({
+    carrierScopeTotal: NUMBER,
+    contractorScopeTotal: NUMBER,
+    supplementDelta: NUMBER,
+    invoicedTotal: NUMBER,
+    collectedTotal: NUMBER,
+    outstanding: NUMBER,
+  }),
+  nextTasks: {
+    type: "array",
+    items: strictObject({
+      id: STRING,
+      title: STRING,
+      owner: { type: "string", enum: ["human", "agent"] },
+      dueHint: STRING,
+    }),
+  },
+});
+
+export const DOSSIER_SCHEMA_NAME = "claim_dossier";
+
+/**
+ * Strip the strict-wire sentinels (see DOSSIER_JSON_SCHEMA) so a dossier
+ * that came off the wire matches the runtime types: empty-string optionals
+ * are removed, "unspecified" confidence is removed, and an all-empty
+ * citation object on a field whose citation is optional is removed.
+ * Mutates and returns its argument.
+ */
+export function normalizeWireDossier(x: unknown): unknown {
+  if (!isRecord(x)) return x;
+  const stripCommon = (it: Record<string, unknown>): void => {
+    if (it.refId === "") delete it.refId;
+    if (it.confidence === "unspecified") delete it.confidence;
+  };
+  const stripOptionalCitation = (it: Record<string, unknown>): void => {
+    const c = it.citation;
+    if (isRecord(c) && c.docId === "" && c.anchor === "" && c.quote === "") {
+      delete it.citation;
+    }
+  };
+  const each = (key: string, fn: (it: Record<string, unknown>) => void): void => {
+    const v = x[key];
+    if (Array.isArray(v)) {
+      for (const item of v) if (isRecord(item)) fn(item);
+    }
+  };
+  each("coverageFindings", stripCommon);
+  each("contradictions", stripCommon);
+  each("timeline", (it) => {
+    stripCommon(it);
+    stripOptionalCitation(it);
+  });
+  each("missingEvidence", (it) => {
+    stripCommon(it);
+    stripOptionalCitation(it);
+    if (it.expectedFrom === "") delete it.expectedFrom;
+  });
+  each("supplementLines", (it) => {
+    stripCommon(it);
+    stripOptionalCitation(it);
+  });
+  each("nextTasks", (it) => {
+    if (it.dueHint === "") delete it.dueHint;
+  });
+  return x;
+}
+
+// ---------------------------------------------------------------------------
 // Runtime validator
 // ---------------------------------------------------------------------------
 

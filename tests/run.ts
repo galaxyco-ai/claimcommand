@@ -9,12 +9,18 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 import {
+  DEFAULT_TIMEOUT_MS,
   PINNED_MODEL,
   SavantClient,
   SavantConfigError,
   estimateCostUsd,
+  packHash,
 } from "../savant/savant.js";
-import { validateDossier, type ClaimDossier } from "../savant/schema.js";
+import {
+  DOSSIER_JSON_SCHEMA,
+  validateDossier,
+  type ClaimDossier,
+} from "../savant/schema.js";
 import { MOCK_DOSSIER } from "../savant/mock.js";
 import { verifyCitations, type SourceDoc } from "../harness/citations.js";
 import { recomputeMoney } from "../harness/money.js";
@@ -85,9 +91,63 @@ test("client: max_tokens floor of 64000 is enforced", () => {
 test("client: structured output only, tools never sent with it", () => {
   const c = new SavantClient({ mock: true });
   const body = c.buildRequestBody("pack", { effort: "low" });
-  assert.deepEqual(body.response_format, { type: "json_object" });
+  assert.deepEqual(body.response_format, {
+    type: "json_schema",
+    json_schema: {
+      name: "claim_dossier",
+      strict: true,
+      schema: DOSSIER_JSON_SCHEMA,
+    },
+  });
   assert.ok(!("tools" in body), "tools must never be combined with structured output");
   assert.equal(body.reasoning_effort, "low");
+});
+
+test("client: prompt_cache_key is the pack hash on every request", () => {
+  const c = new SavantClient({ mock: true });
+  const pack = "synthetic pack for cache key test";
+  const a = c.buildRequestBody(pack, {});
+  const b = c.buildRequestBody(pack, { effort: "low" });
+  assert.equal(a.prompt_cache_key, packHash(pack));
+  assert.equal(b.prompt_cache_key, packHash(pack), "same pack, same cache key");
+  const other = c.buildRequestBody("a different pack", {});
+  assert.notEqual(other.prompt_cache_key, a.prompt_cache_key);
+});
+
+test("client: default timeout is 30 minutes and is configurable", () => {
+  const dflt = new SavantClient({ mock: true });
+  assert.equal(dflt.timeoutMs, 30 * 60 * 1000);
+  assert.equal(DEFAULT_TIMEOUT_MS, 30 * 60 * 1000);
+  const custom = new SavantClient({ mock: true, timeoutMs: 5000 });
+  assert.equal(custom.timeoutMs, 5000);
+  assert.throws(() => new SavantClient({ mock: true, timeoutMs: 0 }), SavantConfigError);
+});
+
+test("schema: strict wire schema obeys SubQ's documented rules", () => {
+  // Root object, every property required, additionalProperties: false on
+  // every object, types limited to SubQ's documented set.
+  const ALLOWED = new Set(["string", "number", "boolean", "integer", "array", "object"]);
+  const walk = (node: unknown, path: string): void => {
+    assert.ok(node !== null && typeof node === "object", `${path}: schema node must be an object`);
+    const n = node as Record<string, unknown>;
+    assert.ok(ALLOWED.has(n.type as string), `${path}: type ${String(n.type)} not in SubQ's set`);
+    if (n.type === "object") {
+      assert.equal(n.additionalProperties, false, `${path}: additionalProperties must be false`);
+      const props = Object.keys((n.properties ?? {}) as Record<string, unknown>).sort();
+      const req = [...(n.required as string[])].sort();
+      assert.deepEqual(req, props, `${path}: every property must be required`);
+      for (const [k, v] of Object.entries((n.properties ?? {}) as Record<string, unknown>)) {
+        walk(v, `${path}.${k}`);
+      }
+    }
+    if (n.type === "array") walk(n.items, `${path}[]`);
+    if (n.enum !== undefined) {
+      assert.equal(n.type, "string", `${path}: enum fields are strings`);
+      assert.ok(Array.isArray(n.enum) && n.enum.length > 0, `${path}: enum must be non-empty`);
+    }
+  };
+  walk(DOSSIER_JSON_SCHEMA, "dossier");
+  assert.equal((DOSSIER_JSON_SCHEMA as Record<string, unknown>).type, "object");
 });
 
 test("client: cost estimate math (input, output, cached)", () => {
@@ -153,6 +213,94 @@ test("client: retries on 429, then parses usage incl. cached tokens", async () =
   assert.equal(calls, 2);
   assert.equal(r.usage.cachedTokens, 400);
   assert.equal(r.dossier.claimId, MOCK_DOSSIER.claimId);
+});
+
+test("client: retries on 504 model_backend_timeout, then succeeds", async () => {
+  let calls = 0;
+  const payload = {
+    choices: [{ message: { content: JSON.stringify(MOCK_DOSSIER) } }],
+    usage: { prompt_tokens: 500, completion_tokens: 100 },
+  };
+  const fakeFetch = (async () => {
+    calls += 1;
+    if (calls === 1) {
+      return {
+        ok: false,
+        status: 504,
+        text: async () => '{"error":{"code":"model_backend_timeout"}}',
+        json: async () => ({}),
+      };
+    }
+    return { ok: true, status: 200, text: async () => "", json: async () => payload };
+  }) as unknown as typeof fetch;
+  const c = new SavantClient({
+    apiKey: "test-key-not-real",
+    fetchImpl: fakeFetch,
+    sleepImpl: async () => {},
+  });
+  const r = await c.runDossier("pack", {});
+  assert.equal(calls, 2, "504 must be retried with backoff, not fail the run");
+  assert.equal(r.dossier.claimId, MOCK_DOSSIER.claimId);
+});
+
+test("client: strict wire dossier is normalized before validation", async () => {
+  // Exactly what strict mode returns: every property present, optional
+  // fields carrying sentinels ("" / "unspecified" / empty citation object).
+  const wire = {
+    claimId: "WIRE-1",
+    coverageFindings: [],
+    contradictions: [],
+    timeline: [
+      {
+        id: "t1",
+        date: "2026-03-01",
+        kind: "loss",
+        label: "Loss",
+        citation: { docId: "", anchor: "", quote: "" },
+        refId: "",
+      },
+    ],
+    missingEvidence: [
+      {
+        id: "m1",
+        description: "No photos on file",
+        expectedFrom: "",
+        citation: { docId: "", anchor: "", quote: "" },
+        refId: "",
+      },
+    ],
+    supplementLines: [],
+    money: {
+      carrierScopeTotal: 0,
+      contractorScopeTotal: 0,
+      supplementDelta: 0,
+      invoicedTotal: 0,
+      collectedTotal: 0,
+      outstanding: 0,
+    },
+    nextTasks: [{ id: "n1", title: "Call the adjuster", owner: "human", dueHint: "" }],
+  };
+  const payload = {
+    choices: [{ message: { content: JSON.stringify(wire) } }],
+    usage: { prompt_tokens: 10, completion_tokens: 10 },
+  };
+  const fakeFetch = (async () => ({
+    ok: true,
+    status: 200,
+    text: async () => "",
+    json: async () => payload,
+  })) as unknown as typeof fetch;
+  const c = new SavantClient({
+    apiKey: "test-key-not-real",
+    fetchImpl: fakeFetch,
+    sleepImpl: async () => {},
+  });
+  const r = await c.runDossier("pack", {});
+  assert.equal(validateDossier(r.dossier).ok, true);
+  assert.equal(r.dossier.timeline[0].citation, undefined, "empty citation sentinel stripped");
+  assert.equal(r.dossier.timeline[0].refId, undefined, "empty refId sentinel stripped");
+  assert.equal(r.dossier.missingEvidence[0].expectedFrom, undefined);
+  assert.equal(r.dossier.nextTasks[0].dueHint, undefined);
 });
 
 // ---------------------------------------------------------------------------

@@ -8,8 +8,15 @@
 //     as output; a smaller cap makes passes return empty after burning the
 //     whole budget on reasoning. Smaller values throw.
 //   - Tools and structured outputs never combine in one call. This client
-//     only issues structured-output calls (response_format json_object) and
-//     never sends tools.
+//     only issues structured-output calls (response_format json_schema with
+//     strict: true, the mode SubQ documents for Chat Completions) and never
+//     sends tools.
+//   - prompt_cache_key is set to the pack hash on every request: it is the
+//     one documented cache lever, and cached_tokens in the ledger proves or
+//     disproves the hit on each run.
+//   - Non-streaming dossier passes can legitimately run for tens of
+//     minutes, so the client timeout defaults to 30 minutes. Scored runs
+//     stay non-streaming so the usage object is guaranteed in the response.
 //   - The API key comes from env SUBQ_API_KEY only. Never hardcode a key.
 //   - Every run appends a JSONL ledger line: pack hash, tokens in/out,
 //     cached tokens if reported, latency, estimated cost.
@@ -23,12 +30,21 @@
 import { createHash } from "node:crypto";
 import { appendFileSync, mkdirSync } from "node:fs";
 import { dirname } from "node:path";
-import { validateDossier, type ClaimDossier } from "./schema.js";
+import {
+  DOSSIER_JSON_SCHEMA,
+  DOSSIER_SCHEMA_NAME,
+  normalizeWireDossier,
+  validateDossier,
+  type ClaimDossier,
+} from "./schema.js";
 import { MOCK_DOSSIER } from "./mock.js";
 
 export const PINNED_MODEL = "subq-savant-1.4";
 export const MIN_MAX_TOKENS = 64000;
 export const API_BASE = "https://api.subq.ai/v1";
+// SubQ documents no server timeout; independent measurement shows dossier
+// passes can run tens of minutes, so default generously (R1, Q9).
+export const DEFAULT_TIMEOUT_MS = 30 * 60 * 1000;
 
 export const PRICE_PER_M = { input: 0.1, output: 0.5, cached: 0.01 };
 
@@ -83,6 +99,7 @@ export interface SavantClientOptions {
   fetchImpl?: typeof fetch;
   sleepImpl?: (ms: number) => Promise<void>;
   maxRetries?: number;
+  timeoutMs?: number; // per-request HTTP timeout; default DEFAULT_TIMEOUT_MS
 }
 
 export interface DossierRunOptions {
@@ -113,6 +130,7 @@ function defaultSleep(ms: number): Promise<void> {
 export class SavantClient {
   readonly model: string;
   readonly mock: boolean;
+  readonly timeoutMs: number;
   private readonly apiKey: string | undefined;
   private readonly ledgerPath: string | undefined;
   private readonly fetchImpl: typeof fetch;
@@ -140,6 +158,10 @@ export class SavantClient {
     this.fetchImpl = opts.fetchImpl ?? fetch;
     this.sleepImpl = opts.sleepImpl ?? defaultSleep;
     this.maxRetries = opts.maxRetries ?? 3;
+    this.timeoutMs = opts.timeoutMs ?? DEFAULT_TIMEOUT_MS;
+    if (!(this.timeoutMs > 0)) {
+      throw new SavantConfigError(`timeoutMs must be positive; got ${this.timeoutMs}`);
+    }
     this.mockDossier = opts.mockDossier;
   }
 
@@ -158,8 +180,20 @@ export class SavantClient {
         { role: "system", content: opts.systemPrompt ?? DEFAULT_SYSTEM_PROMPT },
         { role: "user", content: packText },
       ],
-      // Structured output only. Tools are never sent in the same call.
-      response_format: { type: "json_object" },
+      // Structured output only, in the mode SubQ documents for Chat
+      // Completions: json_schema with strict: true and the compliant strict
+      // variant of the dossier schema. Tools are never sent in the same call.
+      response_format: {
+        type: "json_schema",
+        json_schema: {
+          name: DOSSIER_SCHEMA_NAME,
+          strict: true,
+          schema: DOSSIER_JSON_SCHEMA,
+        },
+      },
+      // Documented cache lever: same key on every request for a given pack,
+      // so the shared prefix is more likely served at the cached rate.
+      prompt_cache_key: packHash(packText),
       reasoning_effort: opts.effort ?? "high",
     };
     if (opts.maxTokens !== undefined) body.max_tokens = opts.maxTokens;
@@ -216,6 +250,10 @@ export class SavantClient {
   private async postWithRetry(body: Record<string, unknown>): Promise<unknown> {
     let lastErr: unknown;
     for (let attempt = 0; attempt <= this.maxRetries; attempt++) {
+      // Per-attempt timeout: a dossier pass may run for tens of minutes,
+      // but a hung connection must not hang forever (default 30 min).
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), this.timeoutMs);
       try {
         const res = await this.fetchImpl(`${API_BASE}/chat/completions`, {
           method: "POST",
@@ -224,16 +262,23 @@ export class SavantClient {
             authorization: `Bearer ${this.apiKey}`,
           },
           body: JSON.stringify(body),
+          signal: controller.signal,
         });
         if (res.ok) return await res.json();
         const text = await res.text().catch(() => "");
         const err = new Error(`SubQ API HTTP ${res.status}: ${text.slice(0, 200)}`);
-        // Retry only on rate limits and server errors; fail fast otherwise.
+        // Retry on 429 (rate limit; SubQ sends no Retry-After header, so
+        // retries are client-timed) and on server errors, explicitly
+        // including 504 model_backend_timeout, 502, 503, and 529, all of
+        // which SubQ documents as "retry with backoff". Fail fast on other
+        // 4xx.
         if (res.status !== 429 && res.status < 500) throw err;
         lastErr = err;
       } catch (e) {
         lastErr = e;
         if (e instanceof Error && /^SubQ API HTTP 4/.test(e.message)) throw e;
+      } finally {
+        clearTimeout(timer);
       }
       if (attempt < this.maxRetries) {
         const backoff = Math.min(30000, 500 * 2 ** attempt) + Math.floor(Math.random() * 250);
@@ -276,6 +321,9 @@ function parseDossier(data: unknown): ClaimDossier {
   } catch {
     throw new SavantResponseError("Savant returned non-JSON content");
   }
+  // The strict wire schema forces sentinel values for optional fields;
+  // strip them so the runtime types and validator see the real shape.
+  parsed = normalizeWireDossier(parsed);
   const v = validateDossier(parsed);
   if (!v.ok) {
     throw new SavantResponseError(`dossier failed schema validation: ${v.errors.join("; ")}`);
