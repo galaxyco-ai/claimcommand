@@ -1,1 +1,24 @@
-{"compilerOptions":{"esModuleInterop":true,"forceConsistentCasingInFileNames":true,"module":"NodeNext","moduleResolution":"NodeNext","outDir":"dist","resolveJsonModule":true,"skipLibCheck":true,"strict":true,"target":"ES2022"},"include":["corpus","packer","savant","harness","scripts","app"]}
+{
+  "compilerOptions": {
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "outDir": "dist",
+    "resolveJsonModule": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "target": "ES2022"
+  },
+  "include": [
+    "corpus",
+    "packer",
+    "savant",
+    "harness",
+    "scripts",
+    "app",
+    "rag",
+    "tests",
+    "pipeline"
+  ]
+}

@@ -1,0 +1,167 @@
+{
+  "kind": "savant-mock",
+  "mock": true,
+  "label": "Savant Whole-File Pass (MOCK mode, simulated strong run)",
+  "generatedAt": "2026-12-12T07:14:31.687Z",
+  "claimId": "MM-2026-04117",
+  "packHash": "2b88b432d55ccde5bace765688412df81474f5958e57ae861443ca1bdfeb34bc",
+  "packEstimatedTokens": 337786,
+  "ledger": {
+    "ts": "2026-12-12T07:14:31.669Z",
+    "mock": true,
+    "model": "subq-savant-1.4",
+    "effort": "high",
+    "promptVersion": "dossier-v1",
+    "packHash": "2b88b432d55ccde5bace765688412df81474f5958e57ae861443ca1bdfeb34bc",
+    "packChars": 1351134,
+    "tokensIn": 337784,
+    "tokensOut": 4096,
+    "cachedTokens": 0,
+    "latencyMs": 0,
+    "estimatedCostUsd": 0.0358264
+  },
+  "schemaValid": true,
+  "citations": {
+    "total": 29,
+    "verified": 29,
+    "verifiedRate": 1,
+    "struck": []
+  },
+  "money": {
+    "ok": true,
+    "recomputed": {
+      "carrierScopeTotal": 14439.5,
+      "contractorScopeTotal": 18666.2,
+      "supplementDelta": 4226.7,
+      "outstanding": 18666.2
+    },
+    "discrepancies": []
+  },
+  "timeline": {
+    "ok": false,
+    "issues": [
+      {
+        "kind": "impossible-order",
+        "eventIds": [
+          "mock-tl-t2",
+          "mock-tl-loss"
+        ],
+        "detail": "inspection event mock-tl-t2 (2026-03-10) predates first loss event mock-tl-loss (2026-03-14)"
+      },
+      {
+        "kind": "impossible-order",
+        "eventIds": [
+          "mock-tl-t4",
+          "mock-tl-loss"
+        ],
+        "detail": "inspection event mock-tl-t4 (2026-03-12) predates first loss event mock-tl-loss (2026-03-14)"
+      },
+      {
+        "kind": "impossible-order",
+        "eventIds": [
+          "mock-tl-t1",
+          "mock-tl-t1-approval"
+        ],
+        "detail": "payment event mock-tl-t1 (2026-04-02) predates first approval event mock-tl-t1-approval (2026-04-09)"
+      },
+      {
+        "kind": "before-loss",
+        "eventIds": [
+          "mock-tl-t2",
+          "mock-tl-loss"
+        ],
+        "detail": "event mock-tl-t2 (2026-03-10) predates the loss (2026-03-14)"
+      },
+      {
+        "kind": "before-loss",
+        "eventIds": [
+          "mock-tl-t4",
+          "mock-tl-loss"
+        ],
+        "detail": "event mock-tl-t4 (2026-03-12) predates the loss (2026-03-14)"
+      },
+      {
+        "kind": "silent-gap",
+        "eventIds": [
+          "mock-tl-loss",
+          "mock-tl-t1"
+        ],
+        "detail": "19 days with no recorded event between 2026-03-14 and 2026-04-02 (threshold 14)"
+      },
+      {
+        "kind": "silent-gap",
+        "eventIds": [
+          "mock-tl-t1-approval",
+          "mock-tl-t3"
+        ],
+        "detail": "71 days with no recorded event between 2026-04-09 and 2026-06-19 (threshold 14)"
+      },
+      {
+        "kind": "silent-gap",
+        "eventIds": [
+          "mock-tl-t3",
+          "mock-tl-t3-end"
+        ],
+        "detail": "22 days with no recorded event between 2026-06-19 and 2026-07-11 (threshold 14)"
+      }
+    ]
+  },
+  "score": {
+    "planted": 15,
+    "found": 15,
+    "missed": 0,
+    "hallucinated": 3,
+    "foundIds": [
+      "HERO-C1",
+      "HERO-C2",
+      "HERO-C3",
+      "HERO-C4",
+      "HERO-C5",
+      "HERO-C6",
+      "HERO-T1",
+      "HERO-T2",
+      "HERO-T3",
+      "HERO-T4",
+      "HERO-M1",
+      "HERO-M2",
+      "HERO-M3",
+      "HERO-M4",
+      "HERO-M5"
+    ],
+    "missedIds": [],
+    "hallucinatedIds": [
+      "mock-tl-loss",
+      "mock-tl-t1-approval",
+      "mock-tl-t3-end"
+    ],
+    "citationVerifiedRate": 1
+  },
+  "dollars": {
+    "checks": [
+      {
+        "id": "HERO-S1",
+        "expectedDelta": 7954.7,
+        "recomputedDelta": 7954.7,
+        "ok": true
+      },
+      {
+        "id": "HERO-S2",
+        "expectedDelta": -3728,
+        "recomputedDelta": -3728,
+        "ok": true
+      },
+      {
+        "id": "HERO-S3",
+        "expectedDelta": 4226.7,
+        "recomputedDelta": 4226.7,
+        "ok": true
+      }
+    ],
+    "allCorrect": true
+  },
+  "notes": [
+    "MOCK mode: no live Savant call was made. The dossier is a simulated strong run built from the corpus (savant/hero-mock.ts); the harness verification and scoring are real.",
+    "A live run (SUBQ_API_KEY set, mock off) replaces the dossier source; every harness step is unchanged.",
+    "Scorer semantics: the 3 unmatched items are ordinary timeline events (the loss itself, the supplement approval, the thread-resume contact) that carry no ground-truth id; the scorer counts any unscored-category item without a planted match as hallucinated."
+  ]
+}

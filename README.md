@@ -67,3 +67,33 @@ npm run verify:lane-a   # regenerate corpus + pack twice, prove hash stability
 `npm run verify:lane-a` regenerates the corpus and the pack twice, checks the
 pack SHA-256 is identical across runs, checks every ground-truth entry cites
 documents and anchors that exist, and prints token totals.
+
+## Pipelines and the RAG baseline (Lane C)
+
+Two scored pipelines answer the same dossier question set (`rag/questions.ts`)
+over the identical hero claim file and are graded by the same ground-truth
+scorer:
+
+```sh
+npm test               # Lane B engine suite, in-repo (16 tests)
+npm run pipeline:mock  # Whole-File Pass in MOCK mode -> runs/<ts>-savant-mock/
+npm run pipeline:rag   # RAG baseline (BM25 chunks)  -> runs/<ts>-rag-baseline/
+npm run compare        # regenerate comparison.md from the two newest reports
+```
+
+Each run writes `runs/<timestamp>-<kind>/report.json` and `report.md`:
+schema validation, citation verification (quotes checked verbatim, failures
+struck), money recompute from line items, timeline checks, and the
+ground-truth score (found / missed / hallucinated). `comparison.md` at the
+repo root is generated from those reports, never hand-entered.
+
+The Savant pipeline currently runs in MOCK mode (no API key yet): the
+dossier is a simulated strong run built from the corpus
+(`savant/hero-mock.ts`), and the report labels it MOCK. The harness
+verification and scoring are real, and a live run swaps only the dossier
+source. The RAG baseline (`rag/`: fixed-size chunks with docId + anchor
+metadata, in-repo BM25, top-k per question) is a real run. Its structural
+failure modes are the point: it finds a contradiction only when both sides
+co-retrieve, and it cannot find missing evidence at all, because every
+missing item is referenced somewhere and a reference masquerades as
+presence.

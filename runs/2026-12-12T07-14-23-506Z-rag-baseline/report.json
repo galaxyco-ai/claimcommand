@@ -1,0 +1,94 @@
+{
+  "kind": "rag-baseline",
+  "mock": false,
+  "label": "RAG baseline (BM25 chunks, top-k retrieval)",
+  "generatedAt": "2026-12-12T07:14:23.506Z",
+  "claimId": "MM-2026-04117",
+  "schemaValid": true,
+  "citations": {
+    "total": 17,
+    "verified": 17,
+    "verifiedRate": 1,
+    "struck": []
+  },
+  "money": {
+    "ok": true,
+    "recomputed": {
+      "carrierScopeTotal": 14439.5,
+      "contractorScopeTotal": 18666.2,
+      "supplementDelta": 4226.7,
+      "outstanding": 18666.2
+    },
+    "discrepancies": []
+  },
+  "timeline": {
+    "ok": false,
+    "issues": [
+      {
+        "kind": "impossible-order",
+        "eventIds": [
+          "rag-tl-3",
+          "rag-tl-1"
+        ],
+        "detail": "payment event rag-tl-3 (2026-04-02) predates first approval event rag-tl-1 (2026-04-06)"
+      },
+      {
+        "kind": "silent-gap",
+        "eventIds": [
+          "rag-tl-4",
+          "rag-tl-3"
+        ],
+        "detail": "23 days with no recorded event between 2026-03-10 and 2026-04-02 (threshold 14)"
+      }
+    ]
+  },
+  "score": {
+    "planted": 15,
+    "found": 4,
+    "missed": 11,
+    "hallucinated": 2,
+    "foundIds": [
+      "HERO-C1",
+      "HERO-C5",
+      "HERO-T1",
+      "HERO-T2"
+    ],
+    "missedIds": [
+      "HERO-C2",
+      "HERO-C3",
+      "HERO-C4",
+      "HERO-C6",
+      "HERO-T3",
+      "HERO-T4",
+      "HERO-M1",
+      "HERO-M2",
+      "HERO-M3",
+      "HERO-M4",
+      "HERO-M5"
+    ],
+    "hallucinatedIds": [
+      "rag-tl-1",
+      "rag-tl-2"
+    ],
+    "citationVerifiedRate": 1
+  },
+  "dollars": {
+    "checks": [
+      {
+        "id": "HERO-S3",
+        "expectedDelta": 4226.7,
+        "recomputedDelta": 4226.7,
+        "ok": true
+      }
+    ],
+    "allCorrect": true
+  },
+  "notes": [
+    "Corpus chunked into 1345 chunks; 5 policy topics probed.",
+    "Full scope totals in the corpus are v1 $14439.50 and v3 $18666.20; the baseline's totals cover retrieved rows only.",
+    "Contradictions: 5 policy topics probed; both sides co-retrieved for 2. Topics where only one side made the top-6 are silently missed.",
+    "Timeline: 4 dated events extracted from 29 retrieved chunks; the checker flagged 2 issues. Events never retrieved cannot be flagged.",
+    "Missing evidence: every probed item is referenced somewhere in the retrieved chunks, so the baseline concludes each is present and reports none missing. References masquerade as presence; absence cannot be retrieved.",
+    "Money: 8 carrier rows and 11 contractor rows were retrieved out of the full scope tables; totals cover retrieved rows only."
+  ]
+}

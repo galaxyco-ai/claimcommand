@@ -1,9 +1,6 @@
-// Stub (Lane C): sort extracted events, flag impossible orderings and gaps.
-export interface ClaimEvent {
-  date: string; // ISO
-  event: string;
-  anchor: string;
-}
-export function checkTimeline(_events: ClaimEvent[]): string[] {
-  throw new Error("Not implemented yet (Lane C).");
-}
+// Timeline checker: real implementation lives in ./timeline.ts
+// (integrated from the Lane B engine). Extracted events are checked for
+// impossible orderings (payment before approval, inspection after repair)
+// and for silent gaps over a threshold.
+export { checkTimeline } from "./timeline.js";
+export type { TimelineCheck, TimelineIssue } from "./timeline.js";
