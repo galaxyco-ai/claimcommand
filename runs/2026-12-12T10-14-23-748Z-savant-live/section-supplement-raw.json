@@ -1,0 +1,215 @@
+{
+  "claimId": "MM-2026-04117",
+  "supplementLines": [
+    {
+      "argument": "Version 1 allowed 24 SQ of one-layer tear-off at $185.00 ($4,440.00). The measurement of record fixes tear-off at 24.0 SQ for one layer and no party disputes the quantity; version 3 re-priced the same 24 SQ at $198.00 ($4,752.00), which is the contractor's figure. The only version-1 issue on this line was unit price and it is resolved. No open supplement.",
+      "carrierAmount": 4752,
+      "citation": {
+        "anchor": "LIB-MEA-001-p2",
+        "docId": "LIB-MEA-001",
+        "quote": "The scope quantities on this claim reconcile to this report: tear-off 24.0 SQ, ridge cap 88 LF, drip edge 224 LF (eaves and rakes)."
+      },
+      "contractorAmount": 4752,
+      "delta": 0,
+      "description": "RFG 100 - Remove comp. shingles, one layer (main roof, 24 SQ)",
+      "id": "SUP-01",
+      "refId": "LIB-SCP-001-p1 / LIB-SCP-003-p1"
+    },
+    {
+      "argument": "Version 1 scoped 26 SQ at 8.3 percent waste and $212.00/SQ ($5,512.00). The measured area is 24.0 SQ and the file's own waste guidance for this roof form is 10 to 15 percent, so 8.3 percent was below the guidance. Both the contractor and version 3 scope 27 SQ at 12.5 percent ($6,183.00), inside the guidance. Unit price is settled at price-list pricing; the contractor's separate request for a 15 percent market uplift on shingle lines is declined in the carrier's pricing position letter (LIB-PAY-001-p4) and is not part of any figure above. No open difference after version 3.",
+      "carrierAmount": 6183,
+      "citation": {
+        "anchor": "LIB-MEA-001-p2",
+        "docId": "LIB-MEA-001",
+        "quote": "Waste guidance for this roof form (hip roof, two valleys): shingle quantities are customarily scoped with 10 to 15 percent waste over the measured area; tear-off is scoped at the measured area per layer."
+      },
+      "contractorAmount": 6183,
+      "delta": 0,
+      "description": "RFG 300 - R&R comp. shingles, laminated (main roof)",
+      "id": "SUP-02",
+      "refId": "LIB-SCP-001-p1 / LIB-SCP-002-p1 / LIB-SCP-003-p1"
+    },
+    {
+      "argument": "Version 1 allowed 84 LF at $6.50 ($546.00) against a measured ridge of 88 LF; version 3 allowed 88 LF at $7.10 ($624.80), which matches the contractor. This is a measurement correction against the report of record, not a judgment call, and it is closed in version 3.",
+      "carrierAmount": 624.8,
+      "citation": {
+        "anchor": "LIB-MEA-001-p1",
+        "docId": "LIB-MEA-001",
+        "quote": "Linear measurements, Main Roof: ridge 88 LF; hips 64 LF; valleys 38 LF; eaves 124 LF; rakes 100 LF. Eaves and rakes together: 224 LF."
+      },
+      "contractorAmount": 624.8,
+      "delta": 0,
+      "description": "RFG 320 - Hip & ridge cap shingles",
+      "id": "SUP-03",
+      "refId": "LIB-SCP-001-p1 / LIB-SCP-003-p2"
+    },
+    {
+      "argument": "Version 1 allowed 210 LF at $4.25 ($892.50). The measurement of record is 224 LF of eaves and rakes, and version 3 allowed 224 LF at $4.60 ($1,030.40), matching the contractor. Drip edge at eaves and rakes is also the code item the City required; version 3 has allowed it, so nothing is outstanding on the line.",
+      "carrierAmount": 1030.4,
+      "citation": {
+        "anchor": "LIB-MEA-001-p2",
+        "docId": "LIB-MEA-001",
+        "quote": "The scope quantities on this claim reconcile to this report: tear-off 24.0 SQ, ridge cap 88 LF, drip edge 224 LF (eaves and rakes)."
+      },
+      "contractorAmount": 1030.4,
+      "delta": 0,
+      "description": "RFG 330 - Drip edge, aluminum, eaves and rakes",
+      "id": "SUP-04",
+      "refId": "LIB-SCP-001-p1 / LIB-SCP-003-p1"
+    },
+    {
+      "argument": "This line does not exist in version 1 and appears in version 3 at 9 SQ x $96.00 ($864.00), matching the contractor, so there is no open delta. The item is code-driven (36-inch ice barrier at the eaves under the Oklahoma amendment to IRC R905.1.2) and the City permit letter of April 14, 2026 is in the record. Caution for the file: END-04 deletes ordinance or law coverage, so the item cannot rest on the 25 percent O&L assurance given in the April 9, 2026 message (LIB-EML-001-p31); it stands, as version 3 allowed it, as a direct cost of the covered repair.",
+      "carrierAmount": 864,
+      "citation": {
+        "anchor": "LIB-SUP-001-p1",
+        "docId": "LIB-SUP-001",
+        "quote": "Item 3, code-required: drip edge at eaves and rakes, IRC R905.2.8.5 as adopted in Oklahoma, and the 36-inch ice barrier at the eaves under the Oklahoma amendment to IRC R905.1.2."
+      },
+      "contractorAmount": 864,
+      "delta": 0,
+      "description": "RFG 315 - Ice & water shield, 36 in., eaves and valleys (9 SQ)",
+      "id": "SUP-05",
+      "refId": "LIB-SCP-002-p2 / LIB-SCP-003-p2"
+    },
+    {
+      "argument": "Quantity is agreed at 24 SQ in every version. Version 1 priced $68.00 ($1,632.00); version 3 priced $74.00 ($1,776.00), matching the contractor. Settlement point for this line: the END-07 payment schedule applies to roof surfacing only and expressly does not apply to underlayment, yet the payment letter applied the schedule percentage to all lines of the revised scope including underlayment (LIB-PAY-001-p2).",
+      "carrierAmount": 1776,
+      "citation": {
+        "anchor": "LIB-SCH-001-p1",
+        "docId": "LIB-SCH-001",
+        "quote": "This schedule applies to roof surfacing only. It does not apply to flashing, decking, underlayment, gutters, or interior work, which are settled under the otherwise applicable terms of the policy."
+      },
+      "contractorAmount": 1776,
+      "delta": 0,
+      "description": "RFG 310 - Underlayment, synthetic (24 SQ)",
+      "id": "SUP-06",
+      "refId": "LIB-SCP-001-p2 / LIB-SCP-003-p2"
+    },
+    {
+      "argument": "Version 1 carried no decking line at all. Version 3 allows 4 sheets at $118.00 ($472.00); the contractor scopes 6 sheets ($708.00), a difference of 2 sheets ($236.00). The core sample records rot at three sampled locations on the rear slope and is the document that supports decking quantities, and the field notes record soft decking at the vent stack, ridge cap and ice-and-water shield locations. No document in the file identifies the location of a fifth or sixth sheet, so the 2-sheet difference is undocumented on the present record.",
+      "carrierAmount": 472,
+      "citation": {
+        "anchor": "LIB-INS-001-p36",
+        "docId": "LIB-INS-001",
+        "quote": "The decking core sample report dated April 30, 2026, recording rot depth at three sampled locations on the rear slope, is attached to this report and supports the decking quantities in the revised scope."
+      },
+      "contractorAmount": 708,
+      "delta": 236,
+      "description": "RFG 340 - Decking, OSB sheathing, R&R",
+      "id": "SUP-07",
+      "refId": "LIB-SCP-002-p2 / LIB-SCP-003-p2"
+    },
+    {
+      "argument": "Absent from version 1; allowed in version 3 at 24 SQ x $42.00 ($1,008.00), matching the contractor. The main roof is 9/12 on a two-story structure per the report of record, so the adder rests on measured facts rather than on judgment, and nothing is outstanding.",
+      "carrierAmount": 1008,
+      "citation": {
+        "anchor": "LIB-MEA-001-p1",
+        "docId": "LIB-MEA-001",
+        "quote": "Pitch 9/12 on all main slopes. Structure: two stories."
+      },
+      "contractorAmount": 1008,
+      "delta": 0,
+      "description": "RFG 390 - Additional charge, steep/high, 9/12, 2-story (24 SQ)",
+      "id": "SUP-08",
+      "refId": "LIB-SCP-002-p2 / LIB-SCP-003-p2"
+    },
+    {
+      "argument": "Version 1 allowed 320 SF at $1.20 ($384.00); version 3 allowed $1.35 ($432.00), matching the contractor. Coverage of the item is settled: the March 25, 2026 denial of the interior ceiling item was reversed on May 20, 2026, when the carrier approved it as covered sudden water loss and asked that drywall and paint be included in the supplement. Quantity is agreed. Settlement point: interior drywall is not roof surfacing and is not subject to the END-07 schedule, yet the 35 percent schedule was applied to the interior drywall and paint lines.",
+      "carrierAmount": 432,
+      "citation": {
+        "anchor": "LIB-EML-001-p83",
+        "docId": "LIB-EML-001",
+        "quote": "the ceiling damage in the upstairs hallway is approved as a covered sudden water loss from the storm. Include the drywall and paint in the supplement and I will pay it with the next release."
+      },
+      "contractorAmount": 432,
+      "delta": 0,
+      "description": "DRW 200 - Drywall, R&R, hallway ceiling (320 SF)",
+      "id": "SUP-09",
+      "refId": "LIB-SCP-001-p2 / LIB-SCP-003-p2"
+    },
+    {
+      "argument": "Version 1 allowed 320 SF at $0.65 ($208.00); version 3 allowed $0.70 ($224.00), matching the contractor. The item follows the interior approval described on the drywall line and the quantity is agreed. As with the drywall, the END-07 schedule applies to roof surfacing only, so applying it to paint is a separate settlement error to correct.",
+      "carrierAmount": 224,
+      "citation": {
+        "anchor": "LIB-EML-001-p83",
+        "docId": "LIB-EML-001",
+        "quote": "Include the drywall and paint in the supplement and I will pay it with the next release."
+      },
+      "contractorAmount": 224,
+      "delta": 0,
+      "description": "PNT 200 - Paint, hallway ceiling, two coats (320 SF)",
+      "id": "SUP-10",
+      "refId": "LIB-SCP-001-p2 / LIB-SCP-003-p2"
+    },
+    {
+      "argument": "The contractor scopes 9 SQ of shingles on the detached garage at $388.00 ($3,492.00); no carrier version includes the line. No supplement argument is available: the Other Structures Wind Limitation endorsement removes Coverage B wind and hail coverage for the detached garage, and the endorsement controls over the declarations-page statement that the garage is insured subject to the endorsements. The line is not payable as scoped.",
+      "carrierAmount": 0,
+      "citation": {
+        "anchor": "LIB-POL-001-p109",
+        "docId": "LIB-POL-001",
+        "quote": "Coverage B is amended as follows: no coverage is provided under this policy for wind or hail damage to any detached garage or other detached structure at the insured address."
+      },
+      "contractorAmount": 3492,
+      "delta": 3492,
+      "description": "RFG 300 - R&R comp. shingles, laminated, detached garage (9 SQ)",
+      "id": "SUP-11",
+      "refId": "LIB-SCP-002-p2"
+    },
+    {
+      "argument": "Version 1 omitted gutters entirely; version 3 added 100 LF at $4.75 ($475.00). The gutter line was requested by the contractor in supplement item 1 (west gutter run crushed by the fallen limb). The contractor scope document (LIB-SCP-002) carries no separate gutter line and no contractor dollar figure for gutters exists in the file, so the $475.00 shown on both sides is the carrier's own version-3 allowance for the 100 LF. No open difference on the amount; the version-1 omission is recorded here.",
+      "carrierAmount": 475,
+      "citation": {
+        "anchor": "LIB-SUP-001-p1",
+        "docId": "LIB-SUP-001",
+        "quote": "Item 1, missed at inspection: gutters, aluminum, R&R (SDG), omitted from the carrier scope although the west gutter run is crushed by the fallen limb."
+      },
+      "contractorAmount": 475,
+      "delta": 0,
+      "description": "SDG 300 - Gutters, aluminum, R&R (100 LF)",
+      "id": "SUP-12",
+      "refId": "LIB-SCP-001 / LIB-SCP-003-p2"
+    },
+    {
+      "argument": "The contractor scopes $1,850.00 for removal of a storm-felled oak; no carrier version allows anything for it. Debris removal of fallen trees is covered, but the special limit caps it at $500 for any one tree and $1,000 in total for any one occurrence, regardless of the volume of debris or the contractor's charge. At most $1,000.00 of this line is payable, and the carrier's $0 allowance understates the covered amount by that much.",
+      "carrierAmount": 0,
+      "citation": {
+        "anchor": "LIB-POL-001-p171",
+        "docId": "LIB-POL-001",
+        "quote": "The most the Company will pay for the removal of debris of covered property, including fallen trees and tree debris, is $500 for any one tree and $1,000 in total for any one occurrence, regardless of the number of trees, the volume of debris, or the cost charged by any contractor."
+      },
+      "contractorAmount": 1850,
+      "delta": 1850,
+      "description": "GNL 400 - Tree & debris removal, storm-felled oak",
+      "id": "SUP-13",
+      "refId": "LIB-SCP-002-p3"
+    },
+    {
+      "argument": "The contractor scopes two loads ($950.00); every carrier version allows one ($475.00). The file shows a 24 SQ one-layer tear-off, garage and interior drywall debris, but no document ties a second load to a specific quantity, and no carrier document addresses the second load. The $475.00 difference is unresolved on the present record.",
+      "carrierAmount": 475,
+      "citation": {
+        "anchor": "LIB-SCP-002-p3",
+        "docId": "LIB-SCP-002",
+        "quote": "| GNL 410 | Dumpster / debris removal, per load | 2 | EA | $475.00 | $950.00 | $0.00 | $950.00 |"
+      },
+      "contractorAmount": 950,
+      "delta": 475,
+      "description": "GNL 410 - Dumpster / debris removal, per load",
+      "id": "SUP-14",
+      "refId": "LIB-SCP-001-p2 / LIB-SCP-003-p3"
+    },
+    {
+      "argument": "Version 3 carries no overhead or profit line ($0.00) although the same version's agreed scope includes roofing, drywall, paint and gutter/metal lines plus general conditions, and the interior work cannot start until the roof is dried in, so one party must sequence the trades. The carrier's stated reason for declining is that O&P is not owed on roofing-only claims, which does not describe the scope as revised. The contractor requests 10 and 10 ($2,527.46 + $2,527.46 = $5,054.92).",
+      "carrierAmount": 0,
+      "citation": {
+        "anchor": "LIB-SUP-001-p3",
+        "docId": "LIB-SUP-001",
+        "quote": "The agreed scope on this claim spans at least four trades: roofing (RFG), drywall (DRW), paint (PNT), and gutters and siding metals (SDG), plus general conditions."
+      },
+      "contractorAmount": 5054.92,
+      "delta": 5054.92,
+      "description": "Overhead and profit (10% overhead + 10% profit)",
+      "id": "SUP-15",
+      "refId": "LIB-SCP-003-p5 / LIB-SUP-001-p3"
+    }
+  ]
+}

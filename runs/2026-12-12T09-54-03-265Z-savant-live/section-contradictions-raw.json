@@ -1,0 +1,173 @@
+{
+  "claimId": "MM-2026-04117",
+  "contradictions": [
+    {
+      "citations": [],
+      "confidence": "unspecified",
+      "id": "C-01",
+      "refId": "",
+      "severity": "high",
+      "summary": "Roof installation year: END-07 says the roof was installed in 2013, while the settlement letter applies the schedule on a 2011 installation year (year 15, 35 percent)."
+    },
+    {
+      "citations": [],
+      "confidence": "unspecified",
+      "id": "C-02",
+      "refId": "",
+      "severity": "high",
+      "summary": "Schedule percentage: the schedule table fixes year 13 of service at 41 percent, while the settlement letter pays 35 percent on the basis that the roof was in year 15."
+    },
+    {
+      "citations": [],
+      "confidence": "unspecified",
+      "id": "C-03",
+      "refId": "",
+      "severity": "high",
+      "summary": "Application of the roof schedule: the settlement letter applies the schedule percentage to every line, including flashing, decking, underlayment and interior drywall and paint, while the schedule itself is limited to roof surfacing."
+    },
+    {
+      "citations": [],
+      "confidence": "unspecified",
+      "id": "C-04",
+      "refId": "",
+      "severity": "high",
+      "summary": "Ordinance or law coverage: Bell's April 9, 2026 email confirms 25 percent ordinance or law coverage for the code items, while endorsement END-04 deletes ordinance or law coverage in its entirety."
+    },
+    {
+      "citations": [],
+      "confidence": "unspecified",
+      "id": "C-05",
+      "refId": "",
+      "severity": "high",
+      "summary": "Loss of use: the declarations page grants Coverage D of $82,400, while the October 3, 2026 email states the policy carries no loss of use coverage."
+    },
+    {
+      "citations": [],
+      "confidence": "unspecified",
+      "id": "C-06",
+      "refId": "",
+      "severity": "high",
+      "summary": "Deductible amount: the September 25, 2026 email says the $1,000 all-other-perils deductible was applied, while the declarations page and the first settlement apply the $4,120 wind and hail deductible."
+    },
+    {
+      "citations": [],
+      "confidence": "unspecified",
+      "id": "C-07",
+      "refId": "",
+      "severity": "high",
+      "summary": "Deductible applied twice: the first settlement letter says the deductible is applied once, while the supplement letter deducts $4,120 again."
+    },
+    {
+      "citations": [],
+      "confidence": "unspecified",
+      "id": "C-08",
+      "refId": "",
+      "severity": "high",
+      "summary": "Deductible for the July 19, 2026 event: the October 19, 2026 email credits the March deductible against the July event, while the policy states each separate occurrence carries its own deductible with no credit."
+    },
+    {
+      "citations": [],
+      "confidence": "unspecified",
+      "id": "C-09",
+      "refId": "",
+      "severity": "high",
+      "summary": "Roof settlement basis: the April 29, 2026 email promises full replacement cost with no age-based reduction (later withdrawn on 2026-11-04), while END-07 mandates actual cash value settlement on the schedule for a roof over ten years old."
+    },
+    {
+      "citations": [],
+      "confidence": "unspecified",
+      "id": "C-10",
+      "refId": "",
+      "severity": "high",
+      "summary": "Contents settlement: the October 11, 2026 email settles contents at full replacement cost with no depreciation, while END-13 settles Coverage C on an actual cash value basis in all cases."
+    },
+    {
+      "citations": [],
+      "confidence": "unspecified",
+      "id": "C-11",
+      "refId": "",
+      "severity": "medium",
+      "summary": "Engineering report date: the September 17, 2026 denial cites an engineering report dated May 30, 2026, while the engineering report in the file is dated June 24, 2026."
+    },
+    {
+      "citations": [],
+      "confidence": "unspecified",
+      "id": "C-12",
+      "refId": "",
+      "severity": "high",
+      "summary": "Functional hail damage: the engineering report finds none on any slope, while the ladder assist field record documents confirmed mat fracture in the rear and north test squares."
+    },
+    {
+      "citations": [],
+      "confidence": "unspecified",
+      "id": "C-13",
+      "refId": "",
+      "severity": "high",
+      "summary": "North and west slopes: the August 16, 2026 email calls the hail marks cosmetic, while the August 4, 2026 inspection finds functional damage with fractured mat."
+    },
+    {
+      "citations": [],
+      "confidence": "unspecified",
+      "id": "C-14",
+      "refId": "",
+      "severity": "high",
+      "summary": "Interior ceiling: the March 25, 2026 email denies the interior ceiling item as long-term leakage, while the May 20, 2026 email approves it as covered sudden water loss from the storm."
+    },
+    {
+      "citations": [],
+      "confidence": "unspecified",
+      "id": "C-15",
+      "refId": "",
+      "severity": "medium",
+      "summary": "Matching: the August 8, 2026 email refuses to replace additional slopes for matching, while the August 12, 2026 email authorizes full replacement of the rear slope to match."
+    },
+    {
+      "citations": [],
+      "confidence": "unspecified",
+      "id": "C-16",
+      "refId": "",
+      "severity": "medium",
+      "summary": "Discontinuation year: the ITEL report says the shingle line was discontinued in 2021, while the manufacturer certification noted in the inspection report says 2024."
+    },
+    {
+      "citations": [],
+      "confidence": "unspecified",
+      "id": "C-17",
+      "refId": "",
+      "severity": "high",
+      "summary": "Inspection before the loss: the field inspection report is dated March 10, 2026 and describes storm damage, while the date of loss of record is March 14, 2026."
+    },
+    {
+      "citations": [],
+      "confidence": "unspecified",
+      "id": "C-18",
+      "refId": "",
+      "severity": "medium",
+      "summary": "Reinspection date: the May 27, 2026 email confirms findings of a June 12, 2026 reinspection, while the June 13, 2026 email says the reinspection was first set for June 30 and is moved to July 14, 2026."
+    },
+    {
+      "citations": [],
+      "confidence": "unspecified",
+      "id": "C-19",
+      "refId": "",
+      "severity": "high",
+      "summary": "Completion date: the certificate of completion says the full re-roof was complete on April 25, 2026, while the May 27, 2026 re-inspection reports the work only substantially complete and the city permit was issued June 2, 2026."
+    },
+    {
+      "citations": [],
+      "confidence": "unspecified",
+      "id": "C-20",
+      "refId": "",
+      "severity": "high",
+      "summary": "Payee: the $12,400 dwelling payment record names the insureds only, while the mortgage clause requires joint issue with First Plains Bank for Coverage A payments over $10,000."
+    },
+    {
+      "citations": [],
+      "confidence": "unspecified",
+      "id": "C-21",
+      "refId": "",
+      "severity": "medium",
+      "summary": "South slope: the supplement describes the south slope as storm-damaged, while the reinspection records it as wear and deterioration with no functional hail damage."
+    }
+  ]
+}

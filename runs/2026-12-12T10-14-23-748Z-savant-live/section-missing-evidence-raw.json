@@ -1,0 +1,269 @@
+{
+  "claimId": "MM-2026-04117",
+  "missingEvidence": [
+    {
+      "citation": {
+        "anchor": "LIB-CAL-001-p13",
+        "docId": "LIB-CAL-001",
+        "quote": "The transcript of the recorded statement of March 28, 2026 is filed with these call notes and is part of the claim record."
+      },
+      "description": "Transcript of the homeowner's recorded statement of March 28, 2026 -- referenced as filed with the call notes, but not present in the pack.",
+      "expectedFrom": "Meridian Mutual claim intake line",
+      "id": "ME-01",
+      "refId": "LIB-CAL-001-p13"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-CAL-001-p31",
+        "docId": "LIB-CAL-001",
+        "quote": "The audio recording of the March 12, 2026 call is retained with this note and forms part of the claim record, and either party may request it from the file."
+      },
+      "description": "Audio recording of the March 12, 2026 call between Marcus Bell and the Summit Ridge project desk -- referenced as retained with the note, but not present.",
+      "expectedFrom": "Meridian Mutual Assurance Co.",
+      "id": "ME-02",
+      "refId": "LIB-CAL-001-p31"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-CAL-001-p21",
+        "docId": "LIB-CAL-001",
+        "quote": "The contractor advised that the City of Cedar Falls building permit for the re-roof was issued today, June 2, 2026, and that a copy would be sent for the file."
+      },
+      "description": "Copy of the City of Cedar Falls building permit for the re-roof issued June 2, 2026 -- referenced as to be sent for the file, but not present.",
+      "expectedFrom": "Summit Ridge Roofing LLC (from the City of Cedar Falls)",
+      "id": "ME-03",
+      "refId": "LIB-CAL-001-p21"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-INS-001-p13",
+        "docId": "LIB-INS-001",
+        "quote": "Attachments to this inspection: (1) slope photo set IMG-4401 through IMG-4420, twenty photographs of the rear and north slopes; (2) moisture meter readings log, readings taken in the upstairs hallway and attic bay on April 3, 2026."
+      },
+      "description": "Slope photo set IMG-4401 through IMG-4420 (twenty photographs) from the April 3, 2026 inspection -- referenced as an attachment, but not present.",
+      "expectedFrom": "D. Okafor, independent field inspector",
+      "id": "ME-04",
+      "refId": "LIB-INS-001-p13"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-INS-001-p13",
+        "docId": "LIB-INS-001",
+        "quote": "Attachments to this inspection: (1) slope photo set IMG-4401 through IMG-4420, twenty photographs of the rear and north slopes; (2) moisture meter readings log, readings taken in the upstairs hallway and attic bay on April 3, 2026."
+      },
+      "description": "Moisture meter readings log from the April 3, 2026 inspection of the upstairs hallway and attic bay -- referenced as an attachment, but not present.",
+      "expectedFrom": "D. Okafor, independent field inspector",
+      "id": "ME-05",
+      "refId": "LIB-INS-001-p13"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-INS-001-p26",
+        "docId": "LIB-INS-001",
+        "quote": "The manufacturer's certification letter dated April 22, 2026, confirming that the installed shingle line was discontinued in 2024, is attached to this report and is relied on for the matching position taken in these notes."
+      },
+      "description": "Manufacturer certification letter dated April 22, 2026 confirming discontinuation of the installed shingle line -- referenced as attached, but not present.",
+      "expectedFrom": "Heartland Roofing Products",
+      "id": "ME-06",
+      "refId": "LIB-INS-001-p26"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-INS-001-p36",
+        "docId": "LIB-INS-001",
+        "quote": "The decking core sample report dated April 30, 2026, recording rot depth at three sampled locations on the rear slope, is attached to this report and supports the decking quantities in the revised scope."
+      },
+      "description": "Decking core sample report dated April 30, 2026 recording rot depth at three rear-slope locations -- referenced as attached, but not present.",
+      "expectedFrom": "D. Okafor, independent field inspector",
+      "id": "ME-07",
+      "refId": "LIB-INS-001-p36"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-LAD-001-p2",
+        "docId": "LIB-LAD-001",
+        "quote": "Photographs: 214 photographs were uploaded with this record, covering every elevation and slope, the test squares with chalk marks, and the interior hallway ceiling staining."
+      },
+      "description": "214 photographs from the first ladder assist visit -- referenced as uploaded, but not present in the pack.",
+      "expectedFrom": "ClearView Ladder Assist LLC",
+      "id": "ME-08",
+      "refId": "LIB-LAD-001-p2"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-BRT-001-p2",
+        "docId": "LIB-BRT-001",
+        "quote": "Photographs are indexed BT-01 through BT-22 and are listed with the reinspection record."
+      },
+      "description": "Brittle-test photographs BT-01 through BT-22 -- referenced as indexed and listed, but not present.",
+      "expectedFrom": "Summit Ridge Roofing LLC",
+      "id": "ME-09",
+      "refId": "LIB-BRT-001-p2"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-EML-001-p296",
+        "docId": "LIB-EML-001",
+        "quote": "For the avoidance of doubt, the supplement package on this claim includes the City of Cedar Falls requirement letter dated April 14, 2026, which sets out the ice and water shield and drip edge requirements."
+      },
+      "description": "City of Cedar Falls requirement letter dated April 14, 2026 setting out ice-and-water-shield and drip-edge requirements -- referenced as part of the supplement package, but not present.",
+      "expectedFrom": "City of Cedar Falls",
+      "id": "ME-10",
+      "refId": "LIB-EML-001-p296"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-EML-001-p316",
+        "docId": "LIB-EML-001",
+        "quote": "The National Weather Service storm report for March 14, 2026, which was attached to the first supplement, confirms hail at the insured property on the date of loss and is part of the claim record."
+      },
+      "description": "National Weather Service storm report for March 14, 2026 -- referenced as attached to the first supplement, but not present.",
+      "expectedFrom": "National Weather Service",
+      "id": "ME-11",
+      "refId": "LIB-EML-001-p316"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-EML-001-p306",
+        "docId": "LIB-EML-001",
+        "quote": "The sworn statement in proof of loss signed by the homeowners on May 1, 2026 is on file with this claim and satisfies the proof of loss condition."
+      },
+      "description": "Sworn statement in proof of loss signed by the homeowners on May 1, 2026 -- referenced as on file, but not present.",
+      "expectedFrom": "Daniel and Priya Whitfield",
+      "id": "ME-12",
+      "refId": "LIB-EML-001-p306"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-EML-001-p196",
+        "docId": "LIB-EML-001",
+        "quote": "The signed repair contract between the Whitfields and Summit Ridge Roofing LLC is on file with the claim, so there is no need to send another copy."
+      },
+      "description": "Signed repair contract between the Whitfields and Summit Ridge Roofing LLC -- referenced as on file, but not present.",
+      "expectedFrom": "Daniel and Priya Whitfield and Summit Ridge Roofing LLC",
+      "id": "ME-13",
+      "refId": "LIB-EML-001-p196"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-EML-001-p336",
+        "docId": "LIB-EML-001",
+        "quote": "The appraisal correspondence on this claim, including the carrier's appraiser engagement letter dated June 18, 2026, is part of the claim record and should be read with the scope versions when the appraisal questions are answered."
+      },
+      "description": "Appraisal correspondence, including the carrier's appraiser engagement letter dated June 18, 2026 -- referenced as part of the claim record, but not present.",
+      "expectedFrom": "Meridian Mutual Assurance Co.",
+      "id": "ME-14",
+      "refId": "LIB-EML-001-p336"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-EML-001-p181",
+        "docId": "LIB-EML-001",
+        "quote": "Invoice INV-2099 from Summit Ridge Roofing LLC, total $4,850.00, for temporary repairs and tarping, was received and logged to the claim file today."
+      },
+      "description": "Invoice INV-2099 for $4,850.00 for temporary repairs and tarping -- referenced as received and logged, but not present.",
+      "expectedFrom": "Summit Ridge Roofing LLC",
+      "id": "ME-15",
+      "refId": "LIB-EML-001-p181"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-INV-001-p35",
+        "docId": "LIB-INV-001",
+        "quote": "The final invoice INV-2015, for the completed re-roof and the remaining supplement balance, was received in September 2026 and is filed after this index in the payment record for this claim."
+      },
+      "description": "Final invoice INV-2015 for the completed re-roof and remaining supplement balance -- referenced as received and filed, but not present.",
+      "expectedFrom": "Summit Ridge Roofing LLC",
+      "id": "ME-16",
+      "refId": "LIB-INV-001-p35"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-INV-001-p31",
+        "docId": "LIB-INV-001",
+        "quote": "The April 20, 2026 dwelling payment was released against the mortgage company inspection sign-off, which is filed with this ledger and forms part of the payment record for this claim."
+      },
+      "description": "Mortgage company inspection sign-off for the April 20, 2026 dwelling payment -- referenced as filed with the ledger, but not present.",
+      "expectedFrom": "First Plains Bank",
+      "id": "ME-17",
+      "refId": "LIB-INV-001-p31"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-EML-001-p356",
+        "docId": "LIB-EML-001",
+        "quote": "Two checklist items are still open on the servicer's side and neither is ours to hurry: our company W-9, which has not yet been sent to the servicer, and the final inspection, which has not been scheduled."
+      },
+      "description": "Contractor W-9 for Summit Ridge Roofing LLC required for loss draft LD-88123 -- referenced as not yet sent, and not present.",
+      "expectedFrom": "Summit Ridge Roofing LLC",
+      "id": "ME-18",
+      "refId": "LIB-EML-001-p356"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-EML-001-p356",
+        "docId": "LIB-EML-001",
+        "quote": "Two checklist items are still open on the servicer's side and neither is ours to hurry: our company W-9, which has not yet been sent to the servicer, and the final inspection, which has not been scheduled."
+      },
+      "description": "Final inspection and servicer's final inspection certificate required for final loss-draft release -- referenced as not scheduled, and not present.",
+      "expectedFrom": "First Plains Bank",
+      "id": "ME-19",
+      "refId": "LIB-EML-001-p356"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-INV-001-p1",
+        "docId": "LIB-INV-001",
+        "quote": "Invoices on file for claim MM-2026-04117: INV-2001 through INV-2012, issued by Summit Ridge Roofing LLC between March and August 2026."
+      },
+      "description": "Invoices INV-2001, INV-2002, INV-2003, INV-2004, INV-2005, INV-2006, INV-2009, INV-2010, and INV-2012 -- the index lists INV-2001 through INV-2012, but only INV-2007, INV-2008, and INV-2011 are reproduced in the pack.",
+      "expectedFrom": "Summit Ridge Roofing LLC",
+      "id": "ME-20",
+      "refId": "LIB-INV-001-p1"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-PAY-001-p2",
+        "docId": "LIB-PAY-001",
+        "quote": "The installation year used for this settlement is 2011, placing the roof covering in year 15 of service, payable at 35 percent."
+      },
+      "description": "Documentation supporting the 2011 roof-installation year used in the Roof Surface Payment Schedule settlement -- the figure is stated, but no 2011 record is present; the file elsewhere records a 2013 installation.",
+      "expectedFrom": "Meridian Mutual Assurance Co.",
+      "id": "ME-21",
+      "refId": "LIB-PAY-001-p2"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-EML-001-p206",
+        "docId": "LIB-EML-001",
+        "quote": "As set out in the Meridian engineering report dated May 30, 2026, the front slope damage is attributable to wear and manufacturing defect rather than to the March storm, and the engineering report is the basis for this part of the decision."
+      },
+      "description": "Meridian engineering report dated May 30, 2026 -- referenced as the basis for the partial denial, but not present; the engineering report in the pack is dated June 24, 2026.",
+      "expectedFrom": "Meridian Mutual Assurance Co.",
+      "id": "ME-22",
+      "refId": "LIB-EML-001-p206"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-POL-001-p2",
+        "docId": "LIB-POL-001",
+        "quote": "The direction to pay signed by the homeowner is noted; it does not change the loss draft checklist the servicer is working from."
+      },
+      "description": "Signed direction to pay from the homeowner -- repeatedly referenced as noted, but the signed document is not present.",
+      "expectedFrom": "Daniel and Priya Whitfield",
+      "id": "ME-23",
+      "refId": "LIB-POL-001-p2"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-POL-001-p261",
+        "docId": "LIB-POL-001",
+        "quote": "Recoverable depreciation withheld on any settlement will be released only when the repairs for that part of the loss are actually completed and the completion documents (final invoice, certificate of completion, and completion photographs) have been received by the Company."
+      },
+      "description": "Completion photographs required with the final invoice and certificate of completion for release of recoverable depreciation -- the certificate is present, but the completion photographs are not.",
+      "expectedFrom": "Summit Ridge Roofing LLC / Daniel and Priya Whitfield",
+      "id": "ME-24",
+      "refId": "LIB-POL-001-p261"
+    }
+  ]
+}

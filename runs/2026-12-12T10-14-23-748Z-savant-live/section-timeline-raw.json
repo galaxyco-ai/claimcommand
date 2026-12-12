@@ -1,0 +1,881 @@
+{
+  "claimId": "MM-2026-04117",
+  "timeline": [
+    {
+      "citation": {
+        "anchor": "LIB-POL-001-p1",
+        "docId": "LIB-POL-001",
+        "quote": "Policy period: June 1, 2025 to June 1, 2026."
+      },
+      "date": "2025-06-01",
+      "id": "T01",
+      "kind": "contact",
+      "label": "Policy period begins; endorsements END-04 through END-21 take effect (END-04 cited: \"Effective June 1, 2025.\", LIB-POL-001-p64)",
+      "refId": "MM-2026-04117-0001"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-INS-001-p3",
+        "docId": "LIB-INS-001",
+        "quote": "FIELD INSPECTION REPORT. Inspection date: March 10, 2026. Inspector: D. Okafor, independent field inspector."
+      },
+      "date": "2026-03-10",
+      "id": "T02",
+      "kind": "inspection",
+      "label": "Independent field inspection by D. Okafor; storm damage noted on north and rear slopes, interior staining in upstairs hallway",
+      "refId": "MM-2026-04117-0001"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-CAL-001-p7",
+        "docId": "LIB-CAL-001",
+        "quote": "CALL NOTE. Date: March 12, 2026. Participants: Marcus Bell (Meridian Mutual) and the Summit Ridge project desk."
+      },
+      "date": "2026-03-12",
+      "id": "T03",
+      "kind": "contact",
+      "label": "Call between Marcus Bell and Summit Ridge; adjuster site visit reported complete, first scope to follow",
+      "refId": "MM-2026-04117-0001"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-INV-001-p15",
+        "docId": "LIB-INV-001",
+        "quote": "PAYMENT RECORD. Payment issued: March 13, 2026. Amount: $2,150.00, described as an emergency mitigation advance on the Whitfield storm loss."
+      },
+      "date": "2026-03-13",
+      "id": "T04",
+      "kind": "payment",
+      "label": "Emergency mitigation advance of $2,150.00 issued (ACH release 55102)",
+      "refId": "MM-2026-04117-0001"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-CAL-001-p1",
+        "docId": "LIB-CAL-001",
+        "quote": "Date of loss of record: March 14, 2026."
+      },
+      "date": "2026-03-14",
+      "id": "T05",
+      "kind": "loss",
+      "label": "Date of loss: hail storm at 4218 Blue Stem Court (roof in year 13 of service, 41 percent schedule per LIB-SCH-001-p2)",
+      "refId": "MM-2026-04117-0001"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-CAL-001-p1",
+        "docId": "LIB-CAL-001",
+        "quote": "CALL NOTE, FIRST NOTICE OF LOSS. Date: March 15, 2026."
+      },
+      "date": "2026-03-15",
+      "id": "T06",
+      "kind": "filing",
+      "label": "First notice of loss by Priya Whitfield; claim MM-2026-04117 opened",
+      "refId": "MM-2026-04117-0001"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-EML-001-p276",
+        "docId": "LIB-EML-001",
+        "quote": "The house stood empty from March 15, 2026 to May 24, 2026 while we waited on the claim."
+      },
+      "date": "2026-03-15",
+      "id": "T07",
+      "kind": "contact",
+      "label": "Homeowners move out; dwelling unoccupied until May 24, 2026",
+      "refId": "MM-2026-04117-0001"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-LAD-001-p1",
+        "docId": "LIB-LAD-001",
+        "quote": "LADDER ASSIST FIELD RECORD. First visit: March 17, 2026."
+      },
+      "date": "2026-03-17",
+      "id": "T08",
+      "kind": "inspection",
+      "label": "First ladder assist visit by ClearView (technician R. Calloway); rear slope 9 hail hits, north slope 8, mat fracture confirmed, 214 photos uploaded. Same date is the \"Date inspected\" on scope v1 (LIB-SCP-001-p1)",
+      "refId": "MM-2026-04117-0001"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-CAL-001-p31",
+        "docId": "LIB-CAL-001",
+        "quote": "CALL NOTE. Date: March 18, 2026. Participants: Marcus Bell (Meridian Mutual) and the Summit Ridge project desk."
+      },
+      "date": "2026-03-18",
+      "id": "T09",
+      "kind": "contact",
+      "label": "Call reviewing the March 12 call; audio recording of the March 12 call retained in the claim record",
+      "refId": "MM-2026-04117-0001"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-MEA-001-p1",
+        "docId": "LIB-MEA-001",
+        "quote": "AERIAL MEASUREMENT REPORT. Property: 4218 Blue Stem Court. Report date: March 19, 2026."
+      },
+      "date": "2026-03-19",
+      "id": "T10",
+      "kind": "inspection",
+      "label": "Aerial measurement report issued: main roof 24.0 SQ, garage 9.0 SQ, eaves and rakes 224 LF, ridge 88 LF",
+      "refId": "MM-2026-04117-0001"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-INV-001-p19",
+        "docId": "LIB-INV-001",
+        "quote": "INVOICE INV-2011. Summit Ridge Roofing LLC. Issued: March 20, 2026."
+      },
+      "date": "2026-03-20",
+      "id": "T11",
+      "kind": "payment",
+      "label": "Invoice INV-2011 ($3,975.00, rear slope tear-off and disposal) issued and carried as payable",
+      "refId": "MM-2026-04117-0001"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-EML-001-p13",
+        "docId": "LIB-EML-001",
+        "quote": "Interior position. Based on the interior inspection, the hallway staining is long-term leakage and not a sudden loss, so the interior ceiling item is denied."
+      },
+      "date": "2026-03-25",
+      "id": "T12",
+      "kind": "denial",
+      "label": "Interior ceiling item denied as long-term leakage (message 13 of thread, dated 2026-03-25)",
+      "refId": "MM-2026-04117-0001"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-CAL-001-p13",
+        "docId": "LIB-CAL-001",
+        "quote": "The transcript of the recorded statement of March 28, 2026 is filed with these call notes and is part of the claim record."
+      },
+      "date": "2026-03-28",
+      "id": "T13",
+      "kind": "contact",
+      "label": "Homeowner recorded statement taken; transcript filed with call notes",
+      "refId": "MM-2026-04117-0001"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-CAL-001-p13",
+        "docId": "LIB-CAL-001",
+        "quote": "CALL NOTE. Date: March 30, 2026. Participants: Priya Whitfield and the Meridian Mutual claim intake line."
+      },
+      "date": "2026-03-30",
+      "id": "T14",
+      "kind": "contact",
+      "label": "Call note recording the homeowner statement about the storm and interior damage",
+      "refId": "MM-2026-04117-0001"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-INV-001-p5",
+        "docId": "LIB-INV-001",
+        "quote": "INVOICE INV-2007. Summit Ridge Roofing LLC. Issued: April 1, 2026."
+      },
+      "date": "2026-04-01",
+      "id": "T15",
+      "kind": "payment",
+      "label": "Invoice INV-2007 ($6,240.00, supplement items, tear-off prep and underlayment rear slope) issued",
+      "refId": "MM-2026-04117-0001"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-INV-001-p5",
+        "docId": "LIB-INV-001",
+        "quote": "Payment issued: April 2, 2026. Payment reference: ACH release 55190, released against this invoice on April 2, 2026."
+      },
+      "date": "2026-04-02",
+      "id": "T16",
+      "kind": "payment",
+      "label": "ACH release 55190 paid against INV-2007",
+      "refId": "MM-2026-04117-0001"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-INS-001-p13",
+        "docId": "LIB-INS-001",
+        "quote": "PHOTO AND MEASUREMENT INDEX, inspection of April 3, 2026."
+      },
+      "date": "2026-04-03",
+      "id": "T17",
+      "kind": "inspection",
+      "label": "Inspection; photo set IMG-4401 through IMG-4420 and moisture meter log attached. Same date is \"Date inspected\" on contractor scope v2 (LIB-SCP-002-p1)",
+      "refId": "MM-2026-04117-0001"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-SUP-001-p1",
+        "docId": "LIB-SUP-001",
+        "quote": "SUPPLEMENT COVER LETTER. From: Summit Ridge Roofing LLC, supplement desk. Date: April 6, 2026."
+      },
+      "date": "2026-04-06",
+      "id": "T18",
+      "kind": "filing",
+      "label": "Contractor supplement package submitted (gutters omitted, quantities vs measurement report, code-required drip edge and ice barrier, starter/hip-ridge per manufacturer, 15 percent pricing uplift, full south slope)",
+      "refId": "MM-2026-04117-0001"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-INV-001-p27",
+        "docId": "LIB-INV-001",
+        "quote": "Work: supplement items as performed on site on April 7, 2026, including the ice and water shield installation on the rear slope."
+      },
+      "date": "2026-04-07",
+      "id": "T19",
+      "kind": "payment",
+      "label": "Supplement items including rear-slope ice and water shield performed on site",
+      "refId": "MM-2026-04117-0001"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-INV-001-p27",
+        "docId": "LIB-INV-001",
+        "quote": "INVOICE INV-2008. Summit Ridge Roofing LLC. Issued: April 8, 2026."
+      },
+      "date": "2026-04-08",
+      "id": "T20",
+      "kind": "payment",
+      "label": "Invoice INV-2008 ($5,130.00) issued",
+      "refId": "MM-2026-04117-0001"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-EML-001-p31",
+        "docId": "LIB-EML-001",
+        "quote": "your policy includes ordinance and law coverage at 25 percent of Coverage A, so the code upgrade items the city is requiring (the ice and water shield upgrade and the drip edge requirement) will be covered as part of this loss."
+      },
+      "date": "2026-04-09",
+      "id": "T21",
+      "kind": "approval",
+      "label": "Marcus Bell email confirming ordinance and law coverage and that code upgrade items will be covered (message 31, dated 2026-04-09) - later contradicted by END-04 (LIB-POL-001-p64)",
+      "refId": "MM-2026-04117-0001"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-EML-001-p101",
+        "docId": "LIB-EML-001",
+        "quote": "Approval date of record: April 9, 2026."
+      },
+      "date": "2026-04-09",
+      "id": "T22",
+      "kind": "approval",
+      "label": "Supplement dated April 6, 2026 confirmed as reviewed and approved",
+      "refId": "MM-2026-04117-0001"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-INV-001-p19",
+        "docId": "LIB-INV-001",
+        "quote": "Work: rear slope tear-off and disposal, performed April 11, 2026."
+      },
+      "date": "2026-04-11",
+      "id": "T23",
+      "kind": "repair-complete",
+      "label": "Rear slope tear-off and disposal performed",
+      "refId": "MM-2026-04117-0001"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-EML-001-p296",
+        "docId": "LIB-EML-001",
+        "quote": "the supplement package on this claim includes the City of Cedar Falls requirement letter dated April 14, 2026, which sets out the ice and water shield and drip edge requirements."
+      },
+      "date": "2026-04-14",
+      "id": "T24",
+      "kind": "filing",
+      "label": "City of Cedar Falls requirement letter issued (ice and water shield, drip edge)",
+      "refId": "MM-2026-04117-0001"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-INS-001-p21",
+        "docId": "LIB-INS-001",
+        "quote": "INTERIOR OBSERVATIONS, inspection of April 18, 2026."
+      },
+      "date": "2026-04-18",
+      "id": "T25",
+      "kind": "inspection",
+      "label": "Interior inspection: hallway staining not fresh, multiple concentric edges, could only have developed over months, early microbial growth noted",
+      "refId": "MM-2026-04117-0001"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-INV-001-p11",
+        "docId": "LIB-INV-001",
+        "quote": "PAYMENT RECORD. Payment issued: April 20, 2026. Amount: $12,400.00, toward the Coverage A dwelling settlement on claim MM-2026-04117."
+      },
+      "date": "2026-04-20",
+      "id": "T26",
+      "kind": "payment",
+      "label": "Dwelling payment of $12,400.00 issued to the Whitfields only (ACH 55231) - payee conflicts with the mortgage clause (LIB-POL-001-p201)",
+      "refId": "MM-2026-04117-0001"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-INV-001-p31",
+        "docId": "LIB-INV-001",
+        "quote": "LEDGER NOTE. The April 20, 2026 dwelling payment was released against the mortgage company inspection sign-off, which is filed with this ledger and forms part of the payment record for this claim."
+      },
+      "date": "2026-04-20",
+      "id": "T27",
+      "kind": "payment",
+      "label": "Ledger note: the April 20 dwelling payment released against mortgage company inspection sign-off",
+      "refId": "MM-2026-04117-0001"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-INS-001-p26",
+        "docId": "LIB-INS-001",
+        "quote": "The manufacturer's certification letter dated April 22, 2026, confirming that the installed shingle line was discontinued in 2024"
+      },
+      "date": "2026-04-22",
+      "id": "T28",
+      "kind": "filing",
+      "label": "Manufacturer certification letter confirming the installed shingle line was discontinued",
+      "refId": "MM-2026-04117-0001"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-INS-001-p26",
+        "docId": "LIB-INS-001",
+        "quote": "MANUFACTURER CONFIRMATION, noted at the inspection of April 24, 2026."
+      },
+      "date": "2026-04-24",
+      "id": "T29",
+      "kind": "inspection",
+      "label": "Inspection at which manufacturer confirmation was noted and relied on for the matching position",
+      "refId": "MM-2026-04117-0001"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-INV-001-p23",
+        "docId": "LIB-INV-001",
+        "quote": "CERTIFICATE OF COMPLETION. Signed by Summit Ridge Roofing LLC and countersigned by the homeowner on April 25, 2026."
+      },
+      "date": "2026-04-25",
+      "id": "T30",
+      "kind": "repair-complete",
+      "label": "Certificate of completion signed for the full main dwelling re-roof - predates the August 4, 2026 reinspection findings and the May 27, 2026 reinspection report",
+      "refId": "MM-2026-04117-0001"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-ITL-001-p1",
+        "docId": "LIB-ITL-001",
+        "quote": "Sample received: April 28, 2026."
+      },
+      "date": "2026-04-28",
+      "id": "T31",
+      "kind": "inspection",
+      "label": "Shingle sample received by ITEL Laboratories",
+      "refId": "MM-2026-04117-0001"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-EML-001-p56",
+        "docId": "LIB-EML-001",
+        "quote": "Meridian will settle the roof on a full replacement cost basis once the work is complete and invoiced."
+      },
+      "date": "2026-04-29",
+      "id": "T32",
+      "kind": "approval",
+      "label": "Marcus Bell email (message 56, dated 2026-04-29) stating the roof will be settled at full replacement cost with no age-based reduction - later withdrawn (LIB-EML-001-p266)",
+      "refId": "MM-2026-04117-0001"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-INS-001-p36",
+        "docId": "LIB-INS-001",
+        "quote": "The decking core sample report dated April 30, 2026, recording rot depth at three sampled locations on the rear slope"
+      },
+      "date": "2026-04-30",
+      "id": "T33",
+      "kind": "inspection",
+      "label": "Decking core sample report recording rot depth at three rear-slope locations",
+      "refId": "MM-2026-04117-0001"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-EML-001-p306",
+        "docId": "LIB-EML-001",
+        "quote": "The sworn statement in proof of loss signed by the homeowners on May 1, 2026 is on file with this claim and satisfies the proof of loss condition."
+      },
+      "date": "2026-05-01",
+      "id": "T34",
+      "kind": "filing",
+      "label": "Sworn statement in proof of loss signed by the homeowners",
+      "refId": "MM-2026-04117-0001"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-INS-001-p36",
+        "docId": "LIB-INS-001",
+        "quote": "DECKING CORE SAMPLE, noted at the inspection of May 2, 2026."
+      },
+      "date": "2026-05-02",
+      "id": "T35",
+      "kind": "inspection",
+      "label": "Decking core sample noted at inspection; supports decking quantities in the revised scope",
+      "refId": "MM-2026-04117-0001"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-ITL-001-p1",
+        "docId": "LIB-ITL-001",
+        "quote": "ITEL LABORATORIES REPORT. Sample received: April 28, 2026. Report date: May 6, 2026."
+      },
+      "date": "2026-05-06",
+      "id": "T36",
+      "kind": "inspection",
+      "label": "ITEL report issued: product identified as Architectural 30 (Heartland), line discontinued 2021, no current product matches dimensions and profile",
+      "refId": "MM-2026-04117-0001"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-EML-001-p276",
+        "docId": "LIB-EML-001",
+        "quote": "we did not move back into the house until May 24, 2026, when the temporary covering and the hallway repairs made it livable again."
+      },
+      "date": "2026-05-24",
+      "id": "T37",
+      "kind": "contact",
+      "label": "Homeowners move back into the house after 70 days of unoccupancy",
+      "refId": "MM-2026-04117-0001"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-INS-001-p31",
+        "docId": "LIB-INS-001",
+        "quote": "RE-INSPECTION REPORT. Inspection date: May 27, 2026. Inspector: D. Okafor."
+      },
+      "date": "2026-05-27",
+      "id": "T38",
+      "kind": "inspection",
+      "label": "Re-inspection: main roof tear-off and replacement substantially complete, ridge cap in place, crew on final cleanup",
+      "refId": "MM-2026-04117-0001"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-CAL-001-p21",
+        "docId": "LIB-CAL-001",
+        "quote": "The contractor advised that the City of Cedar Falls building permit for the re-roof was issued today, June 2, 2026"
+      },
+      "date": "2026-06-02",
+      "id": "T39",
+      "kind": "filing",
+      "label": "City of Cedar Falls building permit for the re-roof issued",
+      "refId": "MM-2026-04117-0001"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-EML-001-p91",
+        "docId": "LIB-EML-001",
+        "quote": "This message confirms the findings of the re-inspection of June 12, 2026: the rear slope damage pattern is consistent with the March storm"
+      },
+      "date": "2026-06-12",
+      "id": "T40",
+      "kind": "inspection",
+      "label": "Re-inspection confirming rear slope damage consistent with the March storm. Same date is \"Date inspected\" on revised scope v3 (LIB-SCP-003-p1)",
+      "refId": "MM-2026-04117-0001"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-EML-001-p113",
+        "docId": "LIB-EML-001",
+        "quote": "The reinspection of the rear and north slopes was first set for June 30, 2026. Meridian has moved it: our reinspection calendar is overbooked and the visit is rescheduled to July 14, 2026."
+      },
+      "date": "2026-06-13",
+      "id": "T41",
+      "kind": "denial",
+      "label": "Carrier email rescheduling the reinspection from June 30, 2026 to July 14, 2026 (delay on carrier's side)",
+      "refId": "MM-2026-04117-0001"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-ENG-001-p1",
+        "docId": "LIB-ENG-001",
+        "quote": "Inspection date: June 18, 2026. Report date: June 24, 2026."
+      },
+      "date": "2026-06-18",
+      "id": "T42",
+      "kind": "inspection",
+      "label": "Hartline Forensic Engineers inspection for Meridian Mutual (report issued June 24, 2026: no functional hail damage, interior staining from long-term plumbing vent leak)",
+      "refId": "MM-2026-04117-0001"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-EML-001-p336",
+        "docId": "LIB-EML-001",
+        "quote": "including the carrier's appraiser engagement letter dated June 18, 2026"
+      },
+      "date": "2026-06-18",
+      "id": "T43",
+      "kind": "filing",
+      "label": "Carrier's appraiser engagement letter (appraisal correspondence on file)",
+      "refId": "MM-2026-04117-0001"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-EML-001-p129",
+        "docId": "LIB-EML-001",
+        "quote": "The July 14, 2026 reinspection has slipped again on Meridian's side and is now set for August 4, 2026."
+      },
+      "date": "2026-07-17",
+      "id": "T44",
+      "kind": "denial",
+      "label": "Second carrier-side rescheduling of the reinspection, now August 4, 2026; carrier acknowledges two slipped dates",
+      "refId": "MM-2026-04117-0001"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-EML-001-p141",
+        "docId": "LIB-EML-001",
+        "quote": "The homeowner reports a further wind event on July 19, 2026 that lifted additional shingles on the rear slope."
+      },
+      "date": "2026-07-19",
+      "id": "T45",
+      "kind": "loss",
+      "label": "Second wind event reported; treated in the same claim file",
+      "refId": "MM-2026-04117-0001"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-BRT-001-p1",
+        "docId": "LIB-BRT-001",
+        "quote": "BRITTLE AND REPAIRABILITY TEST MEMORANDUM. Test date: August 4, 2026, at the reinspection, with the carrier's field inspector present."
+      },
+      "date": "2026-08-04",
+      "id": "T46",
+      "kind": "inspection",
+      "label": "Reinspection and brittle test: front slope 3 of 5 lifted shingles fractured, rear slope 2 of 5; front slope not repairable to manufacturer specification",
+      "refId": "MM-2026-04117-0001"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-INS-001-p41",
+        "docId": "LIB-INS-001",
+        "quote": "TEST SQUARES, NORTH AND WEST SLOPES, reinspection of August 4, 2026. Inspector: D. Okafor."
+      },
+      "date": "2026-08-04",
+      "id": "T47",
+      "kind": "inspection",
+      "label": "Test squares: west slope 9 hail hits, north slope 8 hits (6 with mat fracture); inspector judges the damage functional, not appearance only",
+      "refId": "MM-2026-04117-0001"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-INS-001-p46",
+        "docId": "LIB-INS-001",
+        "quote": "South slope test square: 2 marks inside the square, both marked with chalk squares rather than circles"
+      },
+      "date": "2026-08-04",
+      "id": "T48",
+      "kind": "inspection",
+      "label": "South slope test square: no mat fracture, condition judged wear and deterioration rather than storm damage",
+      "refId": "MM-2026-04117-0001"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-EML-001-p151",
+        "docId": "LIB-EML-001",
+        "quote": "Field note from the reinspection of August 4, 2026, front slope. I lifted five shingles at the damaged area to test the repair."
+      },
+      "date": "2026-08-04",
+      "id": "T49",
+      "kind": "inspection",
+      "label": "Field inspector's note: three of five shingles fractured on lift, spot repair cannot be made to specification on the front slope",
+      "refId": "MM-2026-04117-0001"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-EML-001-p156",
+        "docId": "LIB-EML-001",
+        "quote": "Meridian will not pay to replace additional slopes so the roof matches in appearance."
+      },
+      "date": "2026-08-08",
+      "id": "T50",
+      "kind": "denial",
+      "label": "Matching argument for the front slope declined; front slope repair stands as scoped (message 156, dated 2026-08-08)",
+      "refId": "MM-2026-04117-0001"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-EML-001-p161",
+        "docId": "LIB-EML-001",
+        "quote": "Because the existing shingle line has been discontinued, Meridian will replace the entire rear slope so the new shingles match the rest of the roof in color and profile."
+      },
+      "date": "2026-08-12",
+      "id": "T51",
+      "kind": "approval",
+      "label": "Full rear slope replacement authorized on matching grounds (message 161, dated 2026-08-12) - inconsistent with the matching exclusion END-09 (LIB-POL-001-p96) and with the August 8 position",
+      "refId": "MM-2026-04117-0001"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-EML-001-p166",
+        "docId": "LIB-EML-001",
+        "quote": "The hail marks recorded on the north and west slopes are cosmetic only within the meaning of the Cosmetic Damage Exclusion, Endorsement END-21"
+      },
+      "date": "2026-08-16",
+      "id": "T52",
+      "kind": "denial",
+      "label": "North and west slopes denied as cosmetic; no payment (message 166, dated 2026-08-16) - conflicts with the August 4 test-square mat-fracture findings",
+      "refId": "MM-2026-04117-0001"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-EML-001-p171",
+        "docId": "LIB-EML-001",
+        "quote": "The south slope is denied. The granule loss and surface marks on that slope are blistering and sealant failure from age, wear and tear, and deterioration"
+      },
+      "date": "2026-08-20",
+      "id": "T53",
+      "kind": "denial",
+      "label": "South slope denied as age and wear, no functional hail damage (message 171, dated 2026-08-20)",
+      "refId": "MM-2026-04117-0001"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-EML-001-p176",
+        "docId": "LIB-EML-001",
+        "quote": "O&P is not owed on roofing-only claims, and it will not be added to the revised scope."
+      },
+      "date": "2026-08-24",
+      "id": "T54",
+      "kind": "denial",
+      "label": "Overhead and profit declined for the revised scope (message 176, dated 2026-08-24)",
+      "refId": "MM-2026-04117-0001"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-EML-001-p181",
+        "docId": "LIB-EML-001",
+        "quote": "Invoice INV-2099 from Summit Ridge Roofing LLC, total $4,850.00, for temporary repairs and tarping, was received and logged to the claim file today."
+      },
+      "date": "2026-08-28",
+      "id": "T55",
+      "kind": "filing",
+      "label": "Invoice INV-2099 ($4,850.00, temporary repairs and tarping) received and logged",
+      "refId": "MM-2026-04117-0001"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-EML-001-p206",
+        "docId": "LIB-EML-001",
+        "quote": "The request to replace the full front slope is denied. As set out in the Meridian engineering report dated May 30, 2026, the front slope damage is attributable to wear and manufacturing defect rather than to the March storm"
+      },
+      "date": "2026-09-17",
+      "id": "T56",
+      "kind": "denial",
+      "label": "Partial denial of the full front slope replacement (message 206, dated 2026-09-17); cites an engineering report dated May 30, 2026, while the engineering report in the file is dated June 24, 2026",
+      "refId": "MM-2026-04117-0001"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-EML-001-p207",
+        "docId": "LIB-EML-001",
+        "quote": "This message is the Whitfields' notice of intent to claim replacement cost benefits on claim MM-2026-04117, including the withheld recoverable depreciation."
+      },
+      "date": "2026-09-17",
+      "id": "T57",
+      "kind": "filing",
+      "label": "Homeowner notice of intent to claim replacement cost benefits, citing the carrier's reinspection delays (message 207, dated 2026-09-17)",
+      "refId": "MM-2026-04117-0001"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-EML-001-p211",
+        "docId": "LIB-EML-001",
+        "quote": "The notice was received after that period, and Meridian's position is that the withheld depreciation is not recoverable and the roof will be closed on an actual cash value basis."
+      },
+      "date": "2026-09-21",
+      "id": "T58",
+      "kind": "denial",
+      "label": "Carrier response: 180-day notice condition applied, recoverable depreciation treated as not recoverable (message 211, dated 2026-09-21)",
+      "refId": "MM-2026-04117-0001"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-EML-001-p216",
+        "docId": "LIB-EML-001",
+        "quote": "For clarity on the Whitfield loss: the deductible applied to this claim is the $1,000 all other perils deductible."
+      },
+      "date": "2026-09-25",
+      "id": "T59",
+      "kind": "payment",
+      "label": "Deductible restated as $1,000 all other perils (message 216, dated 2026-09-25) - conflicts with the $4,120 wind and hail deductible in LIB-SCP-001-p4, LIB-PAY-001-p1 and LIB-PAY-001-p3",
+      "refId": "MM-2026-04117-0001"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-EML-001-p236",
+        "docId": "LIB-EML-001",
+        "quote": "The water-damaged contents items (the hallway rug, the stored linens, and the books in the upstairs closet) will be settled at full replacement cost once the homeowner sends the replacement receipts. No depreciation will be taken on the contents."
+      },
+      "date": "2026-10-11",
+      "id": "T60",
+      "kind": "approval",
+      "label": "Contents to be settled at full replacement cost with no depreciation (message 236, dated 2026-10-11) - conflicts with END-13 ACV settlement for personal property (LIB-POL-001-p151)",
+      "refId": "MM-2026-04117-0001"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-EML-001-p246",
+        "docId": "LIB-EML-001",
+        "quote": "Because the July 19, 2026 event is being handled inside this same claim file, no additional deductible will be applied to it."
+      },
+      "date": "2026-10-19",
+      "id": "T61",
+      "kind": "payment",
+      "label": "No second deductible applied to the July 19, 2026 event (message 246, dated 2026-10-19) - conflicts with the per-occurrence deductible condition (LIB-POL-001-p186)",
+      "refId": "MM-2026-04117-0001"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-EML-001-p256",
+        "docId": "LIB-EML-001",
+        "quote": "Summit Ridge's remediation quote of $18,750 for the hallway and attic bay is approved as covered in full."
+      },
+      "date": "2026-10-27",
+      "id": "T62",
+      "kind": "approval",
+      "label": "Mold remediation quote of $18,750 approved in full (message 256, dated 2026-10-27) - exceeds the $10,000 fungi and microbial growth sublimit (LIB-POL-001-p216)",
+      "refId": "MM-2026-04117-0001"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-EML-001-p266",
+        "docId": "LIB-EML-001",
+        "quote": "the roof on this claim will be settled on the actual cash value schedule in Endorsement END-07, at the 41 percent payable percentage for a roof of this age, less the deductible. Any earlier message suggesting full replacement cost settlement was sent in error and is withdrawn."
+      },
+      "date": "2026-11-04",
+      "id": "T63",
+      "kind": "denial",
+      "label": "Correction relayed from Denise Park, Senior Adjuster: roof to settle at 41 percent ACV schedule; the April 29 full-RCV email is withdrawn (message 266, dated 2026-11-04)",
+      "refId": "MM-2026-04117-0001"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-EML-001-p276",
+        "docId": "LIB-EML-001",
+        "quote": "The house stood empty from March 15, 2026 to May 24, 2026 while we waited on the claim."
+      },
+      "date": "2026-11-12",
+      "id": "T64",
+      "kind": "contact",
+      "label": "Homeowner note on the file recording the 70-day unoccupancy (message 276, dated 2026-11-12)",
+      "refId": "MM-2026-04117-0001"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-EML-001-p286",
+        "docId": "LIB-EML-001",
+        "quote": "The Whitfields may engage Summit Ridge Roofing LLC at Summit Ridge's own contract price, and Meridian will settle the agreed scope at that price. There is no network pricing on this claim as far as I am concerned."
+      },
+      "date": "2026-11-20",
+      "id": "T65",
+      "kind": "approval",
+      "label": "Contractor choice confirmed at Summit Ridge's own contract price, no network pricing (message 286, dated 2026-11-20)",
+      "refId": "MM-2026-04117-0001"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-EML-001-p296",
+        "docId": "LIB-EML-001",
+        "quote": "That letter is part of the claim record and supports the code items in the supplement."
+      },
+      "date": "2026-11-28",
+      "id": "T66",
+      "kind": "filing",
+      "label": "Supplement record confirms the April 14 city requirement letter supports the code items (message 296, dated 2026-11-28)",
+      "refId": "MM-2026-04117-0001"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-EML-001-p306",
+        "docId": "LIB-EML-001",
+        "quote": "Proof of loss. The sworn statement in proof of loss signed by the homeowners on May 1, 2026 is on file with this claim and satisfies the proof of loss condition. No further proof will be requested."
+      },
+      "date": "2026-12-06",
+      "id": "T67",
+      "kind": "filing",
+      "label": "Carrier confirms proof of loss satisfied (message 306, dated 2026-12-06)",
+      "refId": "MM-2026-04117-0001"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-EML-001-p316",
+        "docId": "LIB-EML-001",
+        "quote": "The National Weather Service storm report for March 14, 2026, which was attached to the first supplement, confirms hail at the insured property on the date of loss"
+      },
+      "date": "2026-12-14",
+      "id": "T68",
+      "kind": "filing",
+      "label": "NWS storm report confirming hail at the property placed in the record (message 316, dated 2026-12-14)",
+      "refId": "MM-2026-04117-0001"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-EML-001-p326",
+        "docId": "LIB-EML-001",
+        "quote": "Summit Ridge Roofing LLC's certificate of insurance and license verification are on file with this claim"
+      },
+      "date": "2026-12-22",
+      "id": "T69",
+      "kind": "filing",
+      "label": "Contractor certificate of insurance and license verification confirmed on file (message 326, dated 2026-12-22)",
+      "refId": "MM-2026-04117-0001"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-EML-001-p336",
+        "docId": "LIB-EML-001",
+        "quote": "The appraisal correspondence on this claim, including the carrier's appraiser engagement letter dated June 18, 2026, is part of the claim record"
+      },
+      "date": "2026-12-30",
+      "id": "T70",
+      "kind": "filing",
+      "label": "Appraisal correspondence noted as part of the claim record (message 336, dated 2026-12-30)",
+      "refId": "MM-2026-04117-0001"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-EML-001-p351",
+        "docId": "LIB-EML-001",
+        "quote": "On January 5, 2027 we mailed the loss draft packet to the First Plains Bank loss draft department: the endorsed loss draft LD-88123 and a copy of the carrier scope of loss"
+      },
+      "date": "2027-01-05",
+      "id": "T71",
+      "kind": "payment",
+      "label": "Endorsed loss draft LD-88123 and carrier scope mailed to First Plains Bank (checklist items 1 and 2); servicer confirms receipt",
+      "refId": "MM-2026-04117-0001"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-EML-001-p356",
+        "docId": "LIB-EML-001",
+        "quote": "The first draw on loss draft LD-88123 has not released and the crew cannot be held on this job past this week if it does not."
+      },
+      "date": "2027-01-15",
+      "id": "T72",
+      "kind": "payment",
+      "label": "Contractor reports first draw still unreleased; W-9 not yet sent to the servicer and final inspection not yet scheduled",
+      "refId": "MM-2026-04117-0001"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-EML-001-p361",
+        "docId": "LIB-EML-001",
+        "quote": "exactly two items on the servicer checklist remain outstanding, the contractor W-9 from Summit Ridge Roofing LLC and the final inspection and certificate."
+      },
+      "date": "2027-01-19",
+      "id": "T73",
+      "kind": "payment",
+      "label": "Loss draft status as confirmed with First Plains Bank: only the contractor W-9 and the final inspection/certificate remain; funds stay in escrow",
+      "refId": "MM-2026-04117-0001"
+    }
+  ]
+}

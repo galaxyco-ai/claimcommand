@@ -24,6 +24,7 @@ dispose.
 |---|---|---|
 | LIVE pilot, fleet claim MM-2026-05231 | 66,283 est tokens | **4 of 5 planted items found**, 23 of 23 citations verified, timeline checker caught the planted payment-before-approval trap; harness flagged the model's money state as not tying to its own line items. Latency 157.6 s; in 59,912 / out 17,960 / reasoning 13,350 tokens. |
 | LIVE hero, claim MM-2026-04117 | 954,344 est tokens (858,384 actual input tokens) | **0 of 55: the run failed.** Two attempts (487.9 s and 202.9 s) each returned a schema-valid but EMPTY dossier: every findings array empty, only the money object filled. Output was 17,203 and 17,596 tokens, of which 17,061 and 17,448 were reasoning tokens: the model spent essentially all of its output reasoning and emitted a skeleton. Full failure record in the newest `runs/` savant-live report. |
+| LIVE hero, SECTIONED EXTRACTION variant (Lane I) | same full pack in every call (858K actual input tokens x 5 calls) | **38 of 55 planted items found (69%)**: contradictions 10/22, timeline traps 11/13, missing evidence 16/18, carrier-correct 1/2. All five section calls valid on the first attempt; the merged dossier passed the full harness. 161 of 164 citations verified, 3 struck. The model's money state did NOT tie to its own supplement lines (4 discrepancies, harness-flagged); all 5 planted scope deltas recompute exactly from the source scope documents. Combined: in 4,292,540 / out 91,230 / reasoning 62,557 tokens, about $0.24 at list prices. Full record in the Lane I section below. |
 | MOCK hero (simulated strong run, labeled mock) | 954,344 est tokens | 55 of 55 found, 72 of 72 citations verified (regression reference only, not a live result). |
 | RAG baseline (BM25) | same hero file, chunked | 8 of 55 found (15%). |
 
@@ -61,6 +62,83 @@ pack at 954K has not yet produced a scorable live dossier**, and the failure
 mode is now characterized precisely enough to attack next: narrow the ask,
 shrink the pack (H2's transport failure left that experiment open), or
 split the dossier by section with per-section validation and repair.
+
+### Lane I: sectioned extraction (December 12, 2026): the hero pack produces a scorable live dossier
+
+Lane I ran the third attack from the list above, exactly as specified:
+**sectioned extraction**. The full, unchanged hero pack (954,344 est
+tokens, prompt_cache_key = pack hash) went out in EVERY call; what
+narrowed was the ask. Five sequential high-effort calls each carried a
+strict structured-output schema for exactly one dossier section:
+(1) contradictions, (2) timeline, (3) missing evidence, (4) supplement
+lines, (5) money state + coverage findings. Each raw section response
+was persisted to the run directory before validation; each section was
+validated independently; a defective section would have gotten exactly
+one repair retry with its validation errors appended (the completed run
+needed none; see the interrupted first launch below); validated
+sections were merged deterministically into the full Claim Dossier,
+which then faced the identical harness as every other run. This is a
+variant architecture and is labeled one everywhere: it is not the
+single-call Whole-File Pass, and no single broad ask has produced a
+scorable dossier to date. That single-call headline stands. The Lane H
+headline ("the hero pack at 954K has not yet produced a scorable live
+dossier") is superseded for the sectioned variant by the result below.
+
+| Section | Latency | In / Out / Reasoning | Reasoning share | Result |
+|---|---|---|---|---|
+| 1. Contradictions | 515.7 s | 858,486 / 20,644 / 16,285 | 78.9% | valid first attempt, 24 returned; 10 of 22 planted found |
+| 2. Timeline | 195.5 s | 858,496 / 18,939 / 8,562 | 45.2% | valid first attempt, 73 events; 11 of 13 traps found |
+| 3. Missing evidence | 210.6 s | 858,501 / 15,869 / 12,063 | 76.0% | valid first attempt, 24 returned; 16 of 18 planted found |
+| 4. Supplement lines | 252.0 s | 858,509 / 19,639 / 15,414 | 78.5% | valid first attempt, 15 lines |
+| 5. Money + coverage | 462.8 s | 858,548 / 16,139 / 10,233 | 63.4% | valid first attempt, 28 coverage findings; carrier-correct 1 of 2 |
+
+**Score: 38 of 55 planted items found (69%).** Citations: 164 checked,
+161 verified, 3 struck (all coverage findings whose quotes were not
+verbatim in the cited document; the verifier removed them before
+scoring). Money verdict: **NOT clean.** The model's money state does
+not tie to its own supplement lines: carrierScopeTotal $19,459.51
+claimed vs $18,316.20 recomputed from its lines, contractorScopeTotal
+$30,329.50 vs $29,424.12, supplementDelta $4,226.70 vs $11,107.92,
+outstanding $3,163.42 vs $7,795.00. The harness caught all four; that
+is Fin-RATE weakness doing exactly what the design assumed it would,
+and exactly why money math is never the model's job here. Separately,
+all 5 planted scope deltas recompute exactly from the source scope
+documents. The timeline checker flagged 17 issues in the model's own
+reconstructed timeline, including payment events dated before the
+first approval (the planted impossibilities surfacing as designed).
+Unmatched ("hallucinated") count is 108: the merged dossier carries
+164 assertions, and the scorer counts every assertion in a scored
+category that matches no planted item, including the ordinary timeline
+events and coverage findings a real dossier is supposed to contain;
+the curated mock dossier shows 4 by contrast. Combined run cost: in
+4,292,540 / out 91,230 tokens, reasoning 62,557 (68.6% of output),
+about $0.24 at list prices; per-call entries are in
+`runs/live-ledger.jsonl` (promptVersions `dossier-sectioned-*-v1`),
+and the run directory (`runs/2026-12-12T10-14-23-748Z-savant-live`)
+holds every raw section response, the merged dossier, and the
+verified dossier as replay artifacts.
+
+Two honest footnotes. First, the completed run was the SECOND launch:
+the first launch was killed mid-run by a local service restart after
+its contradictions section failed validation (empty citations arrays,
+the H3 defect) and its repair retry then returned a valid 18-item
+section; the timeline call died with the process. That partial record
+is preserved, labeled interrupted, in
+`runs/2026-12-12T09-54-03-265Z-savant-live` (it is also the run that
+proved the repair mechanism works). Second, the Lane H2 experiment is
+now closed: Lane I spent its one authorized clean retry of the reduced
+pack (459,449 est tokens, single broad ask, high effort). This time
+the request reached the model and a dossier came back, but the run
+failed before scoring: one timeline date arrived in a format the
+deterministic normalizer cannot repair and the validator refused the
+dossier (`timeline[6].date`). No usage or latency was recorded
+(`pipeline-live` does not persist the raw response before validation,
+and the client validates before appending its ledger entry; the raw
+dossier is unrecoverable, a pipeline defect recorded in
+`runs/2026-12-12T10-58-06-000Z-savant-live-reduced-failed/FAILURE.md`).
+Whether the reduced pack changes the reasoning burn remains untested:
+the response was rejected on format before any reasoning share could
+be measured.
 
 ## The Whole-File Pass
 
@@ -166,7 +244,13 @@ live run swaps only the dossier source. LIVE runs happened on December 12,
 2026 (see "Live results" above): the fleet pilot produced a full verified
 dossier; the hero pack returned an empty skeleton in every single-call
 attempt (twice at high effort, once at low), a reduced-pack attempt died in
-transport, and a two-call variant failed validation before scoring. All of
+transport, and a two-call variant failed validation before scoring. Lane I
+then ran sectioned extraction over the same full pack (five scoped calls,
+per-section validation, deterministic merge) and produced the first
+scorable live hero dossier: 38 of 55 planted items found, with the model's
+money state flagged as not tying to its own line items. A clean retry of
+the reduced pack reached the model but failed validation on one
+unparseable timeline date before scoring. All of
 it is published above, not buried. The scorer grades live dossiers by evidence matching
 (citation anchors overlapping the planted items' published anchors;
 contradictions need both sides evidenced), because a live model cannot know
