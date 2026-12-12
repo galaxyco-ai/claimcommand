@@ -8,17 +8,3 @@ export type {
   MoneyDiscrepancy,
   RecomputedMoney,
 } from "./money.js";
-
-import { recomputeMoney } from "./money.js";
-import type { ClaimDossier } from "../savant/schema.js";
-
-// Compatibility helper from the Lane A stub era: sum qty * unitPrice.
-export function recomputeScopeTotal(
-  items: { qty: number; unitPrice: number }[],
-): number {
-  return items.reduce((sum, i) => sum + i.qty * i.unitPrice, 0);
-}
-
-export function recomputeDossierMoney(dossier: ClaimDossier) {
-  return recomputeMoney(dossier);
-}

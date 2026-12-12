@@ -19,6 +19,7 @@
     "pack:reduced": "tsx scripts/build-reduced-pack.ts",
     "verify:lane-a": "tsx scripts/verify-lane-a.ts",
     "test": "tsx tests/run.ts",
+    "typecheck": "tsc --noEmit",
     "pipeline:mock": "tsx scripts/pipeline.ts",
     "pipeline:live": "tsx scripts/pipeline-live.ts",
     "pipeline:live-twocall": "tsx scripts/pipeline-live-twocall.ts",

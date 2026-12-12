@@ -102,7 +102,16 @@ npm run leak-check:v3                      # maintainer-only: 8-word shingle che
 ```
 
 Corpus selection is the `CORPUS` env var (`v2` default, `v3`), read in
-`pipeline/common.ts`. The leak check reads private example messages from
+`pipeline/common.ts`.
+
+**Regeneration hazard (verified, not yet fixed):** `npm run generate`
+rewrites `corpus/docs/` wholesale and regenerates only the v2 documents. It
+deletes `corpus/docs/hero-reduced/` and `corpus/docs/hero-v3/` without
+rebuilding them. After running it (or `npm run verify:lane-a`, which runs
+it), restore the full tree with `npm run generate:v3` and
+`npm run pack:reduced`, or `git checkout -- corpus/docs` if you changed
+nothing on purpose. The v2 outputs themselves are byte-identical across
+regenerations; only the sibling directories are collateral. The leak check reads private example messages from
 `QC_AUDIT_EXAMPLES` (default `~/workspace/qc-audit-private/examples`); that
 directory is not in this repo and never will be. On a machine without it the
 check cannot run; the committed result (zero overlapping shingles) is recorded
