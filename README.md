@@ -25,6 +25,7 @@ dispose.
 | LIVE pilot, fleet claim MM-2026-05231 | 66,283 est tokens | **4 of 5 planted items found**, 23 of 23 citations verified, timeline checker caught the planted payment-before-approval trap; harness flagged the model's money state as not tying to its own line items. Latency 157.6 s; in 59,912 / out 17,960 / reasoning 13,350 tokens. |
 | LIVE hero, claim MM-2026-04117 | 954,344 est tokens (858,384 actual input tokens) | **0 of 55: the run failed.** Two attempts (487.9 s and 202.9 s) each returned a schema-valid but EMPTY dossier: every findings array empty, only the money object filled. Output was 17,203 and 17,596 tokens, of which 17,061 and 17,448 were reasoning tokens: the model spent essentially all of its output reasoning and emitted a skeleton. Full failure record in the newest `runs/` savant-live report. |
 | LIVE hero, SECTIONED EXTRACTION variant (Lane I) | same full pack in every call (858K actual input tokens x 5 calls) | **38 of 55 planted items found (69%)**: contradictions 10/22, timeline traps 11/13, missing evidence 16/18, carrier-correct 1/2. All five section calls valid on the first attempt; the merged dossier passed the full harness. 161 of 164 citations verified, 3 struck. The model's money state did NOT tie to its own supplement lines (4 discrepancies, harness-flagged); all 5 planted scope deltas recompute exactly from the source scope documents. Combined: in 4,292,540 / out 91,230 / reasoning 62,557 tokens, about $0.24 at list prices. Full record in the Lane I section below. |
+| LIVE hero, corpus v3, SECTIONED EXTRACTION variant (Lane K) | v3 pack, 663,085 est tokens (590,519-590,581 actual input tokens per call) in every call | **20 of 49 planted items found (41%)**: timeline traps 11/11, contradictions 8/20, missing evidence 0/16, carrier-correct 1/2. 97 of 100 citations verified, 3 struck. Money NOT clean (the model's totals do not tie to its own single supplement line); all 5 planted v3 scope deltas recompute exactly. The missing-evidence section's first response held 21 items and was rejected over an empty claimId field; its repair returned 1 item. Combined: in 4,133,846 / out 98,369 / reasoning 77,483 tokens, about $0.30 at list prices. Full record in the Lane K section below. |
 | MOCK hero (simulated strong run, labeled mock) | 954,344 est tokens | 55 of 55 found, 72 of 72 citations verified (regression reference only, not a live result). |
 | RAG baseline (BM25) | same hero file, chunked | 8 of 55 found (15%). |
 
@@ -140,6 +141,80 @@ Whether the reduced pack changes the reasoning burn remains untested:
 the response was rejected on format before any reasoning share could
 be measured.
 
+### Lane K: sectioned extraction on corpus v3 (December 12, 2026), plus the pipeline-live evidence fix
+
+Lane K ran the identical sectioned configuration against the corpus v3
+hero pack (claim PA-2026-31148, 663,085 est tokens, 590,519-590,581
+actual input tokens per call, pack hash = prompt_cache_key, full pack
+in every call, five scoped high-effort section calls, per-section
+validation, one repair retry per defective section, deterministic
+merge, identical harness). Corpus v3 is the anatomy-driven rebuild
+(notes layer at the center, mid-stream entry, supplement negotiation
+as the dominant email class), carrying 49 scored planted items and 5
+scope deltas.
+
+| Call | Latency | In / Out / Reasoning | Reasoning share | Result |
+|---|---|---|---|---|
+| 1. Contradictions, attempt 1 | 683.4 s | 590,519 / 9,681 / 9,552 | 98.7% | INVALID: contradictions[0] carried an empty citations array (the H3 defect); 1 item returned |
+| 1. Contradictions, repair | 991.1 s | 590,562 / 14,290 / 10,045 | 70.3% | valid, 16 returned; 8 of 20 planted found |
+| 2. Timeline | 217.1 s | 590,529 / 17,388 / 8,068 | 46.4% | valid first attempt, 67 events; 11 of 11 planted traps found |
+| 3. Missing evidence, attempt 1 | 191.8 s | 590,534 / 13,213 / 9,726 | 73.6% | INVALID on one field: claimId came back empty; the response held 21 items |
+| 3. Missing evidence, repair | 193.9 s | 590,579 / 12,231 / 12,130 | 99.2% | valid, 1 returned; 0 of 16 planted found |
+| 4. Supplement lines | 212.0 s | 590,542 / 12,760 / 12,545 | 98.3% | valid first attempt, 1 line |
+| 5. Money + coverage | 538.3 s | 590,581 / 18,806 / 15,417 | 82.0% | valid first attempt, 16 coverage findings; carrier-correct 1 of 2 |
+
+**Score: 20 of 49 planted items found (41%)**, against 38 of 55 (69%)
+for the same configuration on corpus v2. The honest read is mixed.
+The timeline section was perfect on planted traps (11 of 11), and the
+timeline checker flagged 8 issues in the model's own reconstruction,
+including the planted impossibilities (an inspection dated before the
+loss, a payment before the first approval) and the planted silent
+gaps. Citations: 100 checked, 97 verified, 3 struck (all in
+contradictions). But two sections collapsed. Missing evidence scored
+0 of 16, and the mechanism is documented, not mysterious: the
+section's first response contained 21 items and was rejected by the
+validator for a single defect, an empty claimId; the repair retry
+then burned 99.2% of its output on reasoning and returned exactly 1
+item, which matched nothing planted. The repair protocol traded a
+one-field formatting defect for a near-empty section; the discarded
+21-item response is preserved in the run directory for anyone to
+grade by hand. The supplement section returned a single line (98.3%
+reasoning share), so the money recompute grades the model's money
+state against almost no lines: claimed carrierScopeTotal $18,980.38
+vs $4,888 recomputed from its lines, contractorScopeTotal $20,627.53
+vs $4,888, supplementDelta $1,647.15 vs $0: **money NOT clean**, 3
+discrepancies, harness-flagged. Separately, all 5 planted scope
+deltas recompute exactly from the source scope documents. The
+unmatched ("hallucinated") count is 77, under the same counting rule
+as Lane I: every assertion in a scored category that matches no
+planted item, including the ordinary timeline events a real dossier
+is supposed to contain. Cache behavior was inconsistent across
+identical packs: the two contradictions calls and the money call were
+each served 590,464 cached tokens; the other four calls reported zero
+cached tokens despite the same prompt_cache_key. Combined run: in
+4,133,846 / out 98,369 tokens, reasoning 77,483 (78.8% of output),
+about $0.30 at list prices; per-call entries are in
+`runs/live-ledger.jsonl`, and the run directory
+(`runs/2026-12-12T11-03-22-955Z-savant-live-v3`) holds every raw
+section response, the merged dossier, and the verified dossier as
+replay artifacts.
+
+Two process disclosures. First, the run was interrupted: the first
+launch was killed by a local runtime restart during the money call,
+after four sections had completed and persisted their raw responses.
+The sectioned runner gained a `--resume` mode; the resumed launch
+re-validated the four preserved responses deterministically from disk
+(identical outcomes) and fired only the money call. No preserved
+section was re-called or re-billed, and the report in the run
+directory carries the same disclosure. Second, the Lane I defect that
+cost the reduced-pack dossier is fixed: `pipeline-live` now creates
+its run directory before the call and persists the verbatim
+completion (`response-raw.txt`, via a new `onRawResponse` hook in the
+Savant client) the moment it arrives, before validation; a dossier
+that fails validation now produces `FAILURE.md` and a
+schemaValid=false report in that directory instead of vanishing. A
+regression test locks the hook's fire-before-validation ordering.
+
 ## The Whole-File Pass
 
 One claim is a **Context Pack**: the complete claim file (policy with all
@@ -250,7 +325,14 @@ per-section validation, deterministic merge) and produced the first
 scorable live hero dossier: 38 of 55 planted items found, with the model's
 money state flagged as not tying to its own line items. A clean retry of
 the reduced pack reached the model but failed validation on one
-unparseable timeline date before scoring. All of
+unparseable timeline date before scoring. Lane K then ran the same
+sectioned configuration on the corpus v3 pack (663,085 est tokens) and
+scored 20 of 49: a perfect timeline section (11 of 11 traps), a
+missing-evidence section lost to the repair mechanism (its 21-item first
+response was rejected over an empty claimId; the repair returned 1
+item), money again flagged as not tying to the model's own lines, and
+the pipeline-live evidence-loss defect that had cost the reduced-pack
+dossier fixed with a persist-before-validation hook. All of
 it is published above, not buried. The scorer grades live dossiers by evidence matching
 (citation anchors overlapping the planted items' published anchors;
 contradictions need both sides evidenced), because a live model cannot know

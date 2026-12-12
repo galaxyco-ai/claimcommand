@@ -1,0 +1,13 @@
+{
+  "claimId": "PA-2026-31148",
+  "contradictions": [
+    {
+      "citations": [],
+      "confidence": "agreed",
+      "id": "CON-001",
+      "refId": "deductible_amount",
+      "severity": "high",
+      "summary": "The policy excerpt and the adjuster email state different deductibles for this loss: a 1 percent wind/hail deductible of $3,250 versus a $1,000 flat 'all other perils' deductible."
+    }
+  ]
+}

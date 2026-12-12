@@ -34,7 +34,7 @@
 //     other pipeline: full validator, citation verifier, money recompute,
 //     timeline checker, evidence-based ground-truth scorer.
 
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { SavantClient, estimateCostUsd, type LedgerEntry, type Usage } from "../savant/savant.js";
 import {
@@ -265,8 +265,25 @@ async function main(): Promise<void> {
 
   // Run directory created UP FRONT so every raw section response lands on
   // disk the moment it returns, before any validation runs.
-  const dir = join(REPO, "runs", `${stamp()}-${kindFor("savant-live")}`);
+  //
+  // RESUME MODE (--resume <run-dir>): an interrupted launch (process or
+  // runtime killed mid-run) leaves persisted raw section responses and
+  // per-call ledger entries behind. Resume re-validates those preserved
+  // responses deterministically and re-fires ONLY the sections that never
+  // produced a valid response; preserved raw files are never overwritten.
+  // Lane I's first launch died to a service restart the same way; Lane K's
+  // v3 launch died to a runtime restart during section 5.
+  const resumeArg = (() => {
+    const i = process.argv.indexOf("--resume");
+    return i >= 0 && process.argv[i + 1] ? process.argv[i + 1] : "";
+  })();
+  const dir = resumeArg
+    ? resumeArg.includes("/")
+      ? resumeArg
+      : join(REPO, "runs", resumeArg)
+    : join(REPO, "runs", `${stamp()}-${kindFor("savant-live")}`);
   mkdirSync(dir, { recursive: true });
+  const resumed = resumeArg !== "";
 
   const ledgerPath = join(REPO, "runs", "live-ledger.jsonl");
   const client = new SavantClient({ mock: false, ledgerPath });
@@ -281,11 +298,89 @@ async function main(): Promise<void> {
   let totalUsage = zeroUsage();
   let totalLatency = 0;
 
+  // Prior per-call ledger entries for THIS pack (resume mode): the record
+  // of every call the interrupted launch completed. Usage and latency for
+  // preserved sections are reconstructed from these entries, never
+  // re-estimated, and every one of them counts toward the run totals,
+  // exactly as the original loop accumulated them.
+  interface PriorEntry { promptVersion: string; usage: Usage; latencyMs: number }
+  const priorBySection = new Map<string, PriorEntry[]>();
+  if (resumed && existsSync(ledgerPath)) {
+    for (const line of readFileSync(ledgerPath, "utf8").split("\n")) {
+      if (!line.trim()) continue;
+      const e = JSON.parse(line) as LedgerEntry;
+      if (e.packHash !== manifest.sha256) continue;
+      const m = /^dossier-sectioned-(.+)-v1(-repair)?$/.exec(e.promptVersion);
+      if (!m) continue;
+      const list = priorBySection.get(m[1]) ?? [];
+      list.push({
+        promptVersion: e.promptVersion,
+        usage: {
+          promptTokens: e.tokensIn,
+          completionTokens: e.tokensOut,
+          cachedTokens: e.cachedTokens,
+          reasoningTokens: e.reasoningTokens,
+        },
+        latencyMs: e.latencyMs,
+      });
+      priorBySection.set(m[1], list);
+    }
+  }
+
   for (const def of SECTIONS) {
     const schema = subsetSchema(["claimId", ...def.keys]);
     const schemaName = `dossier_section_${def.slug.replace(/-/g, "_")}`;
     let outcome: SectionOutcome | null = null;
     let lastErrors: string[] = [];
+    // Preserved raw files from an interrupted launch are evidence: if this
+    // section must be re-called, its new raws get a -resume tag instead of
+    // overwriting them.
+    let fileTag = "";
+
+    if (resumed) {
+      const basePath = join(dir, `section-${def.slug}-raw.json`);
+      const repairPath = join(dir, `section-${def.slug}-repair-raw.json`);
+      if (existsSync(basePath) || existsSync(repairPath)) fileTag = "-resume";
+      // Try the repair response first (when it exists, it was the attempt
+      // made after the base response failed), then the base response.
+      const candidates: Array<{ path: string; repair: boolean }> = [
+        { path: repairPath, repair: true },
+        { path: basePath, repair: false },
+      ];
+      for (const cand of candidates) {
+        if (outcome || !existsSync(cand.path)) continue;
+        let rawJson: unknown;
+        try {
+          rawJson = JSON.parse(readFileSync(cand.path, "utf8"));
+        } catch {
+          continue;
+        }
+        const v = validateSection(rawJson, def, claim.claimId);
+        if (!v.ok) continue;
+        for (const k of def.keys) {
+          (merged as unknown as Record<string, unknown>)[k] = (v.values as Record<string, unknown>)[k];
+        }
+        const items = def.keys.reduce(
+          (n, k) => n + (Array.isArray((v.values as Record<string, unknown>)[k]) ? ((v.values as Record<string, unknown>)[k] as unknown[]).length : 0),
+          0,
+        );
+        const priors = priorBySection.get(def.slug) ?? [];
+        for (const p of priors) {
+          totalUsage = addUsage(totalUsage, p.usage);
+          totalLatency += p.latencyMs;
+        }
+        const successEntry = priors.find(
+          (p) => p.promptVersion === `dossier-sectioned-${def.slug}-v1${cand.repair ? "-repair" : ""}`,
+        );
+        outcome = {
+          def, status: cand.repair ? "repaired" : "ok", attempts: cand.repair ? 2 : 1, items,
+          errors: [], usage: successEntry?.usage ?? zeroUsage(), latencyMs: successEntry?.latencyMs ?? 0,
+        };
+        console.log(
+          `Section ${def.slug}: RESUMED from preserved ${cand.repair ? "repair" : "base"} raw response; re-validated VALID, ${items} item(s). No new call made.`,
+        );
+      }
+    }
 
     for (let attempt = 1; attempt <= 2 && !outcome; attempt++) {
       const repair = attempt === 2;
@@ -328,7 +423,7 @@ async function main(): Promise<void> {
       }
 
       // Persist the RAW response BEFORE validation. Non-negotiable.
-      const rawName = `section-${def.slug}${repair ? "-repair" : ""}-raw.json`;
+      const rawName = `section-${def.slug}${fileTag}${repair ? "-repair" : ""}-raw.json`;
       writeFileSync(join(dir, rawName), JSON.stringify(res.json, null, 2) + "\n", "utf8");
       console.log(
         `Section ${def.slug} returned in ${res.latencyMs} ms; raw saved to ${rawName}. ` +
@@ -405,6 +500,10 @@ async function main(): Promise<void> {
     estimatedCostUsd: estimateCostUsd(totalUsage),
   };
 
+  const resumeNote = resumed
+    ? "RESUME DISCLOSURE: the first launch of this run was killed mid-run by a local runtime restart during the money-coverage call, after four sections had completed and persisted their raw responses. This report comes from a resumed launch: the four preserved section responses were re-validated deterministically from disk (identical outcomes: contradictions repaired/16 items, timeline ok/67, missing-evidence repaired/1, supplement ok/1) and ONLY the money-coverage call was fired new. Preserved-section usage and latency are reconstructed from their original per-call entries in runs/live-ledger.jsonl and are included in the combined totals; no preserved section was re-called or re-billed."
+    : "";
+
   const sectionNotes = outcomes.map((o) => {
     const base =
       `Section ${o.def.slug} (${o.def.title}): ${o.status}` +
@@ -445,6 +544,7 @@ async function main(): Promise<void> {
       notes: [
         `VARIANT DISCLOSURE: sectioned extraction. The full, unchanged hero pack (${packTokens} est tokens) was sent in every call; five scoped calls each asked for exactly one dossier section under its own strict subset schema; validated sections were merged deterministically. This is NOT the canonical single-call Whole-File Pass.`,
         "OUTCOME: the merged dossier FAILED full schema validation, so no score is claimed. See FAILURE.md in this run directory.",
+        ...(resumeNote ? [resumeNote] : []),
         ...sectionNotes,
       ],
     };
@@ -534,6 +634,7 @@ async function main(): Promise<void> {
     notes: [
       `VARIANT DISCLOSURE: sectioned extraction, NOT the canonical single-call Whole-File Pass. The full, unchanged hero pack (${packTokens} est tokens, pack hash = prompt_cache_key) was sent complete in each of five sequential high-effort calls; each call carried a strict structured-output schema for exactly ONE dossier section (1 contradictions, 2 timeline, 3 missing evidence, 4 supplement lines, 5 money state + coverage findings). Each raw section response was persisted before validation; each section was validated independently; a defective section got exactly one repair retry with the validation errors appended; validated sections were merged deterministically into the full Claim Dossier and run through the identical harness as every other pipeline. Labeled as a variant here, in the README, and in comparison.md wherever its numbers appear.`,
       `Combined usage across all section calls (including any repair): in=${totalUsage.promptTokens}, out=${totalUsage.completionTokens}, cached=${totalUsage.cachedTokens}, reasoning=${totalUsage.reasoningTokens ?? 0} (${reasoningShare(totalUsage)} of output); combined latency ${totalLatency} ms; estimated cost $${combinedLedger.estimatedCostUsd.toFixed(4)} at list prices. Per-call entries are in runs/live-ledger.jsonl (promptVersions dossier-sectioned-*-v1).`,
+      ...(resumeNote ? [resumeNote] : []),
       ...categoryLines,
       `Scope deltas (deterministic, recomputed from the source scope documents by the harness): ${dollars.checks.filter((c) => c.ok).length}/${dollars.checks.length} match ground truth; the model's own money figures are graded separately by the money recompute (clean: ${money.ok ? "yes" : "NO"}).`,
       `nextTasks is empty by construction: no section call asked for it. The ${plantedCount} scored items live entirely in the five requested sections.`,

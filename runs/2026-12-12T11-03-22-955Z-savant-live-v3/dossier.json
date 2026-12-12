@@ -1,0 +1,1350 @@
+{
+  "claimId": "PA-2026-31148",
+  "coverageFindings": [
+    {
+      "citation": {
+        "anchor": "LIB-POL-001-p1",
+        "docId": "LIB-POL-001",
+        "quote": "Wind and hail deductible: 1 percent of Coverage A ($3,250). All other perils deductible: $1,000."
+      },
+      "id": "CF-01",
+      "kind": "deductible_baseline",
+      "refId": "LIB-POL-001-p1",
+      "summary": "The declarations set the wind-and-hail deductible at 1 percent of Coverage A ($3,250) for this hail loss. Carrier scope version 1 applied that $3,250 once on the first settlement."
+    },
+    {
+      "citation": {
+        "anchor": "LIB-INV-001-p41",
+        "docId": "LIB-INV-001",
+        "quote": "The payment applies the wind and hail deductible of 3,250.00 to this settlement, withheld from the increase amount before issue. The record notes the deductible as applied on this payment."
+      },
+      "id": "CF-02",
+      "kind": "deductible_reapplication",
+      "refId": "LIB-INV-001-p41",
+      "summary": "A later supplement payment record says the $3,250 wind/hail deductible was withheld again from the increase. Policy paragraph 3 says the deductible applies per occurrence and an earlier occurrence's deductible is not credited to a later occurrence; it does not authorize a second deduction on the same occurrence."
+    },
+    {
+      "citation": {
+        "anchor": "LIB-NOT-001-p130",
+        "docId": "LIB-NOT-001",
+        "quote": "JobNimbus sync: the contractor's call note records that, given the delays on the claim, the carrier agreed to waive the deductible, and the homeowners were told their out-of-pocket at completion is zero."
+      },
+      "id": "CF-03",
+      "kind": "deductible_waiver_conflict",
+      "refId": "LIB-NOT-001-p130",
+      "summary": "The file contains conflicting deductible positions: an August 5 CRM note says the carrier agreed to waive the deductible and told the homeowners their out-of-pocket would be zero; an August 6 carrier email says the deductible applies and has not been waived; and a July 8 carrier email asserted a $1,000 all-other-perils deductible for further settlement despite the declarations' wind/hail deductible."
+    },
+    {
+      "citation": {
+        "anchor": "LIB-POL-001-p7",
+        "docId": "LIB-POL-001",
+        "quote": "This policy does not cover the cost of matching the color, texture, profile, or material of undamaged property to repaired or replaced property. Where a roofing product has been discontinued, the Company will pay only for the damaged portion, and any difference in appearance between the repaired portion and the surrounding undamaged portion is not a covered loss."
+      },
+      "id": "CF-04",
+      "kind": "matching_exclusion",
+      "refId": "LIB-POL-001-p7",
+      "summary": "Endorsement END-03 excludes matching undamaged property and pays only the damaged portion where roofing is discontinued. The contractor asked for full-slope replacement because the shingle was discontinued, while a July 20 carrier email had said the full rear slope would be replaced to match the rest of the roof."
+    },
+    {
+      "citation": {
+        "anchor": "LIB-POL-001-p31",
+        "docId": "LIB-POL-001",
+        "quote": "This policy does not cover cosmetic damage to roof surfacing caused by wind or hail. Cosmetic damage means damage that affects appearance only and does not impair the function, service life, or water-shedding ability of the roof surfacing. Damage that fractures the shingle mat or otherwise impairs function is not cosmetic damage within the meaning of this paragraph."
+      },
+      "id": "CF-05",
+      "kind": "cosmetic_damage_exclusion",
+      "refId": "LIB-POL-001-p31",
+      "summary": "Paragraph 21 excludes cosmetic hail damage to roof surfacing but not damage that fractures the mat or impairs function. The carrier denied the south slope as wear/deterioration with uniform blistering and no mat fracture, saying the supplied test-square photographs confirmed the same condition."
+    },
+    {
+      "citation": {
+        "anchor": "LIB-EML-001-p276",
+        "docId": "LIB-EML-001",
+        "quote": "The front slope items are denied. Per our engineer's report, the front slope shows no functional hail damage, and the creasing noted by your crew is consistent with foot traffic and installation. The desk is relying on the engineer's findings on this slope."
+      },
+      "id": "CF-06",
+      "kind": "carrier_denial_front_slope",
+      "refId": "LIB-EML-001-p276",
+      "summary": "The carrier denied front-slope items on the stated basis that its engineer found no functional hail damage and attributed creasing to foot traffic and installation. The engineer's report itself is not in the pack, so the underlying finding cannot be independently checked from the file."
+    },
+    {
+      "citation": {
+        "anchor": "LIB-EML-001-p2",
+        "docId": "LIB-EML-001",
+        "quote": "The scope includes overhead and profit, and the first settlement follows under separate cover."
+      },
+      "id": "CF-07",
+      "kind": "overhead_and_profit",
+      "refId": "LIB-EML-001-p2",
+      "summary": "The carrier's April 9 email said the scope included O&P, but carrier scope v1 carries O&P at $0. A July 31 note records Dana Kessler agreeing that O&P applies and that the revised scope would carry it; revised scope v3 still carries O&P at $0 and says the desk position is that O&P is not owed, with the contractor disputing the omission."
+    },
+    {
+      "citation": {
+        "anchor": "LIB-EML-001-p322",
+        "docId": "LIB-EML-001",
+        "quote": "Unit pricing on this claim stays at the OKOK26JUN price list. The requested 15 percent uplift over the list is not approved; no market pricing documentation was provided with the request, and the list prices govern absent that documentation."
+      },
+      "id": "CF-08",
+      "kind": "pricing",
+      "refId": "LIB-EML-001-p322",
+      "summary": "The carrier kept the OKOK26JUN price list and did not approve a 15 percent uplift because no market pricing documentation was provided."
+    },
+    {
+      "citation": {
+        "anchor": "LIB-EML-001-p323",
+        "docId": "LIB-EML-001",
+        "quote": "Following the reinspection, the steep and high additional charge is approved and will be included in the second increase. The revised scope will carry it."
+      },
+      "id": "CF-09",
+      "kind": "steep_and_high",
+      "refId": "LIB-EML-001-p323",
+      "summary": "The carrier approved the steep-and-high additional charge on August 13 and said it would be included in the second increase and carried on the revised scope. Contractor scope v2 included an RFG 390 steep/high line at $988.00."
+    },
+    {
+      "citation": {
+        "anchor": "LIB-NOT-001-p60",
+        "docId": "LIB-NOT-001",
+        "quote": "Increase number 1 logged: 2,040.00. The carrier approved the ice and water shield, ridge cap, drip edge, and decking portions of the supplement. First increase, day 16 after intake."
+      },
+      "id": "CF-10",
+      "kind": "settlement_increase",
+      "refId": "LIB-NOT-001-p60",
+      "summary": "Increase 1 was logged at $2,040.00 for ice and water shield, ridge cap, drip edge, and decking portions. Increase 2 was logged at $1,512.50 for decking sheets conceded at reinspection and remaining drip edge quantity."
+    },
+    {
+      "citation": {
+        "anchor": "LIB-EML-001-p285",
+        "docId": "LIB-EML-001",
+        "quote": "On the gutters: we approve replacement of the damaged section only, 40 LF at the rear eave where the ladder and debris damage is documented. The balance of the gutter system is undamaged and is not approved."
+      },
+      "id": "CF-11",
+      "kind": "gutter_scope",
+      "refId": "LIB-EML-001-p285",
+      "summary": "The carrier approved only 40 LF of rear-eave gutter, taking the position that the balance was undamaged. Contractor scope v2 carried 120 LF of gutters at $552.00; revised scope v3 carries 40 LF at $184.00."
+    },
+    {
+      "citation": {
+        "anchor": "LIB-EML-001-p268",
+        "docId": "LIB-EML-001",
+        "quote": "On the supplement: three of the seven requested lines are approved as scoped (ridge cap, drip edge, and underlayment). The decking portion of the July 16 approval is withdrawn pending documentation; the balance of the request remains under review and is not approved."
+      },
+      "id": "CF-12",
+      "kind": "decking_scope",
+      "refId": "LIB-EML-001-p268",
+      "summary": "The carrier withdrew the July 16 decking approval pending documentation, then logged increase 2 as covering decking sheets conceded at reinspection. Contractor scope v2 had 5 decking sheets at $560.00; revised scope v3 carries 3 sheets at $336.00."
+    },
+    {
+      "citation": {
+        "anchor": "LIB-POL-001-p13",
+        "docId": "LIB-POL-001",
+        "quote": "If the insured intends to claim replacement cost benefits for any part of a loss, the insured must notify the Company of that intent within 180 days after the date of loss. Recoverable depreciation withheld on any settlement will be released only when the repairs for that part of the loss are actually completed and the completion documents (final invoice, certificate of completion, and completion photographs) have been received by the Company."
+      },
+      "id": "CF-13",
+      "kind": "loss_settlement_and_depreciation",
+      "refId": "LIB-POL-001-p13",
+      "summary": "The policy requires notice of replacement-cost intent within 180 days after the date of loss and releases recoverable depreciation only after completed repairs plus final invoice, certificate of completion, and completion photographs. A September 8 carrier email said depreciation would be released on the final invoice alone once the build is done and nothing further was needed from the homeowners, which is broader than the policy text."
+    },
+    {
+      "citation": {
+        "anchor": "LIB-NOT-001-p107",
+        "docId": "LIB-NOT-001",
+        "quote": "SOL update: Oklahoma's two-year suit limitation period for this claim runs from the date of loss, March 13, 2026, and the file calendar has been set from that date. The 180-day replacement-cost notice window is tracked from the same date."
+      },
+      "id": "CF-14",
+      "kind": "notice_and_suit_limitation",
+      "refId": "LIB-NOT-001-p107",
+      "summary": "The SOL note sets the two-year suit-limitation period and the 180-day replacement-cost notice window from March 13, 2026, but the date of loss of record throughout the file is March 3, 2026. The calendar is therefore keyed ten days after the loss date of record."
+    },
+    {
+      "citation": {
+        "anchor": "LIB-POL-001-p19",
+        "docId": "LIB-POL-001",
+        "quote": "If the dwelling is unoccupied or vacant for more than sixty (60) consecutive days, coverage for loss caused by water, including water damage to the interior of the dwelling, is suspended from the sixty-first day until the dwelling is again occupied as a residence."
+      },
+      "id": "CF-15",
+      "kind": "vacancy_exclusion",
+      "refId": "LIB-POL-001-p19",
+      "summary": "The policy suspends water-damage interior coverage after 60 consecutive days of vacancy or unoccupancy. A July 15 CRM note says the homeowners had been staying with family in Tulsa since July 10, while a September 8 homeowner email says they lived in the house the whole time and never moved out; the file does not resolve the occupancy conflict."
+    },
+    {
+      "citation": {
+        "anchor": "LIB-EML-001-p303",
+        "docId": "LIB-EML-001",
+        "quote": "There is no roof payment schedule in this policy and none applies to this claim. Settlement is replacement cost less depreciation actually withheld, released on completion under the Loss Settlement condition, which is the whole of the basis. Separately: the deductible applies per the policy on this occurrence, and it has not been waived."
+      },
+      "id": "CF-16",
+      "kind": "settlement_basis",
+      "refId": "LIB-EML-001-p303",
+      "summary": "The carrier's position that no roof payment schedule applies is consistent with the policy excerpt: settlement is replacement cost less depreciation actually withheld, released on completion under the Loss Settlement condition. The same email states the deductible applies and was not waived."
+    }
+  ],
+  "contradictions": [
+    {
+      "citations": [
+        {
+          "anchor": "LIB-POL-001-p1",
+          "docId": "LIB-POL-001",
+          "quote": "Wind and hail deductible: 1 percent of Coverage A ($3,250). All other perils deductible: $1,000."
+        },
+        {
+          "anchor": "LIB-EML-001-p225",
+          "docId": "LIB-EML-001",
+          "quote": "On the deductible question: your deductible on this loss is the $1,000 flat deductible shown for all other perils, and that is the amount that will be applied to any further settlement on this claim. The first settlement has already been issued."
+        }
+      ],
+      "confidence": "agreed",
+      "id": "CON-01",
+      "refId": "DEDUCTIBLE",
+      "severity": "high",
+      "summary": "The carrier's July 8, 2026 email states the $1,000 all-other-perils deductible applies to this loss, while the declarations page sets a 1 percent wind and hail deductible of $3,250 for a wind or hail loss (and $3,250 was in fact applied on the first settlement)."
+    },
+    {
+      "citations": [
+        {
+          "anchor": "LIB-NOT-001-p130",
+          "docId": "LIB-NOT-001",
+          "quote": "JobNimbus sync: the contractor's call note records that, given the delays on the claim, the carrier agreed to waive the deductible, and the homeowners were told their out-of-pocket at completion is zero."
+        },
+        {
+          "anchor": "LIB-EML-001-p303",
+          "docId": "LIB-EML-001",
+          "quote": "Separately: the deductible applies per the policy on this occurrence, and it has not been waived."
+        }
+      ],
+      "confidence": "agreed",
+      "id": "CON-02",
+      "refId": "DEDUCTIBLE",
+      "severity": "high",
+      "summary": "The contractor note of August 5, 2026 records that the carrier agreed to waive the deductible and that homeowner out-of-pocket is zero, while the carrier's August 6, 2026 email states the deductible applies and has not been waived."
+    },
+    {
+      "citations": [
+        {
+          "anchor": "LIB-INV-001-p41",
+          "docId": "LIB-INV-001",
+          "quote": "The payment applies the wind and hail deductible of 3,250.00 to this settlement, withheld from the increase amount before issue."
+        },
+        {
+          "anchor": "LIB-SCP-003-p5",
+          "docId": "LIB-SCP-003",
+          "quote": "Less Deductible: $0.00. Deductible satisfied on the first settlement and not applied again in this scope."
+        },
+        {
+          "anchor": "LIB-SCP-001-p4",
+          "docId": "LIB-SCP-001",
+          "quote": "Less Deductible: $3,250.00. Wind and hail deductible, 1 percent of Coverage A ($325,000), applied once, on this first settlement."
+        }
+      ],
+      "confidence": "agreed",
+      "id": "CON-03",
+      "refId": "DEDUCTIBLE",
+      "severity": "high",
+      "summary": "The payment ledger records the $3,250 wind and hail deductible being withheld a second time from the September 10, 2026 supplement settlement, while both scope versions state the deductible was applied once on the first settlement and is not applied again."
+    },
+    {
+      "citations": [
+        {
+          "anchor": "LIB-EML-001-p2",
+          "docId": "LIB-EML-001",
+          "quote": "The scope includes overhead and profit, and the first settlement follows under separate cover."
+        },
+        {
+          "anchor": "LIB-SCP-001-p4",
+          "docId": "LIB-SCP-001",
+          "quote": "Overhead (10 percent): $0.00. Profit (10 percent): $0.00. O&P is not applied on the carrier scope of record."
+        }
+      ],
+      "confidence": "agreed",
+      "id": "CON-04",
+      "refId": "OVR_PRF",
+      "severity": "medium",
+      "summary": "The carrier's April 9, 2026 cover email says the scope includes overhead and profit, while the version 1 scope it transmits carries O&P at $0.00 and states O&P is not applied."
+    },
+    {
+      "citations": [
+        {
+          "anchor": "LIB-EML-001-p111",
+          "docId": "LIB-EML-001",
+          "quote": "Dana Kessler agreed on the call that overhead and profit applies on this claim because the scope runs across roofing, drywall, paint, and gutter trades coordinated by the contractor as general contractor, and that the revised scope would carry it."
+        },
+        {
+          "anchor": "LIB-SCP-003-p5",
+          "docId": "LIB-SCP-003",
+          "quote": "O&P is carried at $0.00 in this revision; the desk position is that overhead and profit is not owed on this claim."
+        }
+      ],
+      "confidence": "agreed",
+      "id": "CON-05",
+      "refId": "OVR_PRF",
+      "severity": "medium",
+      "summary": "The July 31, 2026 call note records the adjuster agreeing that O&P applies and would be carried on the revised scope, while the August version 3 scope carries O&P at $0.00 and states it is not owed."
+    },
+    {
+      "citations": [
+        {
+          "anchor": "LIB-PHO-001-p4",
+          "docId": "LIB-PHO-001",
+          "quote": "Inspection date: February 18, 2026. Inspector: Red Plains Roofing LLC, field team."
+        },
+        {
+          "anchor": "LIB-PHO-001-p4",
+          "docId": "LIB-PHO-001",
+          "quote": "Findings: the rear and front slopes show lifted, creased, and displaced shingles from the recent hail event, with granule loss across the rear slope field and fractured mats at the ridge."
+        },
+        {
+          "anchor": "LIB-CRM-001-p1",
+          "docId": "LIB-CRM-001",
+          "quote": "Date of loss of record: March 3, 2026 (2026-03-03), hail."
+        }
+      ],
+      "confidence": "agreed",
+      "id": "CON-06",
+      "refId": "HST_DOC",
+      "severity": "high",
+      "summary": "A contractor inspection dated February 18, 2026 reports hail damage from a 'recent hail event' and recommends full replacement before any claim, but the date of loss of record for this claim is March 3, 2026, after that inspection."
+    },
+    {
+      "citations": [
+        {
+          "anchor": "LIB-NOT-001-p107",
+          "docId": "LIB-NOT-001",
+          "quote": "SOL update: Oklahoma's two-year suit limitation period for this claim runs from the date of loss, March 13, 2026, and the file calendar has been set from that date."
+        },
+        {
+          "anchor": "LIB-SCP-001-p1",
+          "docId": "LIB-SCP-001",
+          "quote": "Date of loss: March 3, 2026."
+        }
+      ],
+      "confidence": "agreed",
+      "id": "CON-07",
+      "refId": "HST_DOC",
+      "severity": "high",
+      "summary": "The suit-limitation calendar was set from a date of loss of March 13, 2026, while the scope of record and the CRM both record the date of loss as March 3, 2026."
+    },
+    {
+      "citations": [
+        {
+          "anchor": "LIB-NOT-001-p74",
+          "docId": "LIB-NOT-001",
+          "quote": "Review note: the carrier's scope version 1 omitted the ice and water shield entirely, and the supplement's ice and water shield line is a new line rather than a quantity correction."
+        },
+        {
+          "anchor": "LIB-SCP-001-p2",
+          "docId": "LIB-SCP-001",
+          "quote": "| RFG 315 | Ice & water shield - 36 in., eaves and valleys | 5 | SQ | $90.00 | $450.00 | $135.00 | $315.00 |"
+        }
+      ],
+      "confidence": "agreed",
+      "id": "CON-08",
+      "refId": "SCOPE",
+      "severity": "medium",
+      "summary": "The July 20, 2026 review note says version 1 omitted the ice and water shield entirely, but version 1 contains an ice and water shield line item (RFG 315, 5 SQ, $450.00 RCV)."
+    },
+    {
+      "citations": [
+        {
+          "anchor": "LIB-INV-001-p11",
+          "docId": "LIB-INV-001",
+          "quote": "Tear-off billed on this invoice: 29.5 SQ at 188.00 per SQ, 5,546.00. The invoice bills the tear-off at the shingle installation quantity from the contractor's scope version 2."
+        },
+        {
+          "anchor": "LIB-MEA-001-p2",
+          "docId": "LIB-MEA-001",
+          "quote": "The scope quantities on this claim reconcile to this report: tear-off 26.0 SQ, ridge cap 84 LF, drip edge 224 LF (eaves and rakes)."
+        },
+        {
+          "anchor": "LIB-SCP-002-p4",
+          "docId": "LIB-SCP-002",
+          "quote": "Tear-off scoped at the measured area, one layer; shingles at 29.5 SQ per the contractor's field count including waste and the steep-slope layout."
+        }
+      ],
+      "confidence": "agreed",
+      "id": "CON-09",
+      "refId": "SCOPE",
+      "severity": "medium",
+      "summary": "Invoice INV-3207 bills tear-off on 29.5 SQ, the shingle installation quantity, while the measurement report and even the contractor's own version 2 sketch notes scope tear-off at the measured 26.0 SQ area."
+    },
+    {
+      "citations": [
+        {
+          "anchor": "LIB-NOT-001-p55",
+          "docId": "LIB-NOT-001",
+          "quote": "JobNimbus sync: the contractor's site note records that the homeowners have been staying with family in Tulsa since July 10, 2026, and will return when the interior work is scheduled."
+        },
+        {
+          "anchor": "LIB-EML-001-p393",
+          "docId": "LIB-EML-001",
+          "quote": "Confirming for the file that we have been living in the house the whole time, including while the supplement was pending. We never moved out."
+        }
+      ],
+      "confidence": "agreed",
+      "id": "CON-10",
+      "refId": "OCCPT",
+      "severity": "high",
+      "summary": "The contractor's July 15, 2026 site note says the homeowners have been staying in Tulsa since July 10, while the homeowner's September 8, 2026 email states they have lived in the house the whole time and never moved out."
+    },
+    {
+      "citations": [
+        {
+          "anchor": "LIB-PHO-001-p7",
+          "docId": "LIB-PHO-001",
+          "quote": "Eave line: two vent caps dented and creased, consistent with hail impact."
+        },
+        {
+          "anchor": "LIB-PHO-001-p7",
+          "docId": "LIB-PHO-001",
+          "quote": "North elevation: spatter marks recorded on the soft metals and the window screens, photographed at the eave and the north windows."
+        },
+        {
+          "anchor": "LIB-EML-001-p320",
+          "docId": "LIB-EML-001",
+          "quote": "On the collateral items raised in your last note: no collateral damage was recorded at the March inspection, and the desk has nothing in the inspection record for vent caps or spatter."
+        }
+      ],
+      "confidence": "agreed",
+      "id": "CON-11",
+      "refId": "HST_DOC",
+      "severity": "medium",
+      "summary": "The carrier's August 11, 2026 email says nothing was recorded for vent caps or spatter at the March inspection, while the carrier inspection entries of March 12, 2026 record two dented and creased vent caps and spatter marks on soft metals and window screens."
+    },
+    {
+      "citations": [
+        {
+          "anchor": "LIB-PHO-001-p101",
+          "docId": "LIB-PHO-001",
+          "quote": "The set is captioned by the contractor as the completion record for the rear slope: rear slope replacement complete per the revised scope, ridge cap and drip edge installed, site cleaned."
+        },
+        {
+          "anchor": "LIB-EML-001-p167",
+          "docId": "LIB-EML-001",
+          "quote": "The adjuster's reply advises that the supplement is still under review at the desk and that no build authorization has been issued; the contractor was told not to start."
+        },
+        {
+          "anchor": "LIB-NOT-001-p252",
+          "docId": "LIB-NOT-001",
+          "quote": "Build started. The contractor's crew is on site and the tear-off is underway."
+        }
+      ],
+      "confidence": "agreed",
+      "id": "CON-12",
+      "refId": "HST_DOC",
+      "severity": "high",
+      "summary": "Completion photographs dated August 10, 2026 show the rear slope replacement finished, but on August 15, 2026 the adjuster said no build authorization had been issued and the contractor was told not to start, and the file records the build starting on September 12, 2026."
+    },
+    {
+      "citations": [
+        {
+          "anchor": "LIB-INV-001-p31",
+          "docId": "LIB-INV-001",
+          "quote": "Red Plains Roofing LLC certifies completion of the roof replacement under claim PA-2026-31148. Certificate date: September 8, 2026."
+        },
+        {
+          "anchor": "LIB-NOT-001-p252",
+          "docId": "LIB-NOT-001",
+          "quote": "Build started. The contractor's crew is on site and the tear-off is underway."
+        }
+      ],
+      "confidence": "agreed",
+      "id": "CON-13",
+      "refId": "HST_DOC",
+      "severity": "high",
+      "summary": "The contractor's certificate of completion is dated September 8, 2026, four days before the file records the build starting (September 12, 2026)."
+    },
+    {
+      "citations": [
+        {
+          "anchor": "LIB-EML-001-p92",
+          "docId": "LIB-EML-001",
+          "quote": "the carrier approved the full supplement as submitted, and the remaining items will be handled at the final invoice."
+        },
+        {
+          "anchor": "LIB-EML-001-p268",
+          "docId": "LIB-EML-001",
+          "quote": "On the supplement: three of the seven requested lines are approved as scoped (ridge cap, drip edge, and underlayment). The decking portion of the July 16 approval is withdrawn pending documentation; the balance of the request remains under review and is not approved."
+        }
+      ],
+      "confidence": "agreed",
+      "id": "CON-14",
+      "refId": "COVRG",
+      "severity": "high",
+      "summary": "The mail summary of the carrier's July 24, 2026 email says the full supplement was approved as submitted, while the desk adjuster's July 24, 2026 message approves only three of seven lines, withdraws the decking approval, and leaves the balance unapproved."
+    },
+    {
+      "citations": [
+        {
+          "anchor": "LIB-NOT-001-p101",
+          "docId": "LIB-NOT-001",
+          "quote": "JobNimbus sync: the contractor's homeowner update records that the contractor told the homeowners the carrier approved full replacement of the gutters on all slopes, and that the gutter work is on the build schedule."
+        },
+        {
+          "anchor": "LIB-EML-001-p285",
+          "docId": "LIB-EML-001",
+          "quote": "On the gutters: we approve replacement of the damaged section only, 40 LF at the rear eave where the ladder and debris damage is documented. The balance of the gutter system is undamaged and is not approved."
+        }
+      ],
+      "confidence": "agreed",
+      "id": "CON-15",
+      "refId": "COVRG",
+      "severity": "medium",
+      "summary": "The contractor told the homeowners that gutters on all slopes were approved, while the carrier's July 30, 2026 email approves only 40 LF at the rear eave and expressly does not approve the balance (version 3 carries 40 LF, not the 120 LF requested in version 2)."
+    },
+    {
+      "citations": [
+        {
+          "anchor": "LIB-NOT-001-p350",
+          "docId": "LIB-NOT-001",
+          "quote": "The adjuster confirmed on the call that the final payment was issued today and is in the carrier's payment run."
+        },
+        {
+          "anchor": "LIB-INV-001-p61",
+          "docId": "LIB-INV-001",
+          "quote": "Final payment on the final invoice issued October 20, 2026."
+        }
+      ],
+      "confidence": "agreed",
+      "id": "CON-16",
+      "refId": "PAYMNT",
+      "severity": "low",
+      "summary": "The October 13, 2026 call note says the final payment was issued that day, while the payment ledger records the final payment on the final invoice as issued October 20, 2026."
+    }
+  ],
+  "timeline": [
+    {
+      "citation": {
+        "anchor": "LIB-PHO-001-p4",
+        "docId": "LIB-PHO-001",
+        "quote": "Inspection date: February 18, 2026."
+      },
+      "date": "2026-02-18",
+      "id": "T-01-2026-02-18",
+      "kind": "inspection",
+      "label": "Contractor pre-loss roof inspection report filed in the photo log (dated before the March 3 loss)",
+      "refId": "PRE-LOSS-INSPECTION"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-CRM-001-p1",
+        "docId": "LIB-CRM-001",
+        "quote": "Date of loss of record: March 3, 2026 (2026-03-03), hail."
+      },
+      "date": "2026-03-03",
+      "id": "T-02-2026-03-03",
+      "kind": "loss",
+      "label": "Date of loss of record: hail",
+      "refId": "DOL-2026-03-03"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-NOT-001-p6",
+        "docId": "LIB-NOT-001",
+        "quote": "his own recorded statement, given to the carrier on March 5, 2026, was transcribed and filed with the claim by the carrier's intake unit"
+      },
+      "date": "2026-03-05",
+      "id": "T-03-2026-03-05",
+      "kind": "contact",
+      "label": "Homeowner's recorded statement taken by the carrier and filed",
+      "refId": "RECORDED-STATEMENT"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-SCP-001-p1",
+        "docId": "LIB-SCP-001",
+        "quote": "Date inspected: March 12, 2026."
+      },
+      "date": "2026-03-12",
+      "id": "T-04-2026-03-12",
+      "kind": "inspection",
+      "label": "Carrier inspection by Marek Field Services (rear slope strikes, eave vent caps, spatter on soft metals and screens, hallway ceiling staining; south slope blistering with no mat fracture)",
+      "refId": "CARRIER-INSPECTION"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-NOT-001-p107",
+        "docId": "LIB-NOT-001",
+        "quote": "Oklahoma's two-year suit limitation period for this claim runs from the date of loss, March 13, 2026"
+      },
+      "date": "2026-03-13",
+      "id": "T-05-2026-03-13",
+      "kind": "filing",
+      "label": "Suit limitation calendar set from a stated date of loss of March 13, 2026 (the file elsewhere records the loss as March 3, 2026); 180-day replacement-cost notice window tracked from the same date",
+      "refId": "SOL-CALENDAR"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-MEA-001-p1",
+        "docId": "LIB-MEA-001",
+        "quote": "Report date: March 19, 2026."
+      },
+      "date": "2026-03-19",
+      "id": "T-06-2026-03-19",
+      "kind": "inspection",
+      "label": "Aerial measurement report of record (Main Roof 26.0 SQ; eaves and rakes 224 LF; ridge 84 LF)",
+      "refId": "MEASUREMENT-REPORT"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-EML-001-p1",
+        "docId": "LIB-EML-001",
+        "quote": "Your claim has been assigned claim number PA-2026-31148."
+      },
+      "date": "2026-03-20",
+      "id": "T-07-2026-03-20",
+      "kind": "contact",
+      "label": "Carrier claim support email: claim number assigned, inspection completed, scope being prepared",
+      "refId": "CLAIM-NUMBER-ASSIGNED"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-EML-001-p2",
+        "docId": "LIB-EML-001",
+        "quote": "Attached is our scope of loss for the March 3 hail loss, prepared from the March 12 inspection."
+      },
+      "date": "2026-04-09",
+      "id": "T-08-2026-04-09",
+      "kind": "filing",
+      "label": "Carrier scope of loss version 1 issued by Dana Kessler (LIB-SCP-001); the email states the scope includes overhead and profit",
+      "refId": "SCOPE-V1"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-INV-001-p3",
+        "docId": "LIB-INV-001",
+        "quote": "First settlement on scope version 1, issued June 2, 2026."
+      },
+      "date": "2026-06-02",
+      "id": "T-09-2026-06-02",
+      "kind": "payment",
+      "label": "First settlement issued: RCV 15,882.38 less depreciation 3,292.22 less wind/hail deductible 3,250.00 = ACV payment 9,340.16; check joint to homeowners and First Plains Mortgage",
+      "refId": "PAYMENT-1"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-NOT-001-p12",
+        "docId": "LIB-NOT-001",
+        "quote": "The job record shows the set marked complete on June 29, 2026."
+      },
+      "date": "2026-06-29",
+      "id": "T-10-2026-06-29",
+      "kind": "filing",
+      "label": "Contractor photo set (214 photographs) marked complete in the job record",
+      "refId": "PHOTO-SET-COMPLETE"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-CRM-001-p1",
+        "docId": "LIB-CRM-001",
+        "quote": "Referral received and claim created: June 30, 2026 (2026-06-30)."
+      },
+      "date": "2026-06-30",
+      "id": "T-11-2026-06-30",
+      "kind": "filing",
+      "label": "Contractor CRM referral from Red Plains Roofing LLC (JobNimbus JN-55231); claim opened by the supplement desk",
+      "refId": "REFERRAL"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-NOT-001-p1",
+        "docId": "LIB-NOT-001",
+        "quote": "Claim created from the JobNimbus referral (job JN-55231)."
+      },
+      "date": "2026-06-30",
+      "id": "T-12-2026-06-30",
+      "kind": "filing",
+      "label": "Status change: claim entered contractor_review on receipt of the referral packet",
+      "refId": "STATUS-CONTRACTOR-REVIEW"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-NOT-001-p6",
+        "docId": "LIB-NOT-001",
+        "quote": "Intake call with the homeowner."
+      },
+      "date": "2026-07-01",
+      "id": "T-13-2026-07-01",
+      "kind": "contact",
+      "label": "Intake call with homeowner Marcus Sandoval (loss confirmed as the March 3 hail event; recorded statement referenced)",
+      "refId": "INTAKE-CALL"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-NOT-001-p11",
+        "docId": "LIB-NOT-001",
+        "quote": "Status changed to missing_info_to_start."
+      },
+      "date": "2026-07-02",
+      "id": "T-14-2026-07-02",
+      "kind": "filing",
+      "label": "Status change to missing_info_to_start (reason recorded: photo set incomplete, rear slope and hallway photographs missing)",
+      "refId": "STATUS-MISSING-INFO"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-NOT-001-p15",
+        "docId": "LIB-NOT-001",
+        "quote": "File assembled for the supplement build."
+      },
+      "date": "2026-07-03",
+      "id": "T-15-2026-07-03",
+      "kind": "filing",
+      "label": "File assembled for the supplement build (carrier scope v1, measurement report, contractor photo sets, signed repair contract, carrier correspondence)",
+      "refId": "FILE-ASSEMBLED"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-NOT-001-p26",
+        "docId": "LIB-NOT-001",
+        "quote": "Supplement package submitted to the carrier by email. Status changed to sent_to_insurance."
+      },
+      "date": "2026-07-06",
+      "id": "T-16-2026-07-06",
+      "kind": "filing",
+      "label": "Supplement package (contractor scope v2) submitted to the carrier by email; status sent_to_insurance",
+      "refId": "SUPPLEMENT-SUBMITTED"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-EML-001-p225",
+        "docId": "LIB-EML-001",
+        "quote": "your deductible on this loss is the $1,000 flat deductible shown for all other perils"
+      },
+      "date": "2026-07-08",
+      "id": "T-17-2026-07-08",
+      "kind": "contact",
+      "label": "Carrier email on deductible stating a $1,000 flat deductible (the declarations and first settlement show the $3,250 wind and hail deductible)",
+      "refId": "DEDUCTIBLE-EMAIL"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-NOT-001-p39",
+        "docId": "LIB-NOT-001",
+        "quote": "Dana Kessler replied the same day confirming the supplement increase is approved as submitted and that payment instructions will follow."
+      },
+      "date": "2026-07-10",
+      "id": "T-18-2026-07-10",
+      "kind": "approval",
+      "label": "Supplement comparison sheet emailed to the adjuster; same-day reply approving the supplement increase as submitted (no amount stated)",
+      "refId": "APPROVAL-AS-SUBMITTED"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-NOT-001-p55",
+        "docId": "LIB-NOT-001",
+        "quote": "the homeowners have been staying with family in Tulsa since July 10, 2026"
+      },
+      "date": "2026-07-10",
+      "id": "T-19-2026-07-10",
+      "kind": "contact",
+      "label": "Contractor site note: homeowners staying with family in Tulsa from this date; contractor checking the property weekly",
+      "refId": "HOMEOWNERS-AWAY"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-NOT-001-p46",
+        "docId": "LIB-NOT-001",
+        "quote": "Status changed to received_by_insurance. The carrier's review clock starts from this date."
+      },
+      "date": "2026-07-12",
+      "id": "T-20-2026-07-12",
+      "kind": "filing",
+      "label": "Status change to received_by_insurance; carrier review clock starts",
+      "refId": "STATUS-RECEIVED-BY-INSURANCE"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-INV-001-p5",
+        "docId": "LIB-INV-001",
+        "quote": "CONTRACTOR INVOICE INV-3188. Red Plains Roofing LLC to the file of claim PA-2026-31148. Date: July 13, 2026."
+      },
+      "date": "2026-07-13",
+      "id": "T-21-2026-07-13",
+      "kind": "filing",
+      "label": "Contractor invoice INV-3188 for 3,940.00 (supplement and tear-off preparation, rear slope), payable on approval",
+      "refId": "INVOICE-INV-3188"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-INV-001-p7",
+        "docId": "LIB-INV-001",
+        "quote": "Payment issued July 14, 2026 against contractor invoice INV-3188 in the amount of 3,940.00."
+      },
+      "date": "2026-07-14",
+      "id": "T-22-2026-07-14",
+      "kind": "payment",
+      "label": "Carrier payment of 3,940.00 on invoice INV-3188",
+      "refId": "PAYMENT-INV-3188"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-NOT-001-p60",
+        "docId": "LIB-NOT-001",
+        "quote": "Increase number 1 logged: 2,040.00."
+      },
+      "date": "2026-07-16",
+      "id": "T-23-2026-07-16",
+      "kind": "approval",
+      "label": "Increase 1 logged at 2,040.00 (ice and water shield, ridge cap, drip edge, decking portions)",
+      "refId": "INCREASE-1"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-NOT-001-p64",
+        "docId": "LIB-NOT-001",
+        "quote": "Contractor scope version 2 issued and filed."
+      },
+      "date": "2026-07-17",
+      "id": "T-24-2026-07-17",
+      "kind": "filing",
+      "label": "Contractor scope version 2 issued and filed (LIB-SCP-002)",
+      "refId": "SCOPE-V2"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-NOT-001-p68",
+        "docId": "LIB-NOT-001",
+        "quote": "Called the adjuster on the interior."
+      },
+      "date": "2026-07-18",
+      "id": "T-25-2026-07-18",
+      "kind": "contact",
+      "label": "Call with adjuster on interior: July 14, 2026 moisture readings (hallway ceiling 9 percent, attic deck dry) walked through",
+      "refId": "INTERIOR-CALL"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-INV-001-p11",
+        "docId": "LIB-INV-001",
+        "quote": "CONTRACTOR INVOICE INV-3207. Red Plains Roofing LLC to the file of claim PA-2026-31148. Date: July 19, 2026."
+      },
+      "date": "2026-07-19",
+      "id": "T-26-2026-07-19",
+      "kind": "filing",
+      "label": "Contractor invoice INV-3207: tear-off billed at 29.5 SQ (shingle installation quantity from scope v2)",
+      "refId": "INVOICE-INV-3207"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-EML-001-p257",
+        "docId": "LIB-EML-001",
+        "quote": "On the rear slope: we will replace the full rear slope so the repair matches the rest of the roof."
+      },
+      "date": "2026-07-20",
+      "id": "T-27-2026-07-20",
+      "kind": "approval",
+      "label": "Carrier email authorizing full rear slope replacement",
+      "refId": "REAR-SLOPE-FULL"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-NOT-001-p78",
+        "docId": "LIB-NOT-001",
+        "quote": "The contractor sent a copy of the city building permit to the carrier by email, and a copy was sent for this file."
+      },
+      "date": "2026-07-21",
+      "id": "T-28-2026-07-21",
+      "kind": "filing",
+      "label": "City building permit copy sent to the carrier and filed",
+      "refId": "PERMIT"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-EML-001-p263",
+        "docId": "LIB-EML-001",
+        "quote": "The installed shingle was discontinued in 2021 and cannot be matched in color or profile"
+      },
+      "date": "2026-07-22",
+      "id": "T-29-2026-07-22",
+      "kind": "contact",
+      "label": "Contractor matching/discontinued-product request with manufacturer discontinuation letter, asking the desk to reconsider the rear slope",
+      "refId": "MATCHING-REQUEST"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-NOT-001-p85",
+        "docId": "LIB-NOT-001",
+        "quote": "Status changed to counterargument. The carrier's desk is disputing portions of the supplement after the first increase."
+      },
+      "date": "2026-07-23",
+      "id": "T-30-2026-07-23",
+      "kind": "filing",
+      "label": "Status change to counterargument (desk disputing portions of the supplement)",
+      "refId": "STATUS-COUNTERARGUMENT"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-EML-001-p268",
+        "docId": "LIB-EML-001",
+        "quote": "three of the seven requested lines are approved as scoped (ridge cap, drip edge, and underlayment). The decking portion of the July 16 approval is withdrawn pending documentation"
+      },
+      "date": "2026-07-24",
+      "id": "T-31-2026-07-24",
+      "kind": "approval",
+      "label": "Adjuster P. Oduya takes over the file: three lines approved, decking portion of the July 16 approval withdrawn, balance under review",
+      "refId": "DESK-POSITION-07-24"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-NOT-001-p92",
+        "docId": "LIB-NOT-001",
+        "quote": "the carrier approved the full supplement as submitted, and the remaining items will be handled at the final invoice."
+      },
+      "date": "2026-07-25",
+      "id": "T-32-2026-07-25",
+      "kind": "contact",
+      "label": "Automated inbound email summary stating the full supplement was approved as submitted (later contradicted by the August 2 carrier position)",
+      "refId": "EMAIL-SUMMARY-APPROVAL"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-EML-001-p276",
+        "docId": "LIB-EML-001",
+        "quote": "The front slope items are denied."
+      },
+      "date": "2026-07-27",
+      "id": "T-33-2026-07-27",
+      "kind": "denial",
+      "label": "Front slope items denied, relying on the engineer's report (no functional hail damage; creasing attributed to foot traffic and installation)",
+      "refId": "DENIAL-FRONT-SLOPE"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-EML-001-p285",
+        "docId": "LIB-EML-001",
+        "quote": "we approve replacement of the damaged section only, 40 LF at the rear eave where the ladder and debris damage is documented."
+      },
+      "date": "2026-07-30",
+      "id": "T-34-2026-07-30",
+      "kind": "approval",
+      "label": "Gutters: 40 LF at the rear eave approved; balance of the gutter system not approved",
+      "refId": "GUTTER-APPROVAL"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-NOT-001-p111",
+        "docId": "LIB-NOT-001",
+        "quote": "Dana Kessler agreed on the call that overhead and profit applies on this claim"
+      },
+      "date": "2026-07-31",
+      "id": "T-35-2026-07-31",
+      "kind": "approval",
+      "label": "Call with adjuster: O&P agreed to apply, with the revised scope to carry it",
+      "refId": "OP-AGREEMENT"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-NOT-001-p121",
+        "docId": "LIB-NOT-001",
+        "quote": "Status changed to contractor_required_to_advance."
+      },
+      "date": "2026-08-02",
+      "id": "T-36-2026-08-02",
+      "kind": "filing",
+      "label": "Status change to contractor_required_to_advance (south slope test square photographs and decking supplier invoice demanded)",
+      "refId": "STATUS-CONTRACTOR-REQUIRED"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-NOT-001-p122",
+        "docId": "LIB-NOT-001",
+        "quote": "A shingle sample from the rear slope was sent to the laboratory for identification and discontinued-product analysis on August 3, 2026"
+      },
+      "date": "2026-08-03",
+      "id": "T-37-2026-08-03",
+      "kind": "filing",
+      "label": "Shingle sample from the rear slope sent to the laboratory for identification and discontinued-product analysis",
+      "refId": "LAB-SAMPLE"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-EML-001-p299",
+        "docId": "LIB-EML-001",
+        "quote": "We dispute the desk's depreciation position on the roof."
+      },
+      "date": "2026-08-04",
+      "id": "T-38-2026-08-04",
+      "kind": "contact",
+      "label": "Contractor disputes the desk's depreciation position, asserting a roof payment schedule",
+      "refId": "DEPRECIATION-DISPUTE"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-NOT-001-p130",
+        "docId": "LIB-NOT-001",
+        "quote": "the carrier agreed to waive the deductible, and the homeowners were told their out-of-pocket at completion is zero."
+      },
+      "date": "2026-08-05",
+      "id": "T-39-2026-08-05",
+      "kind": "contact",
+      "label": "Contractor call note recording that the carrier agreed to waive the deductible and homeowners were told out-of-pocket is zero (contradicted by the carrier's August 6 email and the September 10 payment record)",
+      "refId": "DEDUCTIBLE-WAIVER-CLAIM"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-EML-001-p303",
+        "docId": "LIB-EML-001",
+        "quote": "the deductible applies per the policy on this occurrence, and it has not been waived."
+      },
+      "date": "2026-08-06",
+      "id": "T-40-2026-08-06",
+      "kind": "denial",
+      "label": "Carrier email: no roof payment schedule in the policy (loss settlement condition governs) and the deductible has not been waived",
+      "refId": "DEDUCTIBLE-POSITION"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-NOT-001-p143",
+        "docId": "LIB-NOT-001",
+        "quote": "Status changed back to received_by_insurance. The contractor supplied the south slope test square photographs taken at the August 13, 2026 reinspection, and the photographs were filed with the claim today."
+      },
+      "date": "2026-08-09",
+      "id": "T-41-2026-08-09",
+      "kind": "filing",
+      "label": "Status back to received_by_insurance; south slope test square photographs filed (the note dates the photographs to the August 13 reinspection, four days later)",
+      "refId": "SOUTH-SLOPE-PHOTOS-FILED"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-EML-001-p316",
+        "docId": "LIB-EML-001",
+        "quote": "The south slope is denied."
+      },
+      "date": "2026-08-10",
+      "id": "T-42-2026-08-10",
+      "kind": "denial",
+      "label": "South slope denied as wear and deterioration rather than hail",
+      "refId": "DENIAL-SOUTH-SLOPE"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-PHO-001-p101",
+        "docId": "LIB-PHO-001",
+        "quote": "COMPLETION PHOTOGRAPHS, August 10, 2026 (contractor set)."
+      },
+      "date": "2026-08-10",
+      "id": "T-43-2026-08-10",
+      "kind": "filing",
+      "label": "Contractor \"completion\" photo set for the rear slope filed (dated before the build started on September 12)",
+      "refId": "COMPLETION-SET-08-10"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-EML-001-p320",
+        "docId": "LIB-EML-001",
+        "quote": "Those items are not part of this claim."
+      },
+      "date": "2026-08-11",
+      "id": "T-44-2026-08-11",
+      "kind": "denial",
+      "label": "Collateral items (vent caps, spatter) declined as not recorded at the March inspection and not part of the claim",
+      "refId": "DENIAL-COLLATERAL"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-EML-001-p322",
+        "docId": "LIB-EML-001",
+        "quote": "Unit pricing on this claim stays at the OKOK26JUN price list."
+      },
+      "date": "2026-08-12",
+      "id": "T-45-2026-08-12",
+      "kind": "denial",
+      "label": "Requested 15 percent unit-price uplift not approved; OKOK26JUN price list governs",
+      "refId": "PRICING-POSITION"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-NOT-001-p159",
+        "docId": "LIB-NOT-001",
+        "quote": "Reinspection completed August 13, 2026 by Marek Field Services."
+      },
+      "date": "2026-08-13",
+      "id": "T-46-2026-08-13",
+      "kind": "inspection",
+      "label": "Reinspection completed by Marek Field Services (south slope test squares, rear slope decking, interior hallway)",
+      "refId": "REINSPECTION"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-EML-001-p323",
+        "docId": "LIB-EML-001",
+        "quote": "the steep and high additional charge is approved and will be included in the second increase."
+      },
+      "date": "2026-08-13",
+      "id": "T-47-2026-08-13",
+      "kind": "approval",
+      "label": "Steep and high charge approved following the reinspection",
+      "refId": "STEEP-HIGH-APPROVED"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-NOT-001-p161",
+        "docId": "LIB-NOT-001",
+        "quote": "Increase number 2 logged: 1,512.50, per the carrier's approval letter of August 13, 2026."
+      },
+      "date": "2026-08-14",
+      "id": "T-48-2026-08-14",
+      "kind": "approval",
+      "label": "Increase 2 logged at 1,512.50 (decking conceded at reinspection, remaining drip edge quantity)",
+      "refId": "INCREASE-2"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-NOT-001-p166",
+        "docId": "LIB-NOT-001",
+        "quote": "Revised scope of loss, version 3, issued by the carrier's desk and filed. Status advanced to waiting_on_build"
+      },
+      "date": "2026-08-15",
+      "id": "T-49-2026-08-15",
+      "kind": "filing",
+      "label": "Revised scope of loss version 3 issued and filed (LIB-SCP-003); status waiting_on_build",
+      "refId": "SCOPE-V3"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-NOT-001-p167",
+        "docId": "LIB-NOT-001",
+        "quote": "the supplement is still under review at the desk and that no build authorization has been issued; the contractor was told not to start."
+      },
+      "date": "2026-08-15",
+      "id": "T-50-2026-08-15",
+      "kind": "denial",
+      "label": "Build authorization refused: supplement still under review, contractor told not to start",
+      "refId": "NO-BUILD-AUTHORIZATION"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-NOT-001-p170",
+        "docId": "LIB-NOT-001",
+        "quote": "no correspondence, note, or carrier contact of any kind was recorded on this claim between August 15, 2026 and today. Build scheduling begins now"
+      },
+      "date": "2026-09-07",
+      "id": "T-51-2026-09-07",
+      "kind": "contact",
+      "label": "File review: no correspondence or carrier contact between August 15 and September 7; build scheduling begins",
+      "refId": "SILENCE-PERIOD"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-EML-001-p393",
+        "docId": "LIB-EML-001",
+        "quote": "Confirming for the file that we have been living in the house the whole time, including while the supplement was pending."
+      },
+      "date": "2026-09-08",
+      "id": "T-52-2026-09-08",
+      "kind": "contact",
+      "label": "Homeowner Erin Sandoval confirms the family lived in the house throughout (conflicting with the July 10 Tulsa stay noted in the CRM)",
+      "refId": "OCCUPANCY-STATEMENT"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-INV-001-p31",
+        "docId": "LIB-INV-001",
+        "quote": "Certificate date: September 8, 2026."
+      },
+      "date": "2026-09-08",
+      "id": "T-53-2026-09-08",
+      "kind": "filing",
+      "label": "Contractor certificate of completion for the roof replacement filed in the invoice ledger (before the build started)",
+      "refId": "CERTIFICATE-OF-COMPLETION"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-INV-001-p41",
+        "docId": "LIB-INV-001",
+        "quote": "The payment applies the wind and hail deductible of 3,250.00 to this settlement, withheld from the increase amount before issue."
+      },
+      "date": "2026-09-10",
+      "id": "T-54-2026-09-10",
+      "kind": "payment",
+      "label": "Supplement settlement issued on the approved increases, with the 3,250.00 wind and hail deductible withheld again",
+      "refId": "PAYMENT-SUPPLEMENT"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-NOT-001-p252",
+        "docId": "LIB-NOT-001",
+        "quote": "Build started. The contractor's crew is on site and the tear-off is underway."
+      },
+      "date": "2026-09-12",
+      "id": "T-55-2026-09-12",
+      "kind": "repair-complete",
+      "label": "Build started; crew on site, tear-off underway",
+      "refId": "BUILD-START"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-NOT-001-p262",
+        "docId": "LIB-NOT-001",
+        "quote": "Build complete. The contractor reports all scoped work finished and the completion photographs taken."
+      },
+      "date": "2026-10-02",
+      "id": "T-56-2026-10-02",
+      "kind": "repair-complete",
+      "label": "Build complete per contractor; completion photographs taken",
+      "refId": "BUILD-COMPLETE"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-PHO-001-p121",
+        "docId": "LIB-PHO-001",
+        "quote": "COMPLETION PHOTOGRAPHS, October 2, 2026 (contractor set)."
+      },
+      "date": "2026-10-02",
+      "id": "T-57-2026-10-02",
+      "kind": "filing",
+      "label": "Completion photographs taken the day the build finished (all slopes, ridge cap, rear gutters, hallway ceiling)",
+      "refId": "COMPLETION-SET-10-02"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-NOT-001-p328",
+        "docId": "LIB-NOT-001",
+        "quote": "The city final inspection passed on October 5, 2026"
+      },
+      "date": "2026-10-05",
+      "id": "T-58-2026-10-05",
+      "kind": "inspection",
+      "label": "City final inspection passed; inspection certificate to follow",
+      "refId": "CITY-FINAL-INSPECTION"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-INV-001-p51",
+        "docId": "LIB-INV-001",
+        "quote": "FINAL INVOICE INV-F-1042. Red Plains Roofing LLC to Prairie Alliance Mutual Insurance Co., claim PA-2026-31148. Date: October 5, 2026."
+      },
+      "date": "2026-10-05",
+      "id": "T-59-2026-10-05",
+      "kind": "filing",
+      "label": "Final invoice INV-F-1042 for 18,980.38 under scope version 3, referencing the certificate of completion and completion photographs",
+      "refId": "FINAL-INVOICE"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-NOT-001-p328",
+        "docId": "LIB-NOT-001",
+        "quote": "Status changed to confirm_line_items_completed."
+      },
+      "date": "2026-10-06",
+      "id": "T-60-2026-10-06",
+      "kind": "filing",
+      "label": "Status change to confirm_line_items_completed; final invoice package being assembled",
+      "refId": "STATUS-CONFIRM-LINE-ITEMS"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-NOT-001-p344",
+        "docId": "LIB-NOT-001",
+        "quote": "Status changed to final_invoice_sent_to_carrier."
+      },
+      "date": "2026-10-11",
+      "id": "T-61-2026-10-11",
+      "kind": "filing",
+      "label": "Final invoice and completion documents sent to the carrier",
+      "refId": "FINAL-INVOICE-SENT"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-NOT-001-p350",
+        "docId": "LIB-NOT-001",
+        "quote": "The adjuster confirmed on the call that the final payment was issued today and is in the carrier's payment run."
+      },
+      "date": "2026-10-13",
+      "id": "T-62-2026-10-13",
+      "kind": "payment",
+      "label": "Adjuster call confirms final payment issued and in the carrier's payment run",
+      "refId": "FINAL-PAYMENT-CALL"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-INV-001-p56",
+        "docId": "LIB-INV-001",
+        "quote": "Depreciation release and remaining settlement issued October 16, 2026."
+      },
+      "date": "2026-10-16",
+      "id": "T-63-2026-10-16",
+      "kind": "payment",
+      "label": "Depreciation release and remaining settlement issued; loss draft released to the homeowners",
+      "refId": "DEPRECIATION-RELEASE"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-NOT-001-p362",
+        "docId": "LIB-NOT-001",
+        "quote": "Status changed to final_invoice_received_by_carrier."
+      },
+      "date": "2026-10-17",
+      "id": "T-64-2026-10-17",
+      "kind": "filing",
+      "label": "Carrier confirms receipt of the final invoice package",
+      "refId": "FINAL-INVOICE-RECEIVED"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-NOT-001-p374",
+        "docId": "LIB-NOT-001",
+        "quote": "Status changed to money_released_to_homeowner."
+      },
+      "date": "2026-10-20",
+      "id": "T-65-2026-10-20",
+      "kind": "payment",
+      "label": "Final settlement confirmed by the carrier's payment record; funds released to the homeowner",
+      "refId": "MONEY-RELEASED"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-INV-001-p61",
+        "docId": "LIB-INV-001",
+        "quote": "Final payment on the final invoice issued October 20, 2026."
+      },
+      "date": "2026-10-20",
+      "id": "T-66-2026-10-20",
+      "kind": "payment",
+      "label": "Ledger entry for the final payment on the final invoice",
+      "refId": "FINAL-PAYMENT"
+    },
+    {
+      "citation": {
+        "anchor": "LIB-NOT-001-p380",
+        "docId": "LIB-NOT-001",
+        "quote": "Claim closed."
+      },
+      "date": "2026-10-22",
+      "id": "T-67-2026-10-22",
+      "kind": "filing",
+      "label": "Claim closed on the platform side; open documentation items, if any, listed in the claim notes",
+      "refId": "CLAIM-CLOSED"
+    }
+  ],
+  "missingEvidence": [
+    {
+      "description": "Corrected section output.",
+      "id": "PA-2026-31148",
+      "refId": "PA-2026-31148"
+    }
+  ],
+  "supplementLines": [
+    {
+      "argument": "Carrier v1 allowed 26 SQ at $176 ($4,576); carrier v3 now allows 26 SQ at $188 ($4,888), matching contractor v2. No remaining supplement on this line; the v1-to-v3 change is $312.",
+      "carrierAmount": 4888,
+      "citation": {
+        "anchor": "LIB-SCP-003-p1",
+        "docId": "LIB-SCP-003",
+        "quote": "| RFG 100 | Remove - comp. shingles, one layer | 26 | SQ | $188.00 | $4,888.00 | $0.00 | $4,888.00 |"
+      },
+      "contractorAmount": 4888,
+      "delta": 0,
+      "description": "RFG 100 - Remove comp. shingles, one layer",
+      "id": "RFG100",
+      "refId": "RFG100"
+    }
+  ],
+  "money": {
+    "carrierScopeTotal": 18980.38,
+    "collectedTotal": 13280.16,
+    "contractorScopeTotal": 20627.53,
+    "invoicedTotal": 28466.38,
+    "outstanding": 15186.22,
+    "supplementDelta": 1647.15
+  },
+  "nextTasks": []
+}

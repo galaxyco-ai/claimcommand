@@ -1,0 +1,77 @@
+[
+  {
+    "section": "contradictions",
+    "status": "repaired",
+    "attempts": 2,
+    "items": 16,
+    "errors": [],
+    "latencyMs": 991142,
+    "usage": {
+      "promptTokens": 590562,
+      "completionTokens": 14290,
+      "cachedTokens": 590464,
+      "reasoningTokens": 10045
+    },
+    "reasoningShare": "70.3%"
+  },
+  {
+    "section": "timeline",
+    "status": "ok",
+    "attempts": 1,
+    "items": 67,
+    "errors": [],
+    "latencyMs": 217105,
+    "usage": {
+      "promptTokens": 590529,
+      "completionTokens": 17388,
+      "cachedTokens": 0,
+      "reasoningTokens": 8068
+    },
+    "reasoningShare": "46.4%"
+  },
+  {
+    "section": "missing-evidence",
+    "status": "repaired",
+    "attempts": 2,
+    "items": 1,
+    "errors": [],
+    "latencyMs": 193940,
+    "usage": {
+      "promptTokens": 590579,
+      "completionTokens": 12231,
+      "cachedTokens": 0,
+      "reasoningTokens": 12130
+    },
+    "reasoningShare": "99.2%"
+  },
+  {
+    "section": "supplement",
+    "status": "ok",
+    "attempts": 1,
+    "items": 1,
+    "errors": [],
+    "latencyMs": 211985,
+    "usage": {
+      "promptTokens": 590542,
+      "completionTokens": 12760,
+      "cachedTokens": 0,
+      "reasoningTokens": 12545
+    },
+    "reasoningShare": "98.3%"
+  },
+  {
+    "section": "money-coverage",
+    "status": "ok",
+    "attempts": 1,
+    "items": 16,
+    "errors": [],
+    "latencyMs": 538319,
+    "usage": {
+      "promptTokens": 590581,
+      "completionTokens": 18806,
+      "cachedTokens": 590464,
+      "reasoningTokens": 15417
+    },
+    "reasoningShare": "82.0%"
+  }
+]

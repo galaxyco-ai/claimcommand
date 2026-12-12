@@ -1,0 +1,205 @@
+{
+  "claimId": "PA-2026-31148",
+  "coverageFindings": [
+    {
+      "citation": {
+        "anchor": "LIB-POL-001-p1",
+        "docId": "LIB-POL-001",
+        "quote": "Wind and hail deductible: 1 percent of Coverage A ($3,250). All other perils deductible: $1,000."
+      },
+      "confidence": "unspecified",
+      "id": "CF-01",
+      "kind": "deductible_baseline",
+      "refId": "LIB-POL-001-p1",
+      "summary": "The declarations set the wind-and-hail deductible at 1 percent of Coverage A ($3,250) for this hail loss. Carrier scope version 1 applied that $3,250 once on the first settlement."
+    },
+    {
+      "citation": {
+        "anchor": "LIB-INV-001-p41",
+        "docId": "LIB-INV-001",
+        "quote": "The payment applies the wind and hail deductible of 3,250.00 to this settlement, withheld from the increase amount before issue. The record notes the deductible as applied on this payment."
+      },
+      "confidence": "unspecified",
+      "id": "CF-02",
+      "kind": "deductible_reapplication",
+      "refId": "LIB-INV-001-p41",
+      "summary": "A later supplement payment record says the $3,250 wind/hail deductible was withheld again from the increase. Policy paragraph 3 says the deductible applies per occurrence and an earlier occurrence's deductible is not credited to a later occurrence; it does not authorize a second deduction on the same occurrence."
+    },
+    {
+      "citation": {
+        "anchor": "LIB-NOT-001-p130",
+        "docId": "LIB-NOT-001",
+        "quote": "JobNimbus sync: the contractor's call note records that, given the delays on the claim, the carrier agreed to waive the deductible, and the homeowners were told their out-of-pocket at completion is zero."
+      },
+      "confidence": "unspecified",
+      "id": "CF-03",
+      "kind": "deductible_waiver_conflict",
+      "refId": "LIB-NOT-001-p130",
+      "summary": "The file contains conflicting deductible positions: an August 5 CRM note says the carrier agreed to waive the deductible and told the homeowners their out-of-pocket would be zero; an August 6 carrier email says the deductible applies and has not been waived; and a July 8 carrier email asserted a $1,000 all-other-perils deductible for further settlement despite the declarations' wind/hail deductible."
+    },
+    {
+      "citation": {
+        "anchor": "LIB-POL-001-p7",
+        "docId": "LIB-POL-001",
+        "quote": "This policy does not cover the cost of matching the color, texture, profile, or material of undamaged property to repaired or replaced property. Where a roofing product has been discontinued, the Company will pay only for the damaged portion, and any difference in appearance between the repaired portion and the surrounding undamaged portion is not a covered loss."
+      },
+      "confidence": "unspecified",
+      "id": "CF-04",
+      "kind": "matching_exclusion",
+      "refId": "LIB-POL-001-p7",
+      "summary": "Endorsement END-03 excludes matching undamaged property and pays only the damaged portion where roofing is discontinued. The contractor asked for full-slope replacement because the shingle was discontinued, while a July 20 carrier email had said the full rear slope would be replaced to match the rest of the roof."
+    },
+    {
+      "citation": {
+        "anchor": "LIB-POL-001-p31",
+        "docId": "LIB-POL-001",
+        "quote": "This policy does not cover cosmetic damage to roof surfacing caused by wind or hail. Cosmetic damage means damage that affects appearance only and does not impair the function, service life, or water-shedding ability of the roof surfacing. Damage that fractures the shingle mat or otherwise impairs function is not cosmetic damage within the meaning of this paragraph."
+      },
+      "confidence": "unspecified",
+      "id": "CF-05",
+      "kind": "cosmetic_damage_exclusion",
+      "refId": "LIB-POL-001-p31",
+      "summary": "Paragraph 21 excludes cosmetic hail damage to roof surfacing but not damage that fractures the mat or impairs function. The carrier denied the south slope as wear/deterioration with uniform blistering and no mat fracture, saying the supplied test-square photographs confirmed the same condition."
+    },
+    {
+      "citation": {
+        "anchor": "LIB-EML-001-p276",
+        "docId": "LIB-EML-001",
+        "quote": "The front slope items are denied. Per our engineer's report, the front slope shows no functional hail damage, and the creasing noted by your crew is consistent with foot traffic and installation. The desk is relying on the engineer's findings on this slope."
+      },
+      "confidence": "unspecified",
+      "id": "CF-06",
+      "kind": "carrier_denial_front_slope",
+      "refId": "LIB-EML-001-p276",
+      "summary": "The carrier denied front-slope items on the stated basis that its engineer found no functional hail damage and attributed creasing to foot traffic and installation. The engineer's report itself is not in the pack, so the underlying finding cannot be independently checked from the file."
+    },
+    {
+      "citation": {
+        "anchor": "LIB-EML-001-p2",
+        "docId": "LIB-EML-001",
+        "quote": "The scope includes overhead and profit, and the first settlement follows under separate cover."
+      },
+      "confidence": "unspecified",
+      "id": "CF-07",
+      "kind": "overhead_and_profit",
+      "refId": "LIB-EML-001-p2",
+      "summary": "The carrier's April 9 email said the scope included O&P, but carrier scope v1 carries O&P at $0. A July 31 note records Dana Kessler agreeing that O&P applies and that the revised scope would carry it; revised scope v3 still carries O&P at $0 and says the desk position is that O&P is not owed, with the contractor disputing the omission."
+    },
+    {
+      "citation": {
+        "anchor": "LIB-EML-001-p322",
+        "docId": "LIB-EML-001",
+        "quote": "Unit pricing on this claim stays at the OKOK26JUN price list. The requested 15 percent uplift over the list is not approved; no market pricing documentation was provided with the request, and the list prices govern absent that documentation."
+      },
+      "confidence": "unspecified",
+      "id": "CF-08",
+      "kind": "pricing",
+      "refId": "LIB-EML-001-p322",
+      "summary": "The carrier kept the OKOK26JUN price list and did not approve a 15 percent uplift because no market pricing documentation was provided."
+    },
+    {
+      "citation": {
+        "anchor": "LIB-EML-001-p323",
+        "docId": "LIB-EML-001",
+        "quote": "Following the reinspection, the steep and high additional charge is approved and will be included in the second increase. The revised scope will carry it."
+      },
+      "confidence": "unspecified",
+      "id": "CF-09",
+      "kind": "steep_and_high",
+      "refId": "LIB-EML-001-p323",
+      "summary": "The carrier approved the steep-and-high additional charge on August 13 and said it would be included in the second increase and carried on the revised scope. Contractor scope v2 included an RFG 390 steep/high line at $988.00."
+    },
+    {
+      "citation": {
+        "anchor": "LIB-NOT-001-p60",
+        "docId": "LIB-NOT-001",
+        "quote": "Increase number 1 logged: 2,040.00. The carrier approved the ice and water shield, ridge cap, drip edge, and decking portions of the supplement. First increase, day 16 after intake."
+      },
+      "confidence": "unspecified",
+      "id": "CF-10",
+      "kind": "settlement_increase",
+      "refId": "LIB-NOT-001-p60",
+      "summary": "Increase 1 was logged at $2,040.00 for ice and water shield, ridge cap, drip edge, and decking portions. Increase 2 was logged at $1,512.50 for decking sheets conceded at reinspection and remaining drip edge quantity."
+    },
+    {
+      "citation": {
+        "anchor": "LIB-EML-001-p285",
+        "docId": "LIB-EML-001",
+        "quote": "On the gutters: we approve replacement of the damaged section only, 40 LF at the rear eave where the ladder and debris damage is documented. The balance of the gutter system is undamaged and is not approved."
+      },
+      "confidence": "unspecified",
+      "id": "CF-11",
+      "kind": "gutter_scope",
+      "refId": "LIB-EML-001-p285",
+      "summary": "The carrier approved only 40 LF of rear-eave gutter, taking the position that the balance was undamaged. Contractor scope v2 carried 120 LF of gutters at $552.00; revised scope v3 carries 40 LF at $184.00."
+    },
+    {
+      "citation": {
+        "anchor": "LIB-EML-001-p268",
+        "docId": "LIB-EML-001",
+        "quote": "On the supplement: three of the seven requested lines are approved as scoped (ridge cap, drip edge, and underlayment). The decking portion of the July 16 approval is withdrawn pending documentation; the balance of the request remains under review and is not approved."
+      },
+      "confidence": "unspecified",
+      "id": "CF-12",
+      "kind": "decking_scope",
+      "refId": "LIB-EML-001-p268",
+      "summary": "The carrier withdrew the July 16 decking approval pending documentation, then logged increase 2 as covering decking sheets conceded at reinspection. Contractor scope v2 had 5 decking sheets at $560.00; revised scope v3 carries 3 sheets at $336.00."
+    },
+    {
+      "citation": {
+        "anchor": "LIB-POL-001-p13",
+        "docId": "LIB-POL-001",
+        "quote": "If the insured intends to claim replacement cost benefits for any part of a loss, the insured must notify the Company of that intent within 180 days after the date of loss. Recoverable depreciation withheld on any settlement will be released only when the repairs for that part of the loss are actually completed and the completion documents (final invoice, certificate of completion, and completion photographs) have been received by the Company."
+      },
+      "confidence": "unspecified",
+      "id": "CF-13",
+      "kind": "loss_settlement_and_depreciation",
+      "refId": "LIB-POL-001-p13",
+      "summary": "The policy requires notice of replacement-cost intent within 180 days after the date of loss and releases recoverable depreciation only after completed repairs plus final invoice, certificate of completion, and completion photographs. A September 8 carrier email said depreciation would be released on the final invoice alone once the build is done and nothing further was needed from the homeowners, which is broader than the policy text."
+    },
+    {
+      "citation": {
+        "anchor": "LIB-NOT-001-p107",
+        "docId": "LIB-NOT-001",
+        "quote": "SOL update: Oklahoma's two-year suit limitation period for this claim runs from the date of loss, March 13, 2026, and the file calendar has been set from that date. The 180-day replacement-cost notice window is tracked from the same date."
+      },
+      "confidence": "unspecified",
+      "id": "CF-14",
+      "kind": "notice_and_suit_limitation",
+      "refId": "LIB-NOT-001-p107",
+      "summary": "The SOL note sets the two-year suit-limitation period and the 180-day replacement-cost notice window from March 13, 2026, but the date of loss of record throughout the file is March 3, 2026. The calendar is therefore keyed ten days after the loss date of record."
+    },
+    {
+      "citation": {
+        "anchor": "LIB-POL-001-p19",
+        "docId": "LIB-POL-001",
+        "quote": "If the dwelling is unoccupied or vacant for more than sixty (60) consecutive days, coverage for loss caused by water, including water damage to the interior of the dwelling, is suspended from the sixty-first day until the dwelling is again occupied as a residence."
+      },
+      "confidence": "unspecified",
+      "id": "CF-15",
+      "kind": "vacancy_exclusion",
+      "refId": "LIB-POL-001-p19",
+      "summary": "The policy suspends water-damage interior coverage after 60 consecutive days of vacancy or unoccupancy. A July 15 CRM note says the homeowners had been staying with family in Tulsa since July 10, while a September 8 homeowner email says they lived in the house the whole time and never moved out; the file does not resolve the occupancy conflict."
+    },
+    {
+      "citation": {
+        "anchor": "LIB-EML-001-p303",
+        "docId": "LIB-EML-001",
+        "quote": "There is no roof payment schedule in this policy and none applies to this claim. Settlement is replacement cost less depreciation actually withheld, released on completion under the Loss Settlement condition, which is the whole of the basis. Separately: the deductible applies per the policy on this occurrence, and it has not been waived."
+      },
+      "confidence": "unspecified",
+      "id": "CF-16",
+      "kind": "settlement_basis",
+      "refId": "LIB-EML-001-p303",
+      "summary": "The carrier's position that no roof payment schedule applies is consistent with the policy excerpt: settlement is replacement cost less depreciation actually withheld, released on completion under the Loss Settlement condition. The same email states the deductible applies and was not waived."
+    }
+  ],
+  "money": {
+    "carrierScopeTotal": 18980.38,
+    "collectedTotal": 13280.16,
+    "contractorScopeTotal": 20627.53,
+    "invoicedTotal": 28466.38,
+    "outstanding": 15186.22,
+    "supplementDelta": 1647.15
+  }
+}
