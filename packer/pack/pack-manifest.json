@@ -1,0 +1,67 @@
+{
+  "packFile": "pack/context-pack.txt",
+  "claimId": "MM-2026-04117",
+  "prefixTokens": 229,
+  "documents": [
+    {
+      "libraryId": "LIB-POL-001",
+      "role": "policy",
+      "chars": 373052,
+      "estimatedTokens": 93263,
+      "sha256": "6063eaaa0e38a7265d27a0be95e3d1953f7ace64398167ad51a5f080d7693985"
+    },
+    {
+      "libraryId": "LIB-CAL-001",
+      "role": "call-notes",
+      "chars": 114708,
+      "estimatedTokens": 28677,
+      "sha256": "93b86644e3e566bbe34fef8050d0577dc7f218d9dfcf46c2a0855b379ba036d1"
+    },
+    {
+      "libraryId": "LIB-INS-001",
+      "role": "inspection",
+      "chars": 111135,
+      "estimatedTokens": 27784,
+      "sha256": "173263ea0a97f50fd450776ce07d78940ba855d822c5eee0cc7802c1cd8620fe"
+    },
+    {
+      "libraryId": "LIB-SCP-001",
+      "role": "scope-v1",
+      "chars": 1556,
+      "estimatedTokens": 389,
+      "sha256": "4c96518531db07c26ac9ab3f3c9f68481cffed5c9c7eee1519f4d9f1a044e2ed"
+    },
+    {
+      "libraryId": "LIB-SCP-002",
+      "role": "scope-v2",
+      "chars": 1889,
+      "estimatedTokens": 473,
+      "sha256": "551bc23d908ca429f85d9738ed5c3854f621bb341455d913e2cd528d59b01571"
+    },
+    {
+      "libraryId": "LIB-SCP-003",
+      "role": "scope-v3",
+      "chars": 1750,
+      "estimatedTokens": 438,
+      "sha256": "436792ff713b5e2b0be14c6b6df59d5a3a6ef7ed3634bbbaeee80a0d9c7f129d"
+    },
+    {
+      "libraryId": "LIB-INV-001",
+      "role": "invoices",
+      "chars": 54514,
+      "estimatedTokens": 13629,
+      "sha256": "adb1e9cab1cb8afd3118474ed64179df13c92866d9bece17c5425ea7aad58e7c"
+    },
+    {
+      "libraryId": "LIB-EML-001",
+      "role": "email-thread",
+      "chars": 691616,
+      "estimatedTokens": 172904,
+      "sha256": "9576ee2bea6b2764678ca37144404bc417633523c22bc93ec5c32ba5cc62e16f"
+    }
+  ],
+  "totalChars": 1351134,
+  "totalEstimatedTokens": 337786,
+  "tokenEstimateMethod": "chars / 4, rounded up per document",
+  "sha256": "2b88b432d55ccde5bace765688412df81474f5958e57ae861443ca1bdfeb34bc"
+}

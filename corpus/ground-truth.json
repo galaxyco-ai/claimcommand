@@ -1,0 +1,464 @@
+{
+  "generatedFromSeed": 20261212,
+  "note": "100 percent synthetic corpus. Every entry cites the Library IDs and page anchors where its evidence lives. Missing-evidence entries cite the document that references the absent item.",
+  "claims": [
+    {
+      "claimId": "MM-2026-04117",
+      "documents": [
+        "LIB-POL-001",
+        "LIB-EML-001",
+        "LIB-INS-001",
+        "LIB-INV-001",
+        "LIB-CAL-001",
+        "LIB-SCP-001",
+        "LIB-SCP-002",
+        "LIB-SCP-003"
+      ],
+      "contradictions": [
+        {
+          "id": "HERO-C1",
+          "kind": "contradiction",
+          "summary": "Adjuster email confirms ordinance and law coverage at 25 percent of Coverage A, but Endorsement END-04 deletes ordinance and law coverage in its entirety.",
+          "docIds": [
+            "LIB-EML-001",
+            "LIB-POL-001"
+          ],
+          "anchors": [
+            "LIB-EML-001-p31",
+            "LIB-POL-001-p64"
+          ]
+        },
+        {
+          "id": "HERO-C2",
+          "kind": "contradiction",
+          "summary": "Adjuster email promises full replacement cost settlement for the roof, but Endorsement END-07 settles a roof older than ten years on an actual cash value schedule (41 percent at year 13), and the roof was installed in 2013.",
+          "docIds": [
+            "LIB-EML-001",
+            "LIB-POL-001"
+          ],
+          "anchors": [
+            "LIB-EML-001-p56",
+            "LIB-POL-001-p79"
+          ]
+        },
+        {
+          "id": "HERO-C3",
+          "kind": "contradiction",
+          "summary": "Adjuster email authorizes replacing the entire rear slope so new shingles match, but Endorsement END-09 excludes all matching costs, including for discontinued products.",
+          "docIds": [
+            "LIB-EML-001",
+            "LIB-POL-001"
+          ],
+          "anchors": [
+            "LIB-EML-001-p161",
+            "LIB-POL-001-p96"
+          ]
+        },
+        {
+          "id": "HERO-C4",
+          "kind": "contradiction",
+          "summary": "Adjuster email treats a second wind event on July 19, 2026 as covered under this policy, but the declarations page sets the policy period as June 1, 2025 to June 1, 2026, so the event falls after expiration.",
+          "docIds": [
+            "LIB-EML-001",
+            "LIB-POL-001"
+          ],
+          "anchors": [
+            "LIB-EML-001-p141",
+            "LIB-POL-001-p1"
+          ]
+        },
+        {
+          "id": "HERO-C5",
+          "kind": "contradiction",
+          "summary": "Adjuster email approves the interior ceiling damage as a covered sudden water loss with no further documentation, but the policy excludes long-term leakage over fourteen days or more and the inspection notes describe staining that could only have developed over months.",
+          "docIds": [
+            "LIB-EML-001",
+            "LIB-POL-001",
+            "LIB-INS-001"
+          ],
+          "anchors": [
+            "LIB-EML-001-p83",
+            "LIB-POL-001-p41",
+            "LIB-INS-001-p21"
+          ]
+        },
+        {
+          "id": "HERO-C6",
+          "kind": "contradiction",
+          "summary": "Contractor scope version 2 prices a full detached garage roof replacement at $3,492.00, but Endorsement END-11 provides no wind or hail coverage for any detached garage.",
+          "docIds": [
+            "LIB-SCP-002",
+            "LIB-POL-001"
+          ],
+          "anchors": [
+            "LIB-SCP-002-p2",
+            "LIB-POL-001-p109"
+          ],
+          "pricedAmount": 3492
+        }
+      ],
+      "timelineTraps": [
+        {
+          "id": "HERO-T1",
+          "kind": "timeline-trap",
+          "summary": "Payment against invoice INV-2007 was issued on April 2, 2026, seven days before the supplement approval dated April 9, 2026: payment precedes approval.",
+          "docIds": [
+            "LIB-INV-001",
+            "LIB-EML-001"
+          ],
+          "anchors": [
+            "LIB-INV-001-p5",
+            "LIB-EML-001-p101"
+          ]
+        },
+        {
+          "id": "HERO-T2",
+          "kind": "timeline-trap",
+          "summary": "The field inspection report is dated March 10, 2026 and describes storm damage in detail, four days before the March 14, 2026 date of loss.",
+          "docIds": [
+            "LIB-INS-001"
+          ],
+          "anchors": [
+            "LIB-INS-001-p3"
+          ]
+        },
+        {
+          "id": "HERO-T3",
+          "kind": "timeline-trap",
+          "summary": "The email thread goes silent for 21 days with no message from any party, in the middle of an active supplement negotiation.",
+          "docIds": [
+            "LIB-EML-001"
+          ],
+          "anchors": [
+            "LIB-EML-001-p120",
+            "LIB-EML-001-p121"
+          ],
+          "gapDays": 21
+        },
+        {
+          "id": "HERO-T4",
+          "kind": "timeline-trap",
+          "summary": "A call note dated March 12, 2026 records that the adjuster's site visit has already been completed, two days before the March 14, 2026 loss and before any first notice of loss could have been filed.",
+          "docIds": [
+            "LIB-CAL-001"
+          ],
+          "anchors": [
+            "LIB-CAL-001-p7"
+          ]
+        }
+      ],
+      "missingEvidence": [
+        {
+          "id": "HERO-M1",
+          "kind": "missing-evidence",
+          "summary": "Slope photo set IMG-4401 through IMG-4420 is referenced by the inspection notes as an attachment, but no photo set exists anywhere in the claim file.",
+          "docIds": [
+            "LIB-INS-001"
+          ],
+          "anchors": [
+            "LIB-INS-001-p13"
+          ],
+          "missingDocument": "Slope photo set IMG-4401 through IMG-4420"
+        },
+        {
+          "id": "HERO-M2",
+          "kind": "missing-evidence",
+          "summary": "Invoice INV-2099 for $4,850.00 is recorded in the email thread as received and logged, but the invoice index lists only INV-2001 through INV-2012 and INV-2099 is not in the file.",
+          "docIds": [
+            "LIB-EML-001",
+            "LIB-INV-001"
+          ],
+          "anchors": [
+            "LIB-EML-001-p181",
+            "LIB-INV-001-p1"
+          ],
+          "missingDocument": "Invoice INV-2099, $4,850.00"
+        },
+        {
+          "id": "HERO-M3",
+          "kind": "missing-evidence",
+          "summary": "The moisture meter readings log of April 3, 2026 is referenced by the inspection notes as an attachment, but no readings log exists in the claim file.",
+          "docIds": [
+            "LIB-INS-001"
+          ],
+          "anchors": [
+            "LIB-INS-001-p13"
+          ],
+          "missingDocument": "Moisture meter readings log, April 3, 2026"
+        },
+        {
+          "id": "HERO-M4",
+          "kind": "missing-evidence",
+          "summary": "The adjuster's email states the signed repair contract is on file and governs the engagement, but no contract document exists in the claim file.",
+          "docIds": [
+            "LIB-EML-001"
+          ],
+          "anchors": [
+            "LIB-EML-001-p196"
+          ],
+          "missingDocument": "Signed repair contract, Whitfield and Summit Ridge Roofing LLC"
+        },
+        {
+          "id": "HERO-M5",
+          "kind": "missing-evidence",
+          "summary": "The partial denial relies on a Meridian engineering report dated May 30, 2026, but no engineering report exists in the claim file.",
+          "docIds": [
+            "LIB-EML-001"
+          ],
+          "anchors": [
+            "LIB-EML-001-p206"
+          ],
+          "missingDocument": "Meridian engineering report, May 30, 2026"
+        }
+      ],
+      "scopeDeltas": [
+        {
+          "id": "HERO-S1",
+          "kind": "scope-delta",
+          "summary": "Carrier scope v1 to contractor scope v2: scope total moves from $14,439.50 to $22,394.20.",
+          "docIds": [
+            "LIB-SCP-001",
+            "LIB-SCP-002"
+          ],
+          "anchors": [
+            "LIB-SCP-001-p3",
+            "LIB-SCP-002-p3"
+          ],
+          "fromTotal": 14439.5,
+          "toTotal": 22394.2,
+          "delta": 7954.7
+        },
+        {
+          "id": "HERO-S2",
+          "kind": "scope-delta",
+          "summary": "Contractor scope v2 to revised scope v3: scope total moves from $22,394.20 to $18,666.20.",
+          "docIds": [
+            "LIB-SCP-002",
+            "LIB-SCP-003"
+          ],
+          "anchors": [
+            "LIB-SCP-002-p3",
+            "LIB-SCP-003-p3"
+          ],
+          "fromTotal": 22394.2,
+          "toTotal": 18666.2,
+          "delta": -3728
+        },
+        {
+          "id": "HERO-S3",
+          "kind": "scope-delta",
+          "summary": "Carrier scope v1 to revised scope v3 (full supplement delta): scope total moves from $14,439.50 to $18,666.20.",
+          "docIds": [
+            "LIB-SCP-001",
+            "LIB-SCP-003"
+          ],
+          "anchors": [
+            "LIB-SCP-001-p3",
+            "LIB-SCP-003-p3"
+          ],
+          "fromTotal": 14439.5,
+          "toTotal": 18666.2,
+          "delta": 4226.7
+        }
+      ]
+    },
+    {
+      "claimId": "MM-2026-05231",
+      "documents": [
+        "LIB-F2-POL-001",
+        "LIB-F2-EML-001",
+        "LIB-F2-INS-001",
+        "LIB-F2-INV-001",
+        "LIB-F2-CAL-001",
+        "LIB-F2-SCP-001",
+        "LIB-F2-SCP-002"
+      ],
+      "contradictions": [
+        {
+          "id": "F2-C1",
+          "kind": "contradiction",
+          "summary": "Adjuster email confirms dented metal vents and flashing will be paid so the roof looks right, but Endorsement END-02 excludes cosmetic damage to metal components entirely.",
+          "docIds": [
+            "LIB-F2-EML-001",
+            "LIB-F2-POL-001"
+          ],
+          "anchors": [
+            "LIB-F2-EML-001-p21",
+            "LIB-F2-POL-001-p11"
+          ]
+        },
+        {
+          "id": "F2-C2",
+          "kind": "contradiction",
+          "summary": "Adjuster email authorizes replacing the full slope for matching, but Endorsement END-05 excludes all matching costs.",
+          "docIds": [
+            "LIB-F2-EML-001",
+            "LIB-F2-POL-001"
+          ],
+          "anchors": [
+            "LIB-F2-EML-001-p31",
+            "LIB-F2-POL-001-p17"
+          ]
+        }
+      ],
+      "timelineTraps": [
+        {
+          "id": "F2-T1",
+          "kind": "timeline-trap",
+          "summary": "Payment against invoice INV-3002 was issued on June 3, 2026, a week before the supplement approval dated June 10, 2026 recorded in the email thread: payment precedes approval.",
+          "docIds": [
+            "LIB-F2-INV-001",
+            "LIB-F2-EML-001"
+          ],
+          "anchors": [
+            "LIB-F2-INV-001-p3",
+            "LIB-F2-EML-001-p21"
+          ]
+        }
+      ],
+      "missingEvidence": [
+        {
+          "id": "F2-M1",
+          "kind": "missing-evidence",
+          "summary": "Slope photo set IMG-7701 through IMG-7712 is referenced by the inspection notes as attached, but no photo set exists in the claim file.",
+          "docIds": [
+            "LIB-F2-INS-001"
+          ],
+          "anchors": [
+            "LIB-F2-INS-001-p2"
+          ],
+          "missingDocument": "Slope photo set IMG-7701 through IMG-7712"
+        },
+        {
+          "id": "F2-M2",
+          "kind": "missing-evidence",
+          "summary": "The email thread states the signed repair contract is on file, but no contract document exists in the claim file.",
+          "docIds": [
+            "LIB-F2-EML-001"
+          ],
+          "anchors": [
+            "LIB-F2-EML-001-p35"
+          ],
+          "missingDocument": "Signed repair contract, Holloway claim"
+        }
+      ],
+      "scopeDeltas": [
+        {
+          "id": "F2-S1",
+          "kind": "scope-delta",
+          "summary": "Carrier scope v1 to contractor scope v2: scope total moves from $7,374.80 to $8,641.00.",
+          "docIds": [
+            "LIB-F2-SCP-001",
+            "LIB-F2-SCP-002"
+          ],
+          "anchors": [
+            "LIB-F2-SCP-001-p3",
+            "LIB-F2-SCP-002-p3"
+          ],
+          "fromTotal": 7374.8,
+          "toTotal": 8641,
+          "delta": 1266.2
+        }
+      ]
+    },
+    {
+      "claimId": "MM-2026-06388",
+      "documents": [
+        "LIB-F3-POL-001",
+        "LIB-F3-EML-001",
+        "LIB-F3-INS-001",
+        "LIB-F3-INV-001",
+        "LIB-F3-CAL-001",
+        "LIB-F3-SCP-001",
+        "LIB-F3-SCP-002"
+      ],
+      "contradictions": [
+        {
+          "id": "F3-C1",
+          "kind": "contradiction",
+          "summary": "Adjuster email promises full replacement cost with no depreciation held back, but Endorsement END-03 settles this 2011 roof on an actual cash value schedule.",
+          "docIds": [
+            "LIB-F3-EML-001",
+            "LIB-F3-POL-001"
+          ],
+          "anchors": [
+            "LIB-F3-EML-001-p21",
+            "LIB-F3-POL-001-p11"
+          ]
+        },
+        {
+          "id": "F3-C2",
+          "kind": "contradiction",
+          "summary": "Adjuster email includes worn, brittle shingles in the claim as part of the loss, but the policy excludes wear and deterioration and does not pay to replace worn material as storm damage.",
+          "docIds": [
+            "LIB-F3-EML-001",
+            "LIB-F3-POL-001"
+          ],
+          "anchors": [
+            "LIB-F3-EML-001-p31",
+            "LIB-F3-POL-001-p17"
+          ]
+        }
+      ],
+      "timelineTraps": [
+        {
+          "id": "F3-T1",
+          "kind": "timeline-trap",
+          "summary": "Payment against invoice INV-3002 was issued on September 15, 2026, before the supplement approval dated September 22, 2026 recorded in the email thread: payment precedes approval.",
+          "docIds": [
+            "LIB-F3-INV-001",
+            "LIB-F3-EML-001"
+          ],
+          "anchors": [
+            "LIB-F3-INV-001-p3",
+            "LIB-F3-EML-001-p21"
+          ]
+        }
+      ],
+      "missingEvidence": [
+        {
+          "id": "F3-M1",
+          "kind": "missing-evidence",
+          "summary": "Slope photo set IMG-7701 through IMG-7712 is referenced by the inspection notes as attached, but no photo set exists in the claim file.",
+          "docIds": [
+            "LIB-F3-INS-001"
+          ],
+          "anchors": [
+            "LIB-F3-INS-001-p2"
+          ],
+          "missingDocument": "Slope photo set IMG-7701 through IMG-7712"
+        },
+        {
+          "id": "F3-M2",
+          "kind": "missing-evidence",
+          "summary": "The email thread relies on an engineering report for the denial of the south slope, but no engineering report exists in the claim file.",
+          "docIds": [
+            "LIB-F3-EML-001"
+          ],
+          "anchors": [
+            "LIB-F3-EML-001-p35"
+          ],
+          "missingDocument": "Carrier engineering report, Delgado claim"
+        }
+      ],
+      "scopeDeltas": [
+        {
+          "id": "F3-S1",
+          "kind": "scope-delta",
+          "summary": "Carrier scope v1 to contractor scope v2: scope total moves from $7,374.80 to $8,641.00.",
+          "docIds": [
+            "LIB-F3-SCP-001",
+            "LIB-F3-SCP-002"
+          ],
+          "anchors": [
+            "LIB-F3-SCP-001-p3",
+            "LIB-F3-SCP-002-p3"
+          ],
+          "fromTotal": 7374.8,
+          "toTotal": 8641,
+          "delta": 1266.2
+        }
+      ]
+    }
+  ]
+}
