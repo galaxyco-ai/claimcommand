@@ -18,6 +18,36 @@ citation verifier, a money recompute, a timeline checker, a rules-side
 contradiction pass, and a ground-truth scorer. The model proposes; scripts
 dispose.
 
+## The verdict in 30 seconds
+
+One claim file, packed whole into a single Savant request (954,344 estimated
+tokens, no chunking, no retrieval), comes back as a structured Claim Dossier
+that deterministic scripts then verify line by line. On December 12, 2026, live
+against subq-savant-1.4:
+
+- **Sectioned extraction over the full hero pack: 38 of 55 planted items found
+  (69%)**, 161 of 164 citations verified, at about $0.24 per dossier.
+- **The same file through a BM25 RAG baseline: 9 of 55 (16%).**
+- **A single broad ask over the same pack failed, repeatedly**: the model
+  spent 98-99% of its output on reasoning and returned an empty skeleton. That
+  failure, and the fix, are documented in full below, not buried.
+
+## Start here (the guided path)
+
+1. **Run it in mock mode** (no API key, no network): `npm install`, then
+   `npm run pipeline:mock`. You get a complete scored run under `runs/`.
+2. **See the evidence**: [comparison.md](comparison.md) puts the mock run, the
+   live runs, and the RAG baseline side by side under one scorer. It is
+   generated from the run reports, never hand-entered.
+3. **Replay the best live run**: `runs/2026-12-12T10-14-23-748Z-savant-live/`
+   holds every raw section response, the merged dossier, and the verified
+   dossier from the 38/55 run.
+4. **Read the run ledger**: `runs/live-ledger.jsonl` records pack hash, tokens,
+   cached share, latency, and cost for every live call.
+5. **Go deeper**: [docs/README.md](docs/README.md) routes judges to the demo
+   replay, the live reports, and the comparison evidence in three clicks.
+   Agents: start with [AGENTS.md](AGENTS.md).
+
 ## Live results (December 12, 2026, published honest, never cherry-picked)
 
 | Run | Pack | Result |
@@ -26,7 +56,7 @@ dispose.
 | LIVE hero, claim MM-2026-04117 | 954,344 est tokens (858,384 actual input tokens) | **0 of 55: the run failed.** Two attempts (487.9 s and 202.9 s) each returned a schema-valid but EMPTY dossier: every findings array empty, only the money object filled. Output was 17,203 and 17,596 tokens, of which 17,061 and 17,448 were reasoning tokens: the model spent essentially all of its output reasoning and emitted a skeleton. Full failure record in the newest `runs/` savant-live report. |
 | LIVE hero, SECTIONED EXTRACTION variant (Lane I) | same full pack in every call (858K actual input tokens x 5 calls) | **38 of 55 planted items found (69%)**: contradictions 10/22, timeline traps 11/13, missing evidence 16/18, carrier-correct 1/2. All five section calls valid on the first attempt; the merged dossier passed the full harness. 161 of 164 citations verified, 3 struck. The model's money state did NOT tie to its own supplement lines (4 discrepancies, harness-flagged); all 5 planted scope deltas recompute exactly from the source scope documents. Combined: in 4,292,540 / out 91,230 / reasoning 62,557 tokens, about $0.24 at list prices. Full record in the Lane I section below. |
 | MOCK hero (simulated strong run, labeled mock) | 954,344 est tokens | 55 of 55 found, 72 of 72 citations verified (regression reference only, not a live result). |
-| RAG baseline (BM25) | same hero file, chunked | 8 of 55 found (15%). |
+| RAG baseline (BM25) | same hero file, chunked | 9 of 55 found (16%). |
 
 The contrast is the finding: at 66K tokens Savant did the whole-file work and
 the harness verified it; at 954K tokens in a single high-effort pass it
@@ -62,6 +92,11 @@ pack at 954K has not yet produced a scorable live dossier**, and the failure
 mode is now characterized precisely enough to attack next: narrow the ask,
 shrink the pack (H2's transport failure left that experiment open), or
 split the dossier by section with per-section validation and repair.
+[Editorial note, added later the same day: the third attack worked. Lane I's
+sectioned run, documented in the next section, produced the 38/55 scorable
+dossier. The sentence above is kept as written because it was true when the
+Lane H analysis was published; the single-call broad ask still has no
+scorable dossier.]
 
 ### Lane I: sectioned extraction (December 12, 2026): the hero pack produces a scorable live dossier
 
@@ -153,6 +188,40 @@ reconstructed timeline, missing evidence, supplement argument, money state, and
 next tasks. No chunking, no embeddings, no RAG in the hero path. The RAG path
 exists only as the baseline we beat in public.
 
+```
+  CLAIM FILE (18 documents, one claim)
+  policy + endorsements | dec page | payment schedule | scopes v1-v3
+  supplement package | settlement letters | invoices | email thread
+  inspection | measurement | ITEL | brittle test | engineer | call notes
+                              |
+                    deterministic PACKER (seeded)
+              fixed order, stable prefix first, SHA-256 manifest
+                              |
+              CONTEXT PACK: 954,344 est tokens, one request
+              prompt_cache_key = pack hash (byte-identical prefix)
+                              |
+                   SUBQ SAVANT (subq-savant-1.4, pinned)
+              the ONLY reasoning model; structured output only
+                              |
+                        CLAIM DOSSIER (JSON)
+        coverage | contradictions | timeline | missing evidence
+              supplement lines | money state | next tasks
+                              |
+              DETERMINISTIC HARNESS (no model involved)
+   citation verifier (verbatim quotes, strikes failures)
+   money recompute (every dollar, in cents, from line items)
+   timeline checker (impossible orders, silent gaps)
+   ground-truth scorer (found / missed / unmatched)
+                              |
+              VERIFIED DOSSIER + SCORED RUN REPORT (runs/)
+```
+
+Live, the dossier is produced by sectioned extraction: the same full pack in
+every call, one dossier section per call, per-section validation with one
+repair retry, deterministic merge (see the Lane I section above). The
+single-call form above is the design target and the mock pipeline's shape; no
+single broad ask has produced a scorable live dossier yet.
+
 The hero tasks are chosen where retrieval structurally fails: a coverage
 contradiction lives between documents (an endorsement on one page defeats a
 representation in an email months later), timeline truth exists only across the
@@ -195,21 +264,58 @@ entries carry must-not-cite fields naming the hallucination a weak run
 would invent (an Oklahoma matching statute; a policy waiver that does
 not exist).
 
+## Honest limitations
+
+- **The single-call Whole-File Pass does not work yet at hero scale.** Five
+  broad asks over the ~858K-token pack returned empty skeletons (98-99% of
+  output spent on reasoning). What works live is sectioned extraction over the
+  same full pack, and it is labeled a variant everywhere it appears.
+- **The model's money state is not reliable.** In the best live run it did not
+  tie to the model's own supplement lines (4 discrepancies). That is why money
+  math is recomputed by script in every run; treat any model-stated dollar
+  figure as a claim to be verified, not a result.
+- **The "unmatched" count overstates hallucination.** The scorer counts every
+  assertion in a scored category that matches no planted item, including the
+  ordinary timeline events and coverage findings a real dossier should carry
+  (108 in the sectioned run, vs 4 in the curated mock dossier).
+- **The corpus is synthetic.** Contest rules bar real claim data, so every
+  result here is measured against planted ground truth in generated files.
+  Corpus v3 narrows the realism gap (it is built from the measured anatomy of
+  real production files; see `corpus/README-v3.md`), but it is still synthetic.
+- **The reduced-pack question is open.** Whether a ~460K pack changes the
+  reasoning burn is untested: one attempt died in transport, the retry was
+  rejected on a date format before scoring.
+- **The app screens are a spec, not a running UI.** `app/README.md` defines the
+  nine screens in build order; this repo currently ships the engine, the
+  harness, and the evidence, not the front end.
+
 ## Layout
 
-- `corpus/` - seeded corpus factory and `ground-truth.json`
-- `packer/` - deterministic Context Pack assembler and pack manifest
-- `savant/` - Savant client (pinned model, 64K max_tokens floor, run ledger)
+- `corpus/` - seeded corpus factory (v2 and v3), ground truth, generated claim
+  documents under `corpus/docs/`
+- `packer/` - deterministic Context Pack assembler, pack manifests, built packs
+- `savant/` - Savant client (pinned model, 64K max_tokens floor), dossier
+  schema, mock dossiers
 - `harness/` - citation verifier, money recompute, timeline checker, scorer
-- `app/` - the application screens (Command Brief, Pipeline Board, Claim Story,
-  Dossier Review, Review Queue, Project and Tasks, Library, Savant vs RAG,
-  Run Ledger)
+- `pipeline/` - shared run plumbing used by every pipeline script
+- `rag/` - the BM25 baseline (chunker, retriever, question set), kept honest
+  as the public control
+- `scripts/` - pipeline entry points (mock, live, sectioned, RAG), rescore,
+  compare, leak check, pack builders
+- `runs/` - every run's report and replay artifacts, plus `live-ledger.jsonl`;
+  this is the evidence store, append-only
+- `tests/` - the in-repo suite (`npm test`, 23 tests)
+- `app/` - screen specifications in build order (spec only, no UI code yet)
+- `docs/` - the judge's index: demo replay, live reports, comparison evidence
+- `AGENTS.md` - how an arriving agent runs everything, and the invariants
 
-## Lane A quick start
+## Quick start
 
 ```sh
 npm install
 npm run verify:lane-a   # regenerate corpus + pack twice, prove hash stability
+npm test                # 23 tests: engine, harness, scorer
+npm run typecheck       # tsc --noEmit, strict
 ```
 
 `npm run verify:lane-a` regenerates the corpus and the pack twice, checks the
