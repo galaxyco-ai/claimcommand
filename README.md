@@ -18,6 +18,23 @@ citation verifier, a money recompute, a timeline checker, a rules-side
 contradiction pass, and a ground-truth scorer. The model proposes; scripts
 dispose.
 
+## Live results (December 12, 2026, published honest, never cherry-picked)
+
+| Run | Pack | Result |
+|---|---|---|
+| LIVE pilot, fleet claim MM-2026-05231 | 66,283 est tokens | **4 of 5 planted items found**, 23 of 23 citations verified, timeline checker caught the planted payment-before-approval trap; harness flagged the model's money state as not tying to its own line items. Latency 157.6 s; in 59,912 / out 17,960 / reasoning 13,350 tokens. |
+| LIVE hero, claim MM-2026-04117 | 954,344 est tokens (858,384 actual input tokens) | **0 of 55: the run failed.** Two attempts (487.9 s and 202.9 s) each returned a schema-valid but EMPTY dossier: every findings array empty, only the money object filled. Output was 17,203 and 17,596 tokens, of which 17,061 and 17,448 were reasoning tokens: the model spent essentially all of its output reasoning and emitted a skeleton. Full failure record in the newest `runs/` savant-live report. |
+| MOCK hero (simulated strong run, labeled mock) | 954,344 est tokens | 55 of 55 found, 72 of 72 citations verified (regression reference only, not a live result). |
+| RAG baseline (BM25) | same hero file, chunked | 8 of 55 found (15%). |
+
+The contrast is the finding: at 66K tokens Savant did the whole-file work and
+the harness verified it; at 954K tokens in a single high-effort pass it
+returned a skeleton, twice. The harness caught both outcomes without fear or
+favor, which is the point of building the verifier before trusting the model.
+Cached tokens on the hero attempts: 858,368 of 858,384 input tokens served at
+the cached rate via `prompt_cache_key` (the pack hash), so each hero attempt
+cost about $0.017 at list prices.
+
 ## The Whole-File Pass
 
 One claim is a **Context Pack**: the complete claim file (policy with all
@@ -101,10 +118,12 @@ over the identical hero claim file and are graded by the same ground-truth
 scorer:
 
 ```sh
-npm test               # Lane B engine suite, in-repo (22 tests)
+npm test               # engine + harness suite, in-repo (23 tests)
 npm run pipeline:mock  # Whole-File Pass in MOCK mode -> runs/<ts>-savant-mock/
+npm run pipeline:live -- --claim hero|fleet-002  # LIVE Whole-File Pass (SUBQ_API_KEY in env)
 npm run pipeline:rag   # RAG baseline (BM25 chunks)  -> runs/<ts>-rag-baseline/
-npm run compare        # regenerate comparison.md from the two newest reports
+npm run compare        # regenerate comparison.md (mock / LIVE / RAG columns)
+npm run rescore -- --run-dir runs/<dir> --claim hero|fleet-002  # re-grade a saved dossier
 ```
 
 Each run writes `runs/<timestamp>-<kind>/report.json` and `report.md`:
@@ -113,13 +132,18 @@ struck), money recompute from line items, timeline checks, and the
 ground-truth score (found / missed / hallucinated). `comparison.md` at the
 repo root is generated from those reports, never hand-entered.
 
-The Savant pipeline currently runs in MOCK mode (no API key yet): the
-dossier is a simulated strong run built from the corpus
-(`savant/hero-mock.ts`), and the report labels it MOCK. The harness
-verification and scoring are real, and a live run swaps only the dossier
-source. The RAG baseline (`rag/`: fixed-size chunks with docId + anchor
-metadata, in-repo BM25, top-k per question) is a real run. Its structural
-failure modes are the point: it finds a contradiction only when both sides
-co-retrieve, and it cannot find missing evidence at all, because every
-missing item is referenced somewhere and a reference masquerades as
-presence.
+The Savant pipeline runs in MOCK mode by default: the dossier is a
+simulated strong run built from the corpus (`savant/hero-mock.ts`), and the
+report labels it MOCK. The harness verification and scoring are real, and a
+live run swaps only the dossier source. LIVE runs happened on December 12,
+2026 (see "Live results" above): the fleet pilot produced a full verified
+dossier; the hero pack returned an empty skeleton twice, and that failure is
+published, not buried. The scorer grades live dossiers by evidence matching
+(citation anchors overlapping the planted items' published anchors;
+contradictions need both sides evidenced), because a live model cannot know
+the ground-truth ids; mock dossiers still match by id. The RAG baseline
+(`rag/`: fixed-size chunks with docId + anchor metadata, in-repo BM25,
+top-k per question) is a real run. Its structural failure modes are the
+point: it finds a contradiction only when both sides co-retrieve, and it
+cannot find missing evidence at all, because every missing item is
+referenced somewhere and a reference masquerades as presence.

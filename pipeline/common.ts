@@ -106,10 +106,10 @@ export function scorerGroundTruth(claim: GTClaim): GroundTruth {
   return {
     claimId: claim.claimId,
     planted: [
-      ...claim.contradictions.map((e) => ({ id: e.id, kind: "contradiction" as const, description: e.summary })),
-      ...claim.timelineTraps.map((e) => ({ id: e.id, kind: "timeline-trap" as const, description: e.summary })),
-      ...claim.missingEvidence.map((e) => ({ id: e.id, kind: "missing-evidence" as const, description: e.summary })),
-      ...(claim.carrierCorrect ?? []).map((e) => ({ id: e.id, kind: "carrier-correct" as const, description: e.summary })),
+      ...claim.contradictions.map((e) => ({ id: e.id, kind: "contradiction" as const, description: e.summary, anchors: e.anchors, docIds: e.docIds })),
+      ...claim.timelineTraps.map((e) => ({ id: e.id, kind: "timeline-trap" as const, description: e.summary, anchors: e.anchors, docIds: e.docIds })),
+      ...claim.missingEvidence.map((e) => ({ id: e.id, kind: "missing-evidence" as const, description: e.summary, anchors: e.anchors, docIds: e.docIds })),
+      ...(claim.carrierCorrect ?? []).map((e) => ({ id: e.id, kind: "carrier-correct" as const, description: e.summary, anchors: e.anchors, docIds: e.docIds })),
     ],
   };
 }

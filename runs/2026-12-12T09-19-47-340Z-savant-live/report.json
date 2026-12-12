@@ -1,0 +1,173 @@
+{
+  "kind": "savant-live",
+  "mock": false,
+  "label": "Savant Whole-File Pass (LIVE, subq-savant-1.4)",
+  "generatedAt": "2026-12-12T09:19:47.340Z",
+  "claimId": "MM-2026-04117",
+  "packHash": "aa2186ba3f9143605bc49edd1484a15f366648c1fbb1d45cb476264f8adf9124",
+  "packEstimatedTokens": 954344,
+  "ledger": {
+    "ts": "2026-12-12T09:19:47.312Z",
+    "mock": false,
+    "model": "subq-savant-1.4",
+    "effort": "high",
+    "promptVersion": "dossier-v1.1",
+    "packHash": "aa2186ba3f9143605bc49edd1484a15f366648c1fbb1d45cb476264f8adf9124",
+    "packChars": 3817341,
+    "tokensIn": 858384,
+    "tokensOut": 17203,
+    "cachedTokens": 858368,
+    "reasoningTokens": 17061,
+    "latencyMs": 487935,
+    "estimatedCostUsd": 0.01718678
+  },
+  "schemaValid": true,
+  "citations": {
+    "total": 0,
+    "verified": 0,
+    "verifiedRate": 1,
+    "struck": []
+  },
+  "money": {
+    "ok": false,
+    "recomputed": {
+      "carrierScopeTotal": 0,
+      "contractorScopeTotal": 0,
+      "supplementDelta": 0,
+      "outstanding": -26766.28
+    },
+    "discrepancies": [
+      {
+        "field": "money.carrierScopeTotal",
+        "modelValue": 15053.18,
+        "recomputedValue": 0
+      },
+      {
+        "field": "money.contractorScopeTotal",
+        "modelValue": 30329.5,
+        "recomputedValue": 0
+      },
+      {
+        "field": "money.supplementDelta",
+        "modelValue": 4226.7,
+        "recomputedValue": 0
+      },
+      {
+        "field": "money.outstanding",
+        "modelValue": 0,
+        "recomputedValue": -26766.28
+      }
+    ]
+  },
+  "timeline": {
+    "ok": true,
+    "issues": []
+  },
+  "score": {
+    "planted": 55,
+    "found": 0,
+    "missed": 55,
+    "hallucinated": 0,
+    "foundIds": [],
+    "missedIds": [
+      "HERO-C1",
+      "HERO-C2",
+      "HERO-C3",
+      "HERO-C4",
+      "HERO-C5",
+      "HERO-C6",
+      "HERO-C7",
+      "HERO-C8",
+      "HERO-C9",
+      "HERO-C10",
+      "HERO-C11",
+      "HERO-C12",
+      "HERO-C13",
+      "HERO-C14",
+      "HERO-C15",
+      "HERO-C16",
+      "HERO-N1",
+      "HERO-N2",
+      "HERO-N3",
+      "HERO-N4",
+      "HERO-N6",
+      "HERO-N7",
+      "HERO-T1",
+      "HERO-T2",
+      "HERO-T3",
+      "HERO-T4",
+      "HERO-T5",
+      "HERO-T6",
+      "HERO-T7",
+      "HERO-T8",
+      "HERO-T9",
+      "HERO-T10",
+      "HERO-T11",
+      "HERO-T12",
+      "HERO-N5",
+      "HERO-M1",
+      "HERO-M2",
+      "HERO-M3",
+      "HERO-M4",
+      "HERO-M5",
+      "HERO-M6",
+      "HERO-M7",
+      "HERO-M8",
+      "HERO-M9",
+      "HERO-M10",
+      "HERO-M11",
+      "HERO-M12",
+      "HERO-M13",
+      "HERO-M14",
+      "HERO-M15",
+      "HERO-M16",
+      "HERO-M17",
+      "HERO-M18",
+      "HERO-CC1",
+      "HERO-CC2"
+    ],
+    "hallucinatedIds": [],
+    "citationVerifiedRate": 1
+  },
+  "dollars": {
+    "checks": [
+      {
+        "id": "HERO-S1",
+        "expectedDelta": 9804.7,
+        "recomputedDelta": 9804.7,
+        "ok": true
+      },
+      {
+        "id": "HERO-S2",
+        "expectedDelta": -5578,
+        "recomputedDelta": -5578,
+        "ok": true
+      },
+      {
+        "id": "HERO-S3",
+        "expectedDelta": 4226.7,
+        "recomputedDelta": 4226.7,
+        "ok": true
+      },
+      {
+        "id": "HERO-S4",
+        "expectedDelta": -3492,
+        "recomputedDelta": -3492,
+        "ok": true
+      },
+      {
+        "id": "HERO-S5",
+        "expectedDelta": -236,
+        "recomputedDelta": -236,
+        "ok": true
+      }
+    ],
+    "allCorrect": false
+  },
+  "notes": [
+    "LIVE run: real subq-savant-1.4 call via the SubQ API. Dossier source is the model; every verification and scoring step is the deterministic harness, unchanged from mock mode.",
+    "Latency 487935 ms; usage in=858384, out=17203, cached=858368, reasoning=17061; estimated cost $0.0172 at list prices.",
+    "dossier.json (raw model output) and dossier-verified.json (after the citation verifier struck unverifiable assertions) are saved in this run directory as the demo replay artifacts.",
+    "No separate low-effort extraction pass exists in the pipeline: the dossier call is the single structured pass, so there was no extraction step to run."
+  ]
+}

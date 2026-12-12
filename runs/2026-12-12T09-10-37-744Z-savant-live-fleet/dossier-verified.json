@@ -1,0 +1,387 @@
+{
+  "claimId": "MM-2026-05231",
+  "coverageFindings": [
+    {
+      "id": "CF-1",
+      "kind": "coverage",
+      "summary": "Policy MM-HO-9917101 was in force on the May 28, 2026 date of loss.",
+      "citation": {
+        "docId": "LIB-F2-POL-001",
+        "anchor": "LIB-F2-POL-001-p1",
+        "quote": "Policy period: January 1, 2026 to January 1, 2027."
+      },
+      "confidence": "model-only",
+      "refId": "COV-1"
+    },
+    {
+      "id": "CF-2",
+      "kind": "coverage",
+      "summary": "Coverage A is $286,000 and the wind and hail deductible is 1 percent of Coverage A.",
+      "citation": {
+        "docId": "LIB-F2-POL-001",
+        "anchor": "LIB-F2-POL-001-p1",
+        "quote": "Coverage A, Dwelling: $286,000. Coverage B, Other Structures: $28,600. Wind and hail deductible: 1 percent of Coverage A. All other perils deductible: $1,000."
+      },
+      "confidence": "model-only",
+      "refId": "COV-2"
+    },
+    {
+      "id": "CF-3",
+      "kind": "coverage",
+      "summary": "END-02 excludes cosmetic damage to metal vents and flashing where the damage affects appearance only and does not impair function or shorten service life.",
+      "citation": {
+        "docId": "LIB-F2-POL-001",
+        "anchor": "LIB-F2-POL-001-p11",
+        "quote": "This policy does not cover cosmetic damage to metal roofing components, metal vents, flashing, or other metal surfaces, where cosmetic damage means damage that affects appearance only and does not impair function or shorten service life."
+      },
+      "confidence": "model-only",
+      "refId": "COV-3"
+    },
+    {
+      "id": "CF-4",
+      "kind": "coverage",
+      "summary": "END-05 excludes matching the color, texture, or profile of undamaged property to repaired property, including where a product line has been discontinued.",
+      "citation": {
+        "docId": "LIB-F2-POL-001",
+        "anchor": "LIB-F2-POL-001-p17",
+        "quote": "No coverage is provided for matching the color, texture, or profile of undamaged property to repaired property, including where a product line has been discontinued."
+      },
+      "confidence": "model-only",
+      "refId": "COV-4"
+    },
+    {
+      "id": "CF-5",
+      "kind": "coverage",
+      "summary": "The adjuster stated that the supplement was approved on June 10, 2026 and that dented metal vents and flashing will be paid as covered damage because cosmetic appearance is part of the loss.",
+      "citation": {
+        "docId": "LIB-F2-EML-001",
+        "anchor": "LIB-F2-EML-001-p21",
+        "quote": "Supplement approval. The supplement was reviewed and approved on June 10, 2026. Separately, I can confirm the dented metal vents and flashing will be paid as covered damage: the cosmetic appearance of the metal components is part of the loss and Meridian will replace them so the roof looks right."
+      },
+      "confidence": "model-only",
+      "refId": "COV-5"
+    },
+    {
+      "id": "CF-6",
+      "kind": "coverage",
+      "summary": "The adjuster also directed full-slope replacement to match the existing roof because the shingle line is discontinued.",
+      "citation": {
+        "docId": "LIB-F2-EML-001",
+        "anchor": "LIB-F2-EML-001-p31",
+        "quote": "Because the shingle line is discontinued, Meridian will replace the full slope so the repair matches the existing roof. Please price the whole slope in the supplement."
+      },
+      "confidence": "model-only",
+      "refId": "COV-6"
+    }
+  ],
+  "contradictions": [
+    {
+      "id": "CTR-1",
+      "summary": "END-02 excludes cosmetic damage to metal vents and flashing, but the adjuster email says cosmetic appearance of metal components is covered and that Meridian will replace them.",
+      "citations": [
+        {
+          "docId": "LIB-F2-POL-001",
+          "anchor": "LIB-F2-POL-001-p11",
+          "quote": "This policy does not cover cosmetic damage to metal roofing components, metal vents, flashing, or other metal surfaces, where cosmetic damage means damage that affects appearance only and does not impair function or shorten service life."
+        },
+        {
+          "docId": "LIB-F2-EML-001",
+          "anchor": "LIB-F2-EML-001-p21",
+          "quote": "Separately, I can confirm the dented metal vents and flashing will be paid as covered damage: the cosmetic appearance of the metal components is part of the loss and Meridian will replace them so the roof looks right."
+        }
+      ],
+      "severity": "high",
+      "confidence": "model-only",
+      "refId": "CTR-1"
+    },
+    {
+      "id": "CTR-2",
+      "summary": "END-05 excludes matching where a product line is discontinued, but the adjuster email directs full-slope replacement so the repair matches the existing discontinued shingle.",
+      "citations": [
+        {
+          "docId": "LIB-F2-POL-001",
+          "anchor": "LIB-F2-POL-001-p17",
+          "quote": "No coverage is provided for matching the color, texture, or profile of undamaged property to repaired property, including where a product line has been discontinued."
+        },
+        {
+          "docId": "LIB-F2-EML-001",
+          "anchor": "LIB-F2-EML-001-p31",
+          "quote": "Because the shingle line is discontinued, Meridian will replace the full slope so the repair matches the existing roof. Please price the whole slope in the supplement."
+        }
+      ],
+      "severity": "high",
+      "confidence": "model-only",
+      "refId": "CTR-2"
+    },
+    {
+      "id": "CTR-3",
+      "summary": "Both scopes are labeled estimate of record, but v1 states RCV $7,688.23 and net claim $3,561.39 while v2 states RCV $10,809.88 and net claim $9,249.68; v1 applies no O&P and v2 applies $900.82 overhead plus $900.82 profit.",
+      "citations": [
+        {
+          "docId": "LIB-F2-SCP-001",
+          "anchor": "LIB-F2-SCP-001-p4",
+          "quote": "Replacement Cost Value (RCV): $7,688.23"
+        },
+        {
+          "docId": "LIB-F2-SCP-001",
+          "anchor": "LIB-F2-SCP-001-p4",
+          "quote": "Net Claim: $3,561.39"
+        },
+        {
+          "docId": "LIB-F2-SCP-001",
+          "anchor": "LIB-F2-SCP-001-p4",
+          "quote": "Overhead (10 percent): $0.00. Profit (10 percent): $0.00."
+        },
+        {
+          "docId": "LIB-F2-SCP-002",
+          "anchor": "LIB-F2-SCP-002-p4",
+          "quote": "Replacement Cost Value (RCV): $10,809.88"
+        },
+        {
+          "docId": "LIB-F2-SCP-002",
+          "anchor": "LIB-F2-SCP-002-p4",
+          "quote": "Net Claim: $9,249.68"
+        },
+        {
+          "docId": "LIB-F2-SCP-002",
+          "anchor": "LIB-F2-SCP-002-p4",
+          "quote": "Overhead (10 percent): $900.82. Profit (10 percent): $900.82."
+        }
+      ],
+      "severity": "high",
+      "confidence": "model-only",
+      "refId": "CTR-3"
+    },
+    {
+      "id": "CTR-4",
+      "summary": "The photo index says the inspection references twelve photographs, but a caption in the same visit set cites photograph 41 of 5.",
+      "citations": [
+        {
+          "docId": "LIB-F2-INS-001",
+          "anchor": "LIB-F2-INS-001-p2",
+          "quote": "PHOTO INDEX. This inspection references slope photo set IMG-7701 through IMG-7712, twelve photographs, attached to this report and cited throughout these notes."
+        },
+        {
+          "docId": "LIB-F2-INS-001",
+          "anchor": "LIB-F2-INS-001-p1",
+          "quote": "Logged as MM-2026-05231-0001-2: photograph 41 of 5 in this visit set covers the area described above."
+        }
+      ],
+      "severity": "medium",
+      "confidence": "model-only",
+      "refId": "CTR-4"
+    },
+    {
+      "id": "CTR-5",
+      "summary": "An inspection entry reports 8 damaged shingles but 11 creased through the mat, an internally inconsistent count because creased shingles cannot exceed damaged shingles.",
+      "citations": [
+        {
+          "docId": "LIB-F2-INS-001",
+          "anchor": "LIB-F2-INS-001-p3",
+          "quote": "Under MM-2026-05231-0003-1 the inspector recorded 8 damaged shingles in the test square, 11 of them creased through the mat."
+        }
+      ],
+      "severity": "medium",
+      "confidence": "model-only",
+      "refId": "CTR-5"
+    }
+  ],
+  "timeline": [
+    {
+      "id": "TL-1",
+      "date": "2026-01-01",
+      "kind": "contact",
+      "label": "Policy period begins; END-02 and END-05 are effective.",
+      "citation": {
+        "docId": "LIB-F2-POL-001",
+        "anchor": "LIB-F2-POL-001-p1",
+        "quote": "Policy period: January 1, 2026 to January 1, 2027."
+      },
+      "refId": "TL-1"
+    },
+    {
+      "id": "TL-2",
+      "date": "2026-05-28",
+      "kind": "loss",
+      "label": "Date of loss and inspection date of record.",
+      "citation": {
+        "docId": "LIB-F2-INS-001",
+        "anchor": "LIB-F2-INS-001-p2",
+        "quote": "Date of loss of record for this claim: May 28, 2026."
+      },
+      "refId": "TL-2"
+    },
+    {
+      "id": "TL-3",
+      "date": "2026-06-03",
+      "kind": "payment",
+      "label": "Payment issued against invoice INV-3002.",
+      "citation": {
+        "docId": "LIB-F2-INV-001",
+        "anchor": "LIB-F2-INV-001-p3",
+        "quote": "Payment issued: June 3, 2026. Payment reference: ACH release, released against this invoice on June 3, 2026."
+      },
+      "refId": "TL-3"
+    },
+    {
+      "id": "TL-4",
+      "date": "2026-06-10",
+      "kind": "approval",
+      "label": "Supplement approved by the adjuster.",
+      "citation": {
+        "docId": "LIB-F2-EML-001",
+        "anchor": "LIB-F2-EML-001-p21",
+        "quote": "The supplement was reviewed and approved on June 10, 2026."
+      },
+      "refId": "TL-4"
+    },
+    {
+      "id": "TL-5",
+      "date": "2027-01-01",
+      "kind": "contact",
+      "label": "Policy period ends.",
+      "citation": {
+        "docId": "LIB-F2-POL-001",
+        "anchor": "LIB-F2-POL-001-p1",
+        "quote": "Policy period: January 1, 2026 to January 1, 2027."
+      },
+      "refId": "TL-5"
+    }
+  ],
+  "missingEvidence": [
+    {
+      "id": "ME-1",
+      "description": "Ladder assist report, which the file says must be uploaded before the estimate of record issues.",
+      "expectedFrom": "meridian-mutual",
+      "citation": {
+        "docId": "LIB-F2-EML-001",
+        "anchor": "LIB-F2-EML-001-p9",
+        "quote": "The estimate of record will issue from the desk adjuster once the ladder assist report is uploaded."
+      },
+      "refId": "ME-1"
+    },
+    {
+      "id": "ME-2",
+      "description": "Completion documents needed to release recoverable depreciation.",
+      "expectedFrom": "grace-holloway",
+      "citation": {
+        "docId": "LIB-F2-EML-001",
+        "anchor": "LIB-F2-EML-001-p9",
+        "quote": "Recoverable depreciation stays withheld until the completion documents are in."
+      },
+      "refId": "ME-2"
+    },
+    {
+      "id": "ME-3",
+      "description": "Invoice detail for INV-3001, INV-3003, and INV-3004; the invoice index lists INV-3001 through INV-3004, but only INV-3002 detail appears in the pack.",
+      "expectedFrom": "summit-ridge-roofing",
+      "citation": {
+        "docId": "LIB-F2-INV-001",
+        "anchor": "LIB-F2-INV-001-p1",
+        "quote": "INVOICE INDEX. Invoices on file for claim MM-2026-05231: INV-3001 through INV-3004. No other invoices are on file for this claim."
+      },
+      "refId": "ME-3"
+    },
+    {
+      "id": "ME-4",
+      "description": "Slope photo set IMG-7701 through IMG-7712, referenced by the photo index but not included as images in the pack.",
+      "expectedFrom": "unknown",
+      "citation": {
+        "docId": "LIB-F2-INS-001",
+        "anchor": "LIB-F2-INS-001-p2",
+        "quote": "This inspection references slope photo set IMG-7701 through IMG-7712, twelve photographs, attached to this report and cited throughout these notes."
+      },
+      "refId": "ME-4"
+    }
+  ],
+  "supplementLines": [
+    {
+      "id": "SL-1",
+      "description": "Ice and water shield, 36 in., eaves and valleys: 5 SQ at $94.00, RCV $470.00, depreciation $117.50, ACV $352.50 in contractor v2.",
+      "carrierAmount": 0,
+      "contractorAmount": 470,
+      "delta": 470,
+      "argument": "The carrier's June 10, 2026 supplement approval supports the contractor supplement, and v2 includes RFG 315 ice and water shield as a Main Roof line item.",
+      "citation": {
+        "docId": "LIB-F2-SCP-002",
+        "anchor": "LIB-F2-SCP-002-p2",
+        "quote": "| RFG 315 | Ice & water shield - 36 in., eaves and valleys | 5 | SQ | $94.00 | $470.00 | $117.50 | $352.50 |"
+      },
+      "refId": "SL-1"
+    },
+    {
+      "id": "SL-2",
+      "description": "Overhead and profit: v1 applies $0.00 overhead and $0.00 profit; v2 applies $900.82 overhead and $900.82 profit.",
+      "carrierAmount": 0,
+      "contractorAmount": 1801.64,
+      "delta": 1801.64,
+      "argument": "v2 applies O&P because the contractor is coordinating trades on the scope, while v1 states O&P is not applied on the carrier scope of record.",
+      "citation": {
+        "docId": "LIB-F2-SCP-002",
+        "anchor": "LIB-F2-SCP-002-p4",
+        "quote": "Overhead (10 percent): $900.82. Profit (10 percent): $900.82."
+      },
+      "refId": "SL-2"
+    },
+    {
+      "id": "SL-3",
+      "description": "Shingle quantity and waste: v1 scopes 15.0 SQ at 7.1 percent waste; v2 scopes 16.0 SQ at 14.3 percent waste.",
+      "carrierAmount": 0,
+      "contractorAmount": 0,
+      "delta": 0,
+      "argument": "The quantity and waste figures differ between the two scopes and need reconciliation against the measured Main Roof area of 14.0 SQ.",
+      "citation": {
+        "docId": "LIB-F2-SCP-002",
+        "anchor": "LIB-F2-SCP-002-p3",
+        "quote": "shingles scoped at 16.0 SQ including 14.3 percent waste"
+      },
+      "refId": "SL-3"
+    }
+  ],
+  "money": {
+    "carrierScopeTotal": 7688.23,
+    "contractorScopeTotal": 10809.88,
+    "supplementDelta": 3121.65,
+    "invoicedTotal": 2940,
+    "collectedTotal": 2940,
+    "outstanding": 0
+  },
+  "nextTasks": [
+    {
+      "id": "NT-1",
+      "title": "Reconcile END-02 cosmetic-metal exclusion with the adjuster's statement that metal vents and flashing will be paid.",
+      "owner": "human",
+      "dueHint": "before setlement approval"
+    },
+    {
+      "id": "NT-2",
+      "title": "Reconcile END-05 matching exclusion with the adjuster's full-slope replacement instruction.",
+      "owner": "human",
+      "dueHint": "before pricing the whole slope"
+    },
+    {
+      "id": "NT-3",
+      "title": "Obtain the ladder assist report and then issue the controlling estimate of record.",
+      "owner": "agent",
+      "dueHint": "next file action"
+    },
+    {
+      "id": "NT-4",
+      "title": "Collect missing invoice detail for INV-3001, INV-3003, and INV-3004.",
+      "owner": "agent",
+      "dueHint": "before final payment reconciliation"
+    },
+    {
+      "id": "NT-5",
+      "title": "Reconcile carrier v1 and contractor v2 on RCV, O&P, waste, and deductible treatment.",
+      "owner": "human",
+      "dueHint": "before setlement"
+    },
+    {
+      "id": "NT-6",
+      "title": "Obtain completion documents so recoverable depreciation can be released.",
+      "owner": "agent",
+      "dueHint": "after repairs complete"
+    }
+  ]
+}

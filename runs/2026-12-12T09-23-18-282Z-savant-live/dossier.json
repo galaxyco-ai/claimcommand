@@ -1,0 +1,17 @@
+{
+  "claimId": "MM-2026-04117",
+  "contradictions": [],
+  "coverageFindings": [],
+  "missingEvidence": [],
+  "money": {
+    "carrierScopeTotal": 15053.18,
+    "collectedTotal": 0,
+    "contractorScopeTotal": 30329.5,
+    "invoicedTotal": 15595,
+    "outstanding": 15595,
+    "supplementDelta": 2446.7
+  },
+  "nextTasks": [],
+  "supplementLines": [],
+  "timeline": []
+}

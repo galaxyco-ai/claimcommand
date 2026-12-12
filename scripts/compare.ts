@@ -15,10 +15,12 @@ function row(label: string, pick: (r: RunReport) => string, reports: RunReport[]
 
 export function buildComparison(): string | null {
   const byKind = latestReports();
-  const savant = byKind.get("savant-mock") ?? byKind.get("savant-live");
+  const mock = byKind.get("savant-mock");
+  const live = byKind.get("savant-live");
   const rag = byKind.get("rag-baseline");
+  const savant = live ?? mock;
   if (!savant || !rag) return null;
-  const reports = [savant, rag];
+  const reports = [mock, live, rag].filter((r): r is RunReport => !!r);
   const pct = (r: RunReport) =>
     r.score.planted === 0 ? "n/a" : `${r.score.found}/${r.score.planted} (${Math.round((100 * r.score.found) / r.score.planted)}%)`;
   const lines: string[] = [];
@@ -28,8 +30,8 @@ export function buildComparison(): string | null {
     `Both pipelines answer the same dossier question set over the identical synthetic hero claim file and are graded by the same ground-truth scorer (harness/scorer.ts) against the same planted ground truth. Generated from the run reports under runs/; no hand-entered numbers.`,
   );
   lines.push("");
-  lines.push(`| Metric | ${savant.label} | ${rag.label} |`);
-  lines.push(`|---|---|---|`);
+  lines.push(`| Metric | ${reports.map((r) => r.label).join(" | ")} |`);
+  lines.push(`|---|${reports.map(() => "---").join("|")}|`);
   lines.push(row("Planted items found", pct, reports));
   lines.push(row("Missed", (r) => String(r.score.missed), reports));
   lines.push(row("Hallucinated (unmatched)", (r) => String(r.score.hallucinated), reports));
@@ -46,7 +48,9 @@ export function buildComparison(): string | null {
   lines.push(row("Timeline issues flagged", (r) => String(r.timeline.issues.length), reports));
   lines.push("");
   lines.push(
-    `Savant result is ${savant.mock ? "MOCK (simulated strong run; live numbers pending an API key)" : "live"}. RAG result is a real run of the in-repo BM25 baseline. The comparison machinery, not the mock score, is the deliverable at this stage.`,
+    live
+      ? `The LIVE column is a real subq-savant-1.4 Whole-File Pass over the hero pack (see the newest runs/ savant-live report for latency, usage, and cost). The MOCK column is the simulated strong run, kept for regression comparison and labeled mock everywhere it appears. RAG is a real run of the in-repo BM25 baseline.`
+      : `Savant result is MOCK (simulated strong run; live numbers pending). RAG result is a real run of the in-repo BM25 baseline.`,
   );
   lines.push("");
   return lines.join("\n");

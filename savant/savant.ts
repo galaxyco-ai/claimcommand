@@ -57,6 +57,7 @@ export interface Usage {
   promptTokens: number;
   completionTokens: number;
   cachedTokens: number; // 0 when the API does not report it
+  reasoningTokens?: number; // absent when the API does not report it
 }
 
 export function estimateCostUsd(u: Usage): number {
@@ -83,6 +84,7 @@ export interface LedgerEntry {
   tokensIn: number;
   tokensOut: number;
   cachedTokens: number;
+  reasoningTokens: number;
   latencyMs: number;
   estimatedCostUsd: number;
 }
@@ -121,7 +123,8 @@ const DEFAULT_SYSTEM_PROMPT =
   "insurance claim file as a single context pack. Return ONLY a JSON object " +
   "matching the Claim Dossier schema. Every assertion must carry a citation " +
   "with the docId, anchor, and a verbatim quote from the pack. Do not do " +
-  "arithmetic you cannot verify; list line items and let the harness compute.";
+  "arithmetic you cannot verify; list line items and let the harness compute. " +
+  "Every timeline date must be an ISO date in YYYY-MM-DD form.";
 
 function defaultSleep(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
@@ -215,6 +218,7 @@ export class SavantClient {
         promptTokens: Math.ceil(packText.length / 4),
         completionTokens: 4096,
         cachedTokens: 0,
+        reasoningTokens: 0,
       };
     } else {
       const data = await this.postWithRetry(body);
@@ -234,6 +238,7 @@ export class SavantClient {
       tokensIn: usage.promptTokens,
       tokensOut: usage.completionTokens,
       cachedTokens: usage.cachedTokens,
+      reasoningTokens: usage.reasoningTokens ?? 0,
       latencyMs,
       estimatedCostUsd: estimateCostUsd(usage),
     };
@@ -298,10 +303,27 @@ function parseUsage(data: unknown): Usage {
       : typeof u.cached_tokens === "number"
         ? (u.cached_tokens as number)
         : 0;
+  const outDetails = (u.completion_tokens_details ?? u.output_tokens_details ?? {}) as Record<
+    string,
+    unknown
+  >;
+  const reasoning =
+    typeof outDetails.reasoning_tokens === "number" ? outDetails.reasoning_tokens : 0;
   return {
-    promptTokens: typeof u.prompt_tokens === "number" ? u.prompt_tokens : 0,
-    completionTokens: typeof u.completion_tokens === "number" ? u.completion_tokens : 0,
+    promptTokens:
+      typeof u.prompt_tokens === "number"
+        ? u.prompt_tokens
+        : typeof u.input_tokens === "number"
+          ? (u.input_tokens as number)
+          : 0,
+    completionTokens:
+      typeof u.completion_tokens === "number"
+        ? u.completion_tokens
+        : typeof u.output_tokens === "number"
+          ? (u.output_tokens as number)
+          : 0,
     cachedTokens: cached,
+    reasoningTokens: reasoning,
   };
 }
 

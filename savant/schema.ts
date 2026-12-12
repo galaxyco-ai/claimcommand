@@ -240,6 +240,26 @@ export const DOSSIER_SCHEMA_NAME = "claim_dossier";
  * citation object on a field whose citation is optional is removed.
  * Mutates and returns its argument.
  */
+const MONTH_NUM: Record<string, string> = {
+  january: "01", february: "02", march: "03", april: "04", may: "05",
+  june: "06", july: "07", august: "08", september: "09", october: "10",
+  november: "11", december: "12",
+};
+
+export function normalizeDate(s: string): string {
+  const t = s.trim();
+  if (/^\d{4}-\d{2}-\d{2}$/.test(t)) return t;
+  const long = t.match(/^([A-Z][a-z]+) (\d{1,2}), (\d{4})$/);
+  if (long && MONTH_NUM[long[1].toLowerCase()]) {
+    return `${long[3]}-${MONTH_NUM[long[1].toLowerCase()]}-${long[2].padStart(2, "0")}`;
+  }
+  const slash = t.match(/^(\d{4})\/(\d{1,2})\/(\d{1,2})$/);
+  if (slash) return `${slash[1]}-${slash[2].padStart(2, "0")}-${slash[3].padStart(2, "0")}`;
+  const us = t.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  if (us) return `${us[3]}-${us[1].padStart(2, "0")}-${us[2].padStart(2, "0")}`;
+  return t;
+}
+
 export function normalizeWireDossier(x: unknown): unknown {
   if (!isRecord(x)) return x;
   const stripCommon = (it: Record<string, unknown>): void => {
@@ -263,6 +283,10 @@ export function normalizeWireDossier(x: unknown): unknown {
   each("timeline", (it) => {
     stripCommon(it);
     stripOptionalCitation(it);
+    // Live runs return human date formats ("April 2, 2026") despite the
+    // schema comment. Normalize deterministically to ISO where the format
+    // is unambiguous; anything else is left for the validator to reject.
+    if (typeof it.date === "string") it.date = normalizeDate(it.date);
   });
   each("missingEvidence", (it) => {
     stripCommon(it);

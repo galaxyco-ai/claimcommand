@@ -504,6 +504,61 @@ test("scorer: found, missed, hallucinated, and citation rate", () => {
   assert.equal(r.citationVerifiedRate, 1);
 });
 
+test("scorer: evidence matching credits a live-style dossier by citation anchors", () => {
+  const gt: GroundTruth = {
+    claimId: "TEST-3",
+    planted: [
+      {
+        id: "GT-C9",
+        kind: "contradiction",
+        anchors: ["DOC-A-p1", "DOC-B-p2"],
+        docIds: ["DOC-A", "DOC-B"],
+      },
+      { id: "GT-M9", kind: "missing-evidence", anchors: ["DOC-A-p7"], docIds: ["DOC-A"] },
+    ],
+  };
+  // Live-style dossier: model-invented ids, no refIds, but citations land
+  // exactly on the planted evidence anchors.
+  const d = baseDossier({
+    contradictions: [
+      {
+        id: "CTR-1",
+        summary: "Found by evidence on both sides.",
+        citations: [
+          { docId: "DOC-A", anchor: "DOC-A-p1", quote: "The deductible is $1,000." },
+          { docId: "DOC-B", anchor: "DOC-B-p2", quote: "The deductible is $1,000." },
+        ],
+        severity: "high",
+      },
+    ],
+    missingEvidence: [
+      {
+        id: "ME-1",
+        description: "Found by evidence anchor.",
+        citation: { docId: "DOC-A", anchor: "DOC-A-p7", quote: "The deductible is $1,000." },
+      },
+    ],
+  });
+  const r = scoreDossier(d, gt, DOCS);
+  assert.deepEqual(r.found.sort(), ["GT-C9", "GT-M9"]);
+  assert.deepEqual(r.missed, []);
+  assert.deepEqual(r.hallucinated, []);
+
+  // One-sided evidence on a contradiction is NOT a match.
+  const oneSided = baseDossier({
+    contradictions: [
+      {
+        id: "CTR-2",
+        summary: "Only one side evidenced.",
+        citations: [{ docId: "DOC-A", anchor: "DOC-A-p1", quote: "The deductible is $1,000." }],
+        severity: "low",
+      },
+    ],
+  });
+  const r2 = scoreDossier(oneSided, gt, DOCS);
+  assert.ok(r2.missed.includes("GT-C9"));
+});
+
 test("scorer: carrier-correct is found by affirming, penalized when disputed", () => {
   const gt: GroundTruth = {
     claimId: "TEST-2",

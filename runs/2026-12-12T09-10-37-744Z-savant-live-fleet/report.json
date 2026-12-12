@@ -1,0 +1,146 @@
+{
+  "kind": "savant-live-fleet",
+  "mock": false,
+  "label": "Savant Whole-File Pass (LIVE pilot, fleet claim MM-2026-05231)",
+  "generatedAt": "2026-12-12T09:10:37.744Z",
+  "claimId": "MM-2026-05231",
+  "packHash": "8b6e718cf0458f80f6482fcbf7acced206d989573f6ff5e399eae06589dcb45a",
+  "packEstimatedTokens": 66283,
+  "ledger": {
+    "ts": "2026-12-12T09:10:37.725Z",
+    "mock": false,
+    "model": "subq-savant-1.4",
+    "effort": "high",
+    "promptVersion": "dossier-v1.1",
+    "packHash": "8b6e718cf0458f80f6482fcbf7acced206d989573f6ff5e399eae06589dcb45a",
+    "packChars": 265129,
+    "tokensIn": 59912,
+    "tokensOut": 17960,
+    "cachedTokens": 0,
+    "reasoningTokens": 13350,
+    "latencyMs": 157613,
+    "estimatedCostUsd": 0.0149712
+  },
+  "schemaValid": true,
+  "citations": {
+    "total": 23,
+    "verified": 23,
+    "verifiedRate": 1,
+    "struck": []
+  },
+  "money": {
+    "ok": false,
+    "recomputed": {
+      "carrierScopeTotal": 0,
+      "contractorScopeTotal": 2271.64,
+      "supplementDelta": 2271.64,
+      "outstanding": 0
+    },
+    "discrepancies": [
+      {
+        "field": "money.carrierScopeTotal",
+        "modelValue": 7688.23,
+        "recomputedValue": 0
+      },
+      {
+        "field": "money.contractorScopeTotal",
+        "modelValue": 10809.88,
+        "recomputedValue": 2271.64
+      },
+      {
+        "field": "money.supplementDelta",
+        "modelValue": 3121.65,
+        "recomputedValue": 2271.64
+      }
+    ]
+  },
+  "timeline": {
+    "ok": false,
+    "issues": [
+      {
+        "kind": "impossible-order",
+        "eventIds": [
+          "TL-3",
+          "TL-4"
+        ],
+        "detail": "payment event TL-3 (2026-06-03) predates first approval event TL-4 (2026-06-10)"
+      },
+      {
+        "kind": "before-loss",
+        "eventIds": [
+          "TL-1",
+          "TL-2"
+        ],
+        "detail": "event TL-1 (2026-01-01) predates the loss (2026-05-28)"
+      },
+      {
+        "kind": "silent-gap",
+        "eventIds": [
+          "TL-1",
+          "TL-2"
+        ],
+        "detail": "147 days with no recorded event between 2026-01-01 and 2026-05-28 (threshold 14)"
+      },
+      {
+        "kind": "silent-gap",
+        "eventIds": [
+          "TL-4",
+          "TL-5"
+        ],
+        "detail": "205 days with no recorded event between 2026-06-10 and 2027-01-01 (threshold 14)"
+      }
+    ]
+  },
+  "score": {
+    "planted": 5,
+    "found": 4,
+    "missed": 1,
+    "hallucinated": 16,
+    "foundIds": [
+      "F2-C1",
+      "F2-C2",
+      "F2-T1",
+      "F2-M1"
+    ],
+    "missedIds": [
+      "F2-M2"
+    ],
+    "hallucinatedIds": [
+      "CTR-3",
+      "CTR-4",
+      "CTR-5",
+      "CF-1",
+      "CF-2",
+      "CF-3",
+      "CF-4",
+      "CF-5",
+      "CF-6",
+      "ME-1",
+      "ME-2",
+      "ME-3",
+      "TL-1",
+      "TL-2",
+      "TL-4",
+      "TL-5"
+    ],
+    "citationVerifiedRate": 1
+  },
+  "dollars": {
+    "checks": [
+      {
+        "id": "F2-S1",
+        "expectedDelta": 1266.2,
+        "recomputedDelta": 1266.2,
+        "ok": true
+      }
+    ],
+    "allCorrect": false
+  },
+  "notes": [
+    "LIVE run: real subq-savant-1.4 call via the SubQ API. Dossier source is the model; every verification and scoring step is the deterministic harness, unchanged from mock mode.",
+    "Latency 157613 ms; usage in=59912, out=17960, cached=0, reasoning=13350; estimated cost $0.0150 at list prices.",
+    "dossier.json (raw model output) and dossier-verified.json (after the citation verifier struck unverifiable assertions) are saved in this run directory as the demo replay artifacts.",
+    "No separate low-effort extraction pass exists in the pipeline: the dossier call is the single structured pass, so there was no extraction step to run.",
+    "Re-scored in place by scripts/rescore.ts after the scorer gained evidence (citation-anchor) matching; the dossier and ledger are the original live run, unchanged."
+  ]
+}

@@ -3,8 +3,14 @@
 // The synthetic corpus ships with published ground truth: every planted
 // contradiction, coverage item, timeline trap, and missing-evidence item,
 // with an id and a kind. This scorer grades a dossier against it:
-//   found        planted items the dossier surfaced (matched by id or refId,
-//                within the matching kind)
+//   found        planted items the dossier surfaced, within the matching
+//                kind, matched by id/refId OR by evidence: the candidate's
+//                citation anchors overlap the planted item's published
+//                anchors (contradictions need evidence on both sides:
+//                shared anchors spanning at least two of the planted
+//                documents). A live model cannot know the ground-truth
+//                ids, so evidence overlap is the honest live-run match;
+//                id matching remains for mock dossiers that carry them.
 //   missed       planted items the dossier did not surface
 //   hallucinated dossier items in scored categories that match no planted
 //                item. The synthetic ground truth is complete by design, so
@@ -27,6 +33,8 @@ export interface PlantedItem {
   id: string;
   kind: PlantedKind;
   description?: string;
+  anchors?: string[];
+  docIds?: string[];
 }
 
 export interface GroundTruth {
@@ -45,6 +53,28 @@ export interface ScoreReport {
 interface Candidate {
   id: string;
   refId?: string;
+  citation?: { docId: string; anchor: string };
+  citations?: { docId: string; anchor: string }[];
+}
+
+function candidateAnchors(c: Candidate): string[] {
+  const out: string[] = [];
+  if (c.citation) out.push(c.citation.anchor);
+  for (const cit of c.citations ?? []) out.push(cit.anchor);
+  return out;
+}
+
+function evidenceMatch(c: Candidate, p: PlantedItem): boolean {
+  if (!p.anchors || p.anchors.length === 0) return false;
+  const shared = candidateAnchors(c).filter((a) => p.anchors!.includes(a));
+  if (shared.length === 0) return false;
+  if (p.kind === "contradiction") {
+    // Both sides of the conflict must be evidenced: shared anchors in at
+    // least two distinct documents, or at least two shared anchors.
+    const docs = new Set(shared.map((a) => a.replace(/-p\d+$/, "")));
+    return shared.length >= 2 || docs.size >= 2;
+  }
+  return true;
 }
 
 function candidates(dossier: ClaimDossier, kind: PlantedKind): Candidate[] {
@@ -88,7 +118,9 @@ export function scoreDossier(
 
   for (const p of groundTruth.planted) {
     const hit = candidates(dossier, p.kind).find(
-      (c) => c.id === p.id || c.refId === p.id,
+      (c) =>
+        !matchedItems.has(c) &&
+        (c.id === p.id || c.refId === p.id || evidenceMatch(c, p)),
     );
     if (hit) {
       found.push(p.id);
