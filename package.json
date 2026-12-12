@@ -13,10 +13,12 @@
   "scripts": {
     "generate": "tsx corpus/generate.ts",
     "pack": "tsx packer/pack.ts",
+    "pack:reduced": "tsx scripts/build-reduced-pack.ts",
     "verify:lane-a": "tsx scripts/verify-lane-a.ts",
     "test": "tsx tests/run.ts",
     "pipeline:mock": "tsx scripts/pipeline.ts",
     "pipeline:live": "tsx scripts/pipeline-live.ts",
+    "pipeline:live-twocall": "tsx scripts/pipeline-live-twocall.ts",
     "rescore": "tsx scripts/rescore.ts",
     "pipeline:rag": "tsx scripts/pipeline-rag.ts",
     "compare": "tsx scripts/compare.ts"

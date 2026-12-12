@@ -1,0 +1,174 @@
+{
+  "packFile": "pack-reduced/context-pack.txt",
+  "claimId": "MM-2026-04117",
+  "variant": "reduced: ground-truth-anchored pages + neighbors kept in full; filler pages stride-sampled to per-doc caps; all 18 documents present",
+  "prefixTokens": 229,
+  "documents": [
+    {
+      "libraryId": "LIB-POL-001",
+      "role": "policy",
+      "chars": 439002,
+      "estimatedTokens": 109751,
+      "keptPages": 161,
+      "totalPages": 350,
+      "sha256": "bd86f5b089bdab07db43672d9f3aa1bd48aee391a866513da48050fd93cfe5c7"
+    },
+    {
+      "libraryId": "LIB-DEC-001",
+      "role": "declarations",
+      "chars": 1008,
+      "estimatedTokens": 252,
+      "keptPages": 1,
+      "totalPages": 1,
+      "sha256": "e2ce8332f95c7fbae34d7ef186128d4ba825d9f771530646b710e42f4fd78c1d"
+    },
+    {
+      "libraryId": "LIB-SCH-001",
+      "role": "payment-schedule",
+      "chars": 1381,
+      "estimatedTokens": 346,
+      "keptPages": 2,
+      "totalPages": 2,
+      "sha256": "3930ec2f0c1f02ac8d6d06b47293586fb756321c95d782f030dcd7e4c797f000"
+    },
+    {
+      "libraryId": "LIB-CAL-001",
+      "role": "call-notes",
+      "chars": 236851,
+      "estimatedTokens": 59213,
+      "keptPages": 84,
+      "totalPages": 110,
+      "sha256": "7fe29796bf79089da90dd80978d23a760e2fce02a0700be2cc991854b28fd793"
+    },
+    {
+      "libraryId": "LIB-LAD-001",
+      "role": "ladder-assist",
+      "chars": 1495,
+      "estimatedTokens": 374,
+      "keptPages": 2,
+      "totalPages": 2,
+      "sha256": "315a79769a2aad9795e91e944b6cdb348874811475fe2c68d67164262bb0620a"
+    },
+    {
+      "libraryId": "LIB-INS-001",
+      "role": "inspection",
+      "chars": 218917,
+      "estimatedTokens": 54730,
+      "keptPages": 81,
+      "totalPages": 105,
+      "sha256": "4a0b81396dfaeb259b54d269ee207d6195c83a02d7cde3429623d90a0a1fdaaa"
+    },
+    {
+      "libraryId": "LIB-MEA-001",
+      "role": "measurement",
+      "chars": 1187,
+      "estimatedTokens": 297,
+      "keptPages": 2,
+      "totalPages": 2,
+      "sha256": "9409cbbf5879e1244887f6a349df34da5bd5ede359c84f61062b48f7ae138326"
+    },
+    {
+      "libraryId": "LIB-ITL-001",
+      "role": "itel-report",
+      "chars": 1443,
+      "estimatedTokens": 361,
+      "keptPages": 2,
+      "totalPages": 2,
+      "sha256": "5c8855fa457e5e958b15764bc6c74a2b77e4f605cf86b94a1347076e49e77e23"
+    },
+    {
+      "libraryId": "LIB-BRT-001",
+      "role": "brittle-test",
+      "chars": 1457,
+      "estimatedTokens": 365,
+      "keptPages": 2,
+      "totalPages": 2,
+      "sha256": "48f627b6c21dce2b76b4ff561f12cc21b4ee710b512159a7a0e599ec22e1539d"
+    },
+    {
+      "libraryId": "LIB-ENG-001",
+      "role": "engineer-report",
+      "chars": 1973,
+      "estimatedTokens": 494,
+      "keptPages": 3,
+      "totalPages": 3,
+      "sha256": "c04c8286aa02892a179a2c9c486633484da822bfb5108a65e0f39b31d7274bc9"
+    },
+    {
+      "libraryId": "LIB-SCP-001",
+      "role": "scope-v1",
+      "chars": 3050,
+      "estimatedTokens": 763,
+      "keptPages": 4,
+      "totalPages": 4,
+      "sha256": "4582c7772032991aac5d3080ca48f8139dfa8ca3dbe83141b72ca86545a2fc62"
+    },
+    {
+      "libraryId": "LIB-SCP-002",
+      "role": "scope-v2",
+      "chars": 3961,
+      "estimatedTokens": 991,
+      "keptPages": 5,
+      "totalPages": 5,
+      "sha256": "f3f39f018faacaeb4d123bbd5a9b8523039ff5fd0793db51cda35b0a33fab8ee"
+    },
+    {
+      "libraryId": "LIB-SCP-003",
+      "role": "scope-v3",
+      "chars": 3703,
+      "estimatedTokens": 926,
+      "keptPages": 5,
+      "totalPages": 5,
+      "sha256": "66f5edeabc3a2fd75d7e2487324ea81ee302e6bbcb2637aef34ca8c45617df26"
+    },
+    {
+      "libraryId": "LIB-SUP-001",
+      "role": "supplement-package",
+      "chars": 2693,
+      "estimatedTokens": 674,
+      "keptPages": 3,
+      "totalPages": 3,
+      "sha256": "a8cc6171964b6af218d59fc7cf4bdf8930671a0e0c686b09f3ebe0d1cb49a927"
+    },
+    {
+      "libraryId": "LIB-PAY-001",
+      "role": "settlement-letters",
+      "chars": 5006,
+      "estimatedTokens": 1252,
+      "keptPages": 4,
+      "totalPages": 4,
+      "sha256": "f0cfe4add9d09754bd68ad0fcc40a0090869fc0d9a7443b96f8e303d5fc67636"
+    },
+    {
+      "libraryId": "LIB-LOS-001",
+      "role": "loss-draft",
+      "chars": 2200,
+      "estimatedTokens": 550,
+      "keptPages": 3,
+      "totalPages": 3,
+      "sha256": "c0d6ddedc6eede2307ccd87acdee7a7e19d4ae0f2c6cab30efca96776b06e2e9"
+    },
+    {
+      "libraryId": "LIB-INV-001",
+      "role": "invoices",
+      "chars": 152916,
+      "estimatedTokens": 38229,
+      "keptPages": 60,
+      "totalPages": 60,
+      "sha256": "bdc88b2dbaf94f7020b33e5dc00431202dee704748ebc1165973692632c3dcff"
+    },
+    {
+      "libraryId": "LIB-EML-001",
+      "role": "email-thread",
+      "chars": 758606,
+      "estimatedTokens": 189652,
+      "keptPages": 275,
+      "totalPages": 690,
+      "sha256": "95180229d74490efd3180f23a89fadd80cae20723fb2f4a00df0eefa6c05fdde"
+    }
+  ],
+  "totalChars": 1837763,
+  "totalEstimatedTokens": 459449,
+  "tokenEstimateMethod": "chars / 4, rounded up per document",
+  "sha256": "c0c8d3a697b5ad26456ddcc96783b7c7b822c09bf18c21d79fbac3958224e769"
+}

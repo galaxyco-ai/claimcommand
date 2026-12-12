@@ -109,6 +109,17 @@ export interface DossierRunOptions {
   maxTokens?: number; // omitted, or >= MIN_MAX_TOKENS
   promptVersion?: string;
   systemPrompt?: string;
+  // Structured-output override for runStructured: a strict json_schema
+  // other than the full dossier schema (e.g. a subset for a split pass).
+  schema?: Record<string, unknown>;
+  schemaName?: string;
+}
+
+export interface StructuredRunResult {
+  json: unknown; // parsed completion content, unvalidated
+  usage: Usage;
+  latencyMs: number;
+  ledger: LedgerEntry;
 }
 
 export interface DossierRunResult {
@@ -189,9 +200,9 @@ export class SavantClient {
       response_format: {
         type: "json_schema",
         json_schema: {
-          name: DOSSIER_SCHEMA_NAME,
+          name: opts.schemaName ?? DOSSIER_SCHEMA_NAME,
           strict: true,
-          schema: DOSSIER_JSON_SCHEMA,
+          schema: opts.schema ?? DOSSIER_JSON_SCHEMA,
         },
       },
       // Documented cache lever: same key on every request for a given pack,
@@ -244,6 +255,75 @@ export class SavantClient {
     };
     this.appendLedger(ledger);
     return { dossier, usage, latencyMs, ledger };
+  }
+
+  /**
+   * One structured call against an arbitrary strict schema (used by the
+   * Lane H two-call hero variant: two subset-schema passes over the same
+   * pack, merged deterministically by the caller). Returns the parsed JSON
+   * unvalidated; the caller owns merging and validation. Ledger discipline
+   * is identical to runDossier: one entry per real call.
+   */
+  async runStructured(
+    packText: string,
+    opts: DossierRunOptions & { schema: Record<string, unknown>; schemaName: string },
+  ): Promise<StructuredRunResult> {
+    const body = this.buildRequestBody(packText, opts);
+    const effort: Effort = opts.effort ?? "high";
+    const promptVersion = opts.promptVersion ?? "structured-v1";
+    const started = Date.now();
+
+    let usage: Usage;
+    let json: unknown;
+    if (this.mock) {
+      const full = structuredClone(this.mockDossier ?? MOCK_DOSSIER) as unknown as Record<string, unknown>;
+      const props = (opts.schema.properties ?? {}) as Record<string, unknown>;
+      json = {};
+      for (const key of Object.keys(props)) {
+        if (key in full) (json as Record<string, unknown>)[key] = full[key];
+      }
+      usage = {
+        promptTokens: Math.ceil(packText.length / 4),
+        completionTokens: 2048,
+        cachedTokens: 0,
+        reasoningTokens: 0,
+      };
+    } else {
+      const data = await this.postWithRetry(body);
+      usage = parseUsage(data);
+      const content = (data as { choices?: Array<{ message?: { content?: string } }> })
+        ?.choices?.[0]?.message?.content;
+      if (typeof content !== "string" || content.length === 0) {
+        throw new SavantResponseError(
+          "empty completion from Savant (finish_reason may be length: " +
+            "reasoning burned the output budget)",
+        );
+      }
+      try {
+        json = JSON.parse(content);
+      } catch {
+        throw new SavantResponseError("Savant returned non-JSON content");
+      }
+    }
+
+    const latencyMs = Date.now() - started;
+    const ledger: LedgerEntry = {
+      ts: new Date().toISOString(),
+      mock: this.mock,
+      model: this.model,
+      effort,
+      promptVersion,
+      packHash: packHash(packText),
+      packChars: packText.length,
+      tokensIn: usage.promptTokens,
+      tokensOut: usage.completionTokens,
+      cachedTokens: usage.cachedTokens,
+      reasoningTokens: usage.reasoningTokens ?? 0,
+      latencyMs,
+      estimatedCostUsd: estimateCostUsd(usage),
+    };
+    this.appendLedger(ledger);
+    return { json, usage, latencyMs, ledger };
   }
 
   private appendLedger(entry: LedgerEntry): void {

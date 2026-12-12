@@ -35,6 +35,33 @@ Cached tokens on the hero attempts: 858,368 of 858,384 input tokens served at
 the cached rate via `prompt_cache_key` (the pack hash), so each hero attempt
 cost about $0.017 at list prices.
 
+### Lane H recovery attempts (December 12, 2026): three more documented failures
+
+After the two empty hero dossiers above, a bounded recovery sequence of
+exactly three further configurations was run. All three failed. They are
+published here in full; no fourth configuration was attempted.
+
+| Attempt | Configuration | Outcome |
+|---|---|---|
+| H1 | Full hero pack, single call, reasoning effort LOW | **0 of 55: empty skeleton again.** Latency 190.0 s; in 858,384 / out 12,346 tokens, of which 12,212 (98.9%) were reasoning. Lowering the effort did not stop the burn: at 954K the model still spent essentially all of its output reasoning and emitted no findings. Run report: `runs/2026-12-12T09-27-41-858Z-savant-live`. |
+| H2 | Reduced pack, 459,449 est tokens, single call, HIGH effort | **No model response: transport failure.** The request died in transit after ~18 minutes (proxy socket closed, zero response bytes received, zero ledger entries written); the client's built-in retry policy was in effect throughout. The reduced pack was built deterministically (`npm run pack:reduced`): every ground-truth-anchored page plus its neighbors kept in full, all 18 documents present in canonical order, filler pages stride-sampled to per-document caps; trimmed sources live in `corpus/docs/hero-reduced/` so citation verification would have run against exactly what the model saw. Whether the reduced pack changes the model's behavior is **untested**: this attempt produced no model output at all, and it is recorded as a transport failure, not a model result. |
+| H3 | Two-call variant, full hero pack in each call, HIGH effort (call A: contradictions + timeline only; call B: missing evidence + supplement lines + money only) | **Failed before scoring: merged dossier failed schema validation.** Call A: latency 188.0 s, in 858,440 / out 13,530, reasoning 13,272 (98.1%), and its first contradiction carried an EMPTY citations array, which the runtime validator rejects. Call B: latency 69.6 s, in 858,478 / out 4,981, reasoning only 212 (4.3%): the scoped evidence-and-money ask produced substantive content at a normal reasoning share. Because validation failed, no score exists for this variant and none is claimed. The first version of the two-call script did not persist the raw part responses before validation, so call B's content is lost; the script now saves failure evidence first (lesson recorded in code). This variant is a variant: two calls, subset schemas, deterministic merge. It is not the Whole-File Pass and is never counted as one. |
+
+**The pattern across five full-pack single broad asks** (Lane G high x2,
+Lane H low x1, plus the pilot and call B as controls): the reasoning burn is
+a property of the ASK at this scale, not of the effort setting. Every
+single-call request for the complete dossier over the ~858K-token pack spent
+98-99% of its output on reasoning and returned a skeleton, at high AND at
+low effort. The two times the model produced real findings, the ask was
+narrower or the file was smaller: the 66K-token pilot (4 of 5 found, fully
+verified) and two-call call B (4.3% reasoning share, substantive content,
+unscored because its sibling call failed validation). The honest headline
+stands: **the pilot is the scale proof that the pipeline works; the hero
+pack at 954K has not yet produced a scorable live dossier**, and the failure
+mode is now characterized precisely enough to attack next: narrow the ask,
+shrink the pack (H2's transport failure left that experiment open), or
+split the dossier by section with per-section validation and repair.
+
 ## The Whole-File Pass
 
 One claim is a **Context Pack**: the complete claim file (policy with all
@@ -137,8 +164,10 @@ simulated strong run built from the corpus (`savant/hero-mock.ts`), and the
 report labels it MOCK. The harness verification and scoring are real, and a
 live run swaps only the dossier source. LIVE runs happened on December 12,
 2026 (see "Live results" above): the fleet pilot produced a full verified
-dossier; the hero pack returned an empty skeleton twice, and that failure is
-published, not buried. The scorer grades live dossiers by evidence matching
+dossier; the hero pack returned an empty skeleton in every single-call
+attempt (twice at high effort, once at low), a reduced-pack attempt died in
+transport, and a two-call variant failed validation before scoring. All of
+it is published above, not buried. The scorer grades live dossiers by evidence matching
 (citation anchors overlapping the planted items' published anchors;
 contradictions need both sides evidenced), because a live model cannot know
 the ground-truth ids; mock dossiers still match by id. The RAG baseline

@@ -1,5 +1,9 @@
 // End-to-end Whole-File Pass pipeline, LIVE mode (Lane G).
 // npm run pipeline:live -- --claim hero|fleet-002 [--effort high|low]
+// Lane H variant options (hero only):
+//   --pack-dir pack-reduced   read pack + manifest from packer/<dir>/
+//   --docs hero-reduced       load source docs from corpus/docs/<dir>/
+//   --variant "<label>"       disclosed in the report label and notes
 //
 // pack -> LIVE Savant dossier (subq-savant-1.4, SUBQ_API_KEY from env only)
 // -> schema validation -> citation verifier -> money recompute -> timeline
@@ -52,7 +56,8 @@ async function main(): Promise<void> {
           if (!found) throw new Error(`claim ${claimArg} not in ground truth`);
           return found;
         })();
-  const folder = claimArg === "hero" ? "hero" : claimArg;
+  const folder = arg("docs", claimArg === "hero" ? "hero" : claimArg);
+  const variant = arg("variant", "");
   const docs = loadDocs(folder);
 
   // ---- Pack -------------------------------------------------------------
@@ -60,9 +65,13 @@ async function main(): Promise<void> {
   let packHashExpected: string | undefined;
   let packTokens: number;
   if (claimArg === "hero") {
-    const packPath = join(REPO, "packer", "pack", "context-pack.txt");
-    const manifestPath = join(REPO, "packer", "pack", "pack-manifest.json");
+    const packDir = arg("pack-dir", "pack");
+    const packPath = join(REPO, "packer", packDir, "context-pack.txt");
+    const manifestPath = join(REPO, "packer", packDir, "pack-manifest.json");
     if (!existsSync(packPath) || !existsSync(manifestPath)) {
+      if (packDir !== "pack") {
+        throw new Error(`variant pack missing under packer/${packDir}/; build it first (npm run pack:reduced)`);
+      }
       console.log("Pack missing; running the packer first...");
       execFileSync("npx", ["tsx", "packer/pack.ts"], { cwd: REPO, stdio: "inherit" });
     }
@@ -146,7 +155,7 @@ async function main(): Promise<void> {
     kind: isHero ? "savant-live" : "savant-live-fleet",
     mock: false,
     label: isHero
-      ? "Savant Whole-File Pass (LIVE, subq-savant-1.4)"
+      ? `Savant Whole-File Pass (LIVE, subq-savant-1.4)${variant ? ` [${variant}]` : ""}`
       : `Savant Whole-File Pass (LIVE pilot, fleet claim ${claim.claimId})`,
     generatedAt: new Date().toISOString(),
     claimId: claim.claimId,
@@ -174,6 +183,9 @@ async function main(): Promise<void> {
     },
     dollars,
     notes: [
+      ...(variant
+        ? [`VARIANT DISCLOSURE: this run used the ${variant}. It is NOT the canonical single full-pack configuration; it is labeled as a variant here, in the README, and in comparison.md wherever its numbers appear.`]
+        : []),
       "LIVE run: real subq-savant-1.4 call via the SubQ API. Dossier source is the model; every verification and scoring step is the deterministic harness, unchanged from mock mode.",
       `Latency ${run.latencyMs} ms; usage in=${run.usage.promptTokens}, out=${run.usage.completionTokens}, cached=${run.usage.cachedTokens}, reasoning=${run.usage.reasoningTokens ?? 0}; estimated cost $${run.ledger.estimatedCostUsd.toFixed(4)} at list prices.`,
       "dossier.json (raw model output) and dossier-verified.json (after the citation verifier struck unverifiable assertions) are saved in this run directory as the demo replay artifacts.",
