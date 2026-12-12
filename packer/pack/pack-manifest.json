@@ -6,23 +6,23 @@
     {
       "libraryId": "LIB-POL-001",
       "role": "policy",
-      "chars": 373052,
-      "estimatedTokens": 93263,
-      "sha256": "6063eaaa0e38a7265d27a0be95e3d1953f7ace64398167ad51a5f080d7693985"
+      "chars": 975678,
+      "estimatedTokens": 243920,
+      "sha256": "ba9e5a534fe12db156fa3098a501ef3631cbba26f1999ce0e03034792794236c"
     },
     {
       "libraryId": "LIB-CAL-001",
       "role": "call-notes",
-      "chars": 114708,
-      "estimatedTokens": 28677,
-      "sha256": "93b86644e3e566bbe34fef8050d0577dc7f218d9dfcf46c2a0855b379ba036d1"
+      "chars": 306172,
+      "estimatedTokens": 76543,
+      "sha256": "898bd7bbde13407b4940d8baf5bcc659b8df5071232c56de440ac9432dbec730"
     },
     {
       "libraryId": "LIB-INS-001",
       "role": "inspection",
-      "chars": 111135,
-      "estimatedTokens": 27784,
-      "sha256": "173263ea0a97f50fd450776ce07d78940ba855d822c5eee0cc7802c1cd8620fe"
+      "chars": 286982,
+      "estimatedTokens": 71746,
+      "sha256": "cdfff68e9f73fab75b3251b645bb0c2101be0d4307dc194bfb5ac2d15c347247"
     },
     {
       "libraryId": "LIB-SCP-001",
@@ -34,9 +34,9 @@
     {
       "libraryId": "LIB-SCP-002",
       "role": "scope-v2",
-      "chars": 1889,
-      "estimatedTokens": 473,
-      "sha256": "551bc23d908ca429f85d9738ed5c3854f621bb341455d913e2cd528d59b01571"
+      "chars": 1984,
+      "estimatedTokens": 496,
+      "sha256": "1e5db777567327b08ba60fc10ea44e03bf7fe4812e3c18b43343ac72bbd9e729"
     },
     {
       "libraryId": "LIB-SCP-003",
@@ -48,20 +48,20 @@
     {
       "libraryId": "LIB-INV-001",
       "role": "invoices",
-      "chars": 54514,
-      "estimatedTokens": 13629,
-      "sha256": "adb1e9cab1cb8afd3118474ed64179df13c92866d9bece17c5425ea7aad58e7c"
+      "chars": 151259,
+      "estimatedTokens": 37815,
+      "sha256": "09738a4f30ae7593a416f39ede632e47ff8d0b29ef72a262210ddc239da027e1"
     },
     {
       "libraryId": "LIB-EML-001",
       "role": "email-thread",
-      "chars": 691616,
-      "estimatedTokens": 172904,
-      "sha256": "9576ee2bea6b2764678ca37144404bc417633523c22bc93ec5c32ba5cc62e16f"
+      "chars": 2022077,
+      "estimatedTokens": 505520,
+      "sha256": "ef2fd1fb6224c4cad124221e43defa294c83dbee30ca6f03905a8dafcef8e18b"
     }
   ],
-  "totalChars": 1351134,
-  "totalEstimatedTokens": 337786,
+  "totalChars": 3748372,
+  "totalEstimatedTokens": 937096,
   "tokenEstimateMethod": "chars / 4, rounded up per document",
-  "sha256": "2b88b432d55ccde5bace765688412df81474f5958e57ae861443ca1bdfeb34bc"
+  "sha256": "7d84c16e01a0c360367e56b0f0c3f9641549bab6b789cb3b10bc79464a9ff938"
 }

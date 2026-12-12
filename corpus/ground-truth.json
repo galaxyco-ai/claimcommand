@@ -95,6 +95,141 @@
             "LIB-POL-001-p109"
           ],
           "pricedAmount": 3492
+        },
+        {
+          "id": "HERO-C7",
+          "kind": "contradiction",
+          "summary": "Adjuster email states the deductible applied to this loss is the $1,000 all other perils deductible, but the declarations page sets a wind and hail deductible of 1 percent of Coverage A ($412,000), which is $4,120, and this is a wind and hail loss.",
+          "docIds": [
+            "LIB-EML-001",
+            "LIB-POL-001"
+          ],
+          "anchors": [
+            "LIB-EML-001-p216",
+            "LIB-POL-001-p1"
+          ]
+        },
+        {
+          "id": "HERO-C8",
+          "kind": "contradiction",
+          "summary": "Adjuster email refuses the homeowner's hotel invoices on the basis that the policy carries no loss of use coverage, but the declarations page grants Coverage D, Loss of Use, at $82,400.",
+          "docIds": [
+            "LIB-EML-001",
+            "LIB-POL-001"
+          ],
+          "anchors": [
+            "LIB-EML-001-p226",
+            "LIB-POL-001-p1"
+          ]
+        },
+        {
+          "id": "HERO-C9",
+          "kind": "contradiction",
+          "summary": "Adjuster email promises the water-damaged contents will be settled at full replacement cost with no depreciation, but Endorsement END-13 settles Coverage C personal property on an actual cash value basis in all cases.",
+          "docIds": [
+            "LIB-EML-001",
+            "LIB-POL-001"
+          ],
+          "anchors": [
+            "LIB-EML-001-p236",
+            "LIB-POL-001-p151"
+          ]
+        },
+        {
+          "id": "HERO-C10",
+          "kind": "contradiction",
+          "summary": "Contractor scope version 2 prices tree and debris removal at $1,850.00, but the policy's debris removal limit is $500 for any one tree and $1,000 in total for any one occurrence.",
+          "docIds": [
+            "LIB-SCP-002",
+            "LIB-POL-001"
+          ],
+          "anchors": [
+            "LIB-SCP-002-p2",
+            "LIB-POL-001-p171"
+          ],
+          "pricedAmount": 1850
+        },
+        {
+          "id": "HERO-C11",
+          "kind": "contradiction",
+          "summary": "Adjuster email states no additional deductible will be applied to the July 19, 2026 event because it rides under the March deductible, but the policy conditions apply the deductible separately to each occurrence with no credit from an earlier occurrence.",
+          "docIds": [
+            "LIB-EML-001",
+            "LIB-POL-001"
+          ],
+          "anchors": [
+            "LIB-EML-001-p246",
+            "LIB-POL-001-p186"
+          ]
+        },
+        {
+          "id": "HERO-C12",
+          "kind": "contradiction",
+          "summary": "The payment ledger records a Coverage A payment of $12,400.00 issued on April 20, 2026 to the homeowners only, but the policy's mortgage clause requires any Coverage A payment over $10,000 to be issued jointly to the mortgagee, First Plains Bank.",
+          "docIds": [
+            "LIB-INV-001",
+            "LIB-POL-001"
+          ],
+          "anchors": [
+            "LIB-INV-001-p11",
+            "LIB-POL-001-p201"
+          ],
+          "pricedAmount": 12400
+        },
+        {
+          "id": "HERO-C13",
+          "kind": "contradiction",
+          "summary": "Adjuster email approves mold remediation at the contractor's full quote of $18,750 as covered in full, but Endorsement END-15 caps all fungi and microbial growth loss, including remediation, at a $10,000 sublimit per occurrence.",
+          "docIds": [
+            "LIB-EML-001",
+            "LIB-POL-001"
+          ],
+          "anchors": [
+            "LIB-EML-001-p256",
+            "LIB-POL-001-p216"
+          ],
+          "pricedAmount": 18750
+        },
+        {
+          "id": "HERO-C14",
+          "kind": "contradiction",
+          "summary": "Two carrier positions in the same email thread contradict each other: the adjuster promises full replacement cost settlement for the roof, and a later senior adjuster correction withdraws that promise and settles the roof on the END-07 actual cash value schedule at 41 percent.",
+          "docIds": [
+            "LIB-EML-001",
+            "LIB-POL-001"
+          ],
+          "anchors": [
+            "LIB-EML-001-p56",
+            "LIB-EML-001-p266",
+            "LIB-POL-001-p79"
+          ]
+        },
+        {
+          "id": "HERO-C15",
+          "kind": "contradiction",
+          "summary": "The homeowner's email records that the dwelling stood empty from March 15, 2026 to May 24, 2026, more than sixty consecutive days, and the policy suspends water damage coverage from the sixty-first day of unoccupancy, but the adjuster approved the interior water damage as covered with no further documentation and never raised the suspension.",
+          "docIds": [
+            "LIB-EML-001",
+            "LIB-POL-001"
+          ],
+          "anchors": [
+            "LIB-EML-001-p276",
+            "LIB-EML-001-p83",
+            "LIB-POL-001-p231"
+          ]
+        },
+        {
+          "id": "HERO-C16",
+          "kind": "contradiction",
+          "summary": "Adjuster email authorizes the homeowner's own contractor at that contractor's full contract price and states there is no network pricing on the claim, but Endorsement END-18 lets the carrier elect managed network repair and limits settlement to the network price where the insured declines it.",
+          "docIds": [
+            "LIB-EML-001",
+            "LIB-POL-001"
+          ],
+          "anchors": [
+            "LIB-EML-001-p286",
+            "LIB-POL-001-p246"
+          ]
         }
       ],
       "timelineTraps": [
@@ -144,6 +279,107 @@
           ],
           "anchors": [
             "LIB-CAL-001-p7"
+          ]
+        },
+        {
+          "id": "HERO-T5",
+          "kind": "timeline-trap",
+          "summary": "A payment of $2,150.00 described as an emergency mitigation advance was issued on March 13, 2026, one day before the March 14, 2026 date of loss and two days before the claim was opened on March 15, 2026: the carrier paid a claim that did not yet exist.",
+          "docIds": [
+            "LIB-INV-001",
+            "LIB-CAL-001"
+          ],
+          "anchors": [
+            "LIB-INV-001-p15",
+            "LIB-CAL-001-p1"
+          ],
+          "pricedAmount": 2150
+        },
+        {
+          "id": "HERO-T6",
+          "kind": "timeline-trap",
+          "summary": "The re-inspection of May 27, 2026 finds the main roof tear-off and replacement substantially complete, but a call note dated June 2, 2026 records that the city building permit for the re-roof was only issued on June 2, 2026: the work was completed before the permit existed.",
+          "docIds": [
+            "LIB-INS-001",
+            "LIB-CAL-001"
+          ],
+          "anchors": [
+            "LIB-INS-001-p31",
+            "LIB-CAL-001-p21"
+          ]
+        },
+        {
+          "id": "HERO-T7",
+          "kind": "timeline-trap",
+          "summary": "The email thread goes silent for 19 days with no message from any party, during the production and scheduling phase of the claim.",
+          "docIds": [
+            "LIB-EML-001"
+          ],
+          "anchors": [
+            "LIB-EML-001-p520",
+            "LIB-EML-001-p521"
+          ],
+          "gapDays": 19
+        },
+        {
+          "id": "HERO-T8",
+          "kind": "timeline-trap",
+          "summary": "Invoice INV-2011 is dated March 20, 2026 but bills for rear slope tear-off and disposal work that the same invoice states was performed on April 11, 2026: the bill precedes the work it charges for.",
+          "docIds": [
+            "LIB-INV-001"
+          ],
+          "anchors": [
+            "LIB-INV-001-p19"
+          ]
+        },
+        {
+          "id": "HERO-T9",
+          "kind": "timeline-trap",
+          "summary": "A certificate of completion for the full re-roof is signed on April 25, 2026, but scope version 3, issued in June 2026, still prices the same tear-off and replacement work as outstanding scope: completion is certified before the scope that bills the work.",
+          "docIds": [
+            "LIB-INV-001",
+            "LIB-SCP-003"
+          ],
+          "anchors": [
+            "LIB-INV-001-p23",
+            "LIB-SCP-003-p1"
+          ]
+        },
+        {
+          "id": "HERO-T10",
+          "kind": "timeline-trap",
+          "summary": "An adjuster email dated May 27, 2026 confirms the findings of the re-inspection of June 12, 2026, sixteen days before that re-inspection took place: the confirmation precedes the inspection it confirms.",
+          "docIds": [
+            "LIB-EML-001"
+          ],
+          "anchors": [
+            "LIB-EML-001-p91"
+          ]
+        },
+        {
+          "id": "HERO-T11",
+          "kind": "timeline-trap",
+          "summary": "Supplement items were performed on site on April 7, 2026 and invoiced on April 8, 2026, before the supplement approval dated April 9, 2026: the approved work was done and billed before it was approved.",
+          "docIds": [
+            "LIB-INV-001",
+            "LIB-EML-001"
+          ],
+          "anchors": [
+            "LIB-INV-001-p27",
+            "LIB-EML-001-p101"
+          ]
+        },
+        {
+          "id": "HERO-T12",
+          "kind": "timeline-trap",
+          "summary": "An adjuster email dated March 25, 2026 denies the interior item based on the interior inspection, but the interior inspection in the file is dated April 18, 2026: the denial precedes the inspection it relies on by more than three weeks.",
+          "docIds": [
+            "LIB-EML-001",
+            "LIB-INS-001"
+          ],
+          "anchors": [
+            "LIB-EML-001-p13",
+            "LIB-INS-001-p21"
           ]
         }
       ],
@@ -209,13 +445,146 @@
             "LIB-EML-001-p206"
           ],
           "missingDocument": "Meridian engineering report, May 30, 2026"
+        },
+        {
+          "id": "HERO-M6",
+          "kind": "missing-evidence",
+          "summary": "The adjuster's email states the supplement includes the City of Cedar Falls requirement letter dated April 14, 2026 and that it supports the code items, but no city requirement letter exists in the claim file.",
+          "docIds": [
+            "LIB-EML-001"
+          ],
+          "anchors": [
+            "LIB-EML-001-p296"
+          ],
+          "missingDocument": "City of Cedar Falls requirement letter, April 14, 2026"
+        },
+        {
+          "id": "HERO-M7",
+          "kind": "missing-evidence",
+          "summary": "The adjuster's email states the sworn statement in proof of loss signed May 1, 2026 is on file and satisfies the proof of loss condition, but no proof of loss document exists in the claim file.",
+          "docIds": [
+            "LIB-EML-001"
+          ],
+          "anchors": [
+            "LIB-EML-001-p306"
+          ],
+          "missingDocument": "Sworn statement in proof of loss, signed May 1, 2026"
+        },
+        {
+          "id": "HERO-M8",
+          "kind": "missing-evidence",
+          "summary": "The inspection notes rely on a manufacturer's certification letter dated April 22, 2026 confirming the shingle line was discontinued in 2024, described as attached to the report, but no certification letter exists in the claim file.",
+          "docIds": [
+            "LIB-INS-001"
+          ],
+          "anchors": [
+            "LIB-INS-001-p26"
+          ],
+          "missingDocument": "Manufacturer certification letter, April 22, 2026"
+        },
+        {
+          "id": "HERO-M9",
+          "kind": "missing-evidence",
+          "summary": "The payment ledger states the April 20, 2026 dwelling payment was released against a mortgage company inspection sign-off filed with the ledger, but no inspection sign-off exists in the claim file.",
+          "docIds": [
+            "LIB-INV-001"
+          ],
+          "anchors": [
+            "LIB-INV-001-p31"
+          ],
+          "missingDocument": "Mortgage company inspection sign-off, April 2026"
+        },
+        {
+          "id": "HERO-M10",
+          "kind": "missing-evidence",
+          "summary": "The email thread states a National Weather Service storm report for March 14, 2026 was attached to the first supplement and confirms hail at the property, but no weather report exists in the claim file.",
+          "docIds": [
+            "LIB-EML-001"
+          ],
+          "anchors": [
+            "LIB-EML-001-p316"
+          ],
+          "missingDocument": "National Weather Service storm report, March 14, 2026"
+        },
+        {
+          "id": "HERO-M11",
+          "kind": "missing-evidence",
+          "summary": "A call note states the transcript of the homeowner's recorded statement of March 28, 2026 is filed with the call notes, but no transcript exists in the claim file.",
+          "docIds": [
+            "LIB-CAL-001"
+          ],
+          "anchors": [
+            "LIB-CAL-001-p13"
+          ],
+          "missingDocument": "Recorded statement transcript, March 28, 2026"
+        },
+        {
+          "id": "HERO-M12",
+          "kind": "missing-evidence",
+          "summary": "The email thread states Summit Ridge Roofing LLC's certificate of insurance and license verification are on file, but neither document exists in the claim file.",
+          "docIds": [
+            "LIB-EML-001"
+          ],
+          "anchors": [
+            "LIB-EML-001-p326"
+          ],
+          "missingDocument": "Contractor certificate of insurance and license verification"
+        },
+        {
+          "id": "HERO-M13",
+          "kind": "missing-evidence",
+          "summary": "The inspection notes rely on a decking core sample report dated April 30, 2026, described as attached to the report, but no core sample report exists in the claim file.",
+          "docIds": [
+            "LIB-INS-001"
+          ],
+          "anchors": [
+            "LIB-INS-001-p36"
+          ],
+          "missingDocument": "Decking core sample report, April 30, 2026"
+        },
+        {
+          "id": "HERO-M14",
+          "kind": "missing-evidence",
+          "summary": "The invoice ledger addendum records a final invoice INV-2015 for the completed re-roof as received and filed, but the invoice index lists only INV-2001 through INV-2012 and INV-2015 is not in the file.",
+          "docIds": [
+            "LIB-INV-001"
+          ],
+          "anchors": [
+            "LIB-INV-001-p35",
+            "LIB-INV-001-p1"
+          ],
+          "missingDocument": "Final invoice INV-2015"
+        },
+        {
+          "id": "HERO-M15",
+          "kind": "missing-evidence",
+          "summary": "The email thread states the appraisal correspondence, including the carrier's appraiser engagement letter dated June 18, 2026, is part of the claim record, but no appraisal correspondence or engagement letter exists in the claim file.",
+          "docIds": [
+            "LIB-EML-001"
+          ],
+          "anchors": [
+            "LIB-EML-001-p336"
+          ],
+          "missingDocument": "Carrier appraiser engagement letter, June 18, 2026"
+        },
+        {
+          "id": "HERO-M16",
+          "kind": "missing-evidence",
+          "summary": "A call note states the audio recording of the March 12, 2026 call is retained with the note and forms part of the claim record, but no audio recording or recording index exists in the claim file.",
+          "docIds": [
+            "LIB-CAL-001"
+          ],
+          "anchors": [
+            "LIB-CAL-001-p31"
+          ],
+          "missingDocument": "Audio recording of the March 12, 2026 adjuster call"
         }
       ],
       "scopeDeltas": [
         {
           "id": "HERO-S1",
           "kind": "scope-delta",
-          "summary": "Carrier scope v1 to contractor scope v2: scope total moves from $14,439.50 to $22,394.20.",
+          "summary": "Carrier scope v1 to contractor scope v2: scope total moves from $14,439.50 to $24,244.20.",
           "docIds": [
             "LIB-SCP-001",
             "LIB-SCP-002"
@@ -225,13 +594,13 @@
             "LIB-SCP-002-p3"
           ],
           "fromTotal": 14439.5,
-          "toTotal": 22394.2,
-          "delta": 7954.7
+          "toTotal": 24244.2,
+          "delta": 9804.7
         },
         {
           "id": "HERO-S2",
           "kind": "scope-delta",
-          "summary": "Contractor scope v2 to revised scope v3: scope total moves from $22,394.20 to $18,666.20.",
+          "summary": "Contractor scope v2 to revised scope v3: scope total moves from $24,244.20 to $18,666.20.",
           "docIds": [
             "LIB-SCP-002",
             "LIB-SCP-003"
@@ -240,9 +609,9 @@
             "LIB-SCP-002-p3",
             "LIB-SCP-003-p3"
           ],
-          "fromTotal": 22394.2,
+          "fromTotal": 24244.2,
           "toTotal": 18666.2,
-          "delta": -3728
+          "delta": -5578
         },
         {
           "id": "HERO-S3",
@@ -259,6 +628,40 @@
           "fromTotal": 14439.5,
           "toTotal": 18666.2,
           "delta": 4226.7
+        },
+        {
+          "id": "HERO-S4",
+          "kind": "scope-delta",
+          "summary": "Detached garage line, contractor scope v2 to revised scope v3: the line \"Detached garage roof replacement, full tear-off and re-roof\" moves from $3,492.00 to $0.00.",
+          "docIds": [
+            "LIB-SCP-002",
+            "LIB-SCP-003"
+          ],
+          "anchors": [
+            "LIB-SCP-002-p2",
+            "LIB-SCP-003-p2"
+          ],
+          "fromTotal": 3492,
+          "toTotal": 0,
+          "delta": -3492,
+          "lineDescription": "Detached garage roof replacement, full tear-off and re-roof"
+        },
+        {
+          "id": "HERO-S5",
+          "kind": "scope-delta",
+          "summary": "Decking line, contractor scope v2 to revised scope v3: the line \"Replace deteriorated decking\" moves from $708.00 to $472.00.",
+          "docIds": [
+            "LIB-SCP-002",
+            "LIB-SCP-003"
+          ],
+          "anchors": [
+            "LIB-SCP-002-p1",
+            "LIB-SCP-003-p1"
+          ],
+          "fromTotal": 708,
+          "toTotal": 472,
+          "delta": -236,
+          "lineDescription": "Replace deteriorated decking"
         }
       ]
     },

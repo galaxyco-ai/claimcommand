@@ -71,8 +71,18 @@ async function main(): Promise<void> {
   }
   const dollars = {
     checks: claim.scopeDeltas.map((sd) => {
-      const recomputedDelta =
-        Math.round(((totalsByDoc.get(sd.docIds[1]) ?? 0) - (totalsByDoc.get(sd.docIds[0]) ?? 0)) * 100) / 100;
+      const lineDesc = (sd as { lineDescription?: string }).lineDescription;
+      let recomputedDelta: number;
+      if (lineDesc) {
+        // Line-level delta: recompute the named line in each scope doc.
+        const lineIn = (docId: string) =>
+          parseScopeLines(byId.get(docId) ?? "", docId).find((l) => l.description === lineDesc)
+            ?.lineTotal ?? 0;
+        recomputedDelta = Math.round((lineIn(sd.docIds[1]) - lineIn(sd.docIds[0])) * 100) / 100;
+      } else {
+        recomputedDelta =
+          Math.round(((totalsByDoc.get(sd.docIds[1]) ?? 0) - (totalsByDoc.get(sd.docIds[0]) ?? 0)) * 100) / 100;
+      }
       return { id: sd.id, expectedDelta: sd.delta, recomputedDelta, ok: Math.abs(recomputedDelta - sd.delta) < 0.005 };
     }),
     allCorrect: false,
@@ -111,7 +121,7 @@ async function main(): Promise<void> {
     notes: [
       "MOCK mode: no live Savant call was made. The dossier is a simulated strong run built from the corpus (savant/hero-mock.ts); the harness verification and scoring are real.",
       "A live run (SUBQ_API_KEY set, mock off) replaces the dossier source; every harness step is unchanged.",
-      "Scorer semantics: the 3 unmatched items are ordinary timeline events (the loss itself, the supplement approval, the thread-resume contact) that carry no ground-truth id; the scorer counts any unscored-category item without a planted match as hallucinated.",
+      "Scorer semantics: the unmatched items are ordinary timeline events (the loss itself, approvals, thread-resume contacts after silent gaps) that carry no ground-truth id; the scorer counts any unscored-category item without a planted match as hallucinated.",
     ],
   };
 

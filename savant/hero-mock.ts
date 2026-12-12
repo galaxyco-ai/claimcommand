@@ -58,14 +58,15 @@ export function buildHeroMockDossier(): { dossier: ClaimDossier; claim: GTClaim 
   }));
 
   // Timeline: rebuild the planted traps as dated events. Dates come from
-  // the ground-truth summaries (and, for the silent gap, from the email
-  // pages at the trap anchors).
+  // the ground-truth summaries (and, for silent gaps, from the email
+  // pages at the trap anchors). Traps beyond the original four are
+  // surfaced generically: one event per trap, kind inferred from the
+  // summary, dated at the first date the summary names.
   const timeline: TimelineEvent[] = [];
   let lossDate = "2026-03-14";
   for (const trap of claim.timelineTraps) {
     const dates = datesInText(trap.summary);
-    if (trap.id.endsWith("T2") && dates.length >= 2) lossDate = dates[1];
-    if (trap.id.endsWith("T4") && dates.length >= 2) lossDate = dates[1];
+    if ((trap.id === "HERO-T2" || trap.id === "HERO-T4") && dates.length >= 2) lossDate = dates[1];
   }
   timeline.push({
     id: "mock-tl-loss",
@@ -74,16 +75,23 @@ export function buildHeroMockDossier(): { dossier: ClaimDossier; claim: GTClaim 
     label: "Date of loss for the hero claim.",
     citation: cite(claim.timelineTraps[1]?.anchors[0] ?? claim.contradictions[0].anchors[0]),
   });
+  const inferKind = (summary: string): TimelineEvent["kind"] => {
+    const s = summary.toLowerCase();
+    if (s.includes("denial") || s.includes("denies") || s.includes("denied")) return "denial";
+    if (s.includes("payment") || s.includes("paid")) return "payment";
+    if (s.includes("certificate of completion") || s.includes("completion is certified")) return "repair-complete";
+    if (s.includes("approval") || s.includes("approved")) return "approval";
+    if (s.includes("inspection")) return "inspection";
+    return "other";
+  };
   for (const trap of claim.timelineTraps) {
     const dates = datesInText(trap.summary);
     const cit = cite(trap.anchors[0]);
-    if (trap.id.endsWith("T1")) {
+    if (trap.id === "HERO-T1") {
       // Payment precedes approval.
       timeline.push({ id: "mock-tl-t1", refId: trap.id, date: dates[0], kind: "payment", label: trap.summary, citation: cit });
       if (dates[1]) timeline.push({ id: "mock-tl-t1-approval", date: dates[1], kind: "approval", label: "Supplement approval recorded in the email thread.", citation: cite(trap.anchors[1] ?? trap.anchors[0]) });
-    } else if (trap.id.endsWith("T2")) {
-      timeline.push({ id: "mock-tl-t2", refId: trap.id, date: dates[0], kind: "inspection", label: trap.summary, citation: cit });
-    } else if (trap.id.endsWith("T3")) {
+    } else if (trap.gapDays) {
       // Silent gap: two contact events bracketing the silence, dates read
       // from the email pages at the trap anchors.
       const gapDates: string[] = [];
@@ -94,10 +102,19 @@ export function buildHeroMockDossier(): { dossier: ClaimDossier; claim: GTClaim 
       }
       const d1 = gapDates[0] ?? lossDate;
       const d2 = gapDates[1] ?? d1;
-      timeline.push({ id: "mock-tl-t3", refId: trap.id, date: d1, kind: "contact", label: trap.summary, citation: cit });
-      timeline.push({ id: "mock-tl-t3-end", date: d2, kind: "contact", label: "Thread resumes after the silent gap.", citation: cite(trap.anchors[1] ?? trap.anchors[0]) });
-    } else if (trap.id.endsWith("T4")) {
-      timeline.push({ id: "mock-tl-t4", refId: trap.id, date: dates[0], kind: "inspection", label: trap.summary, citation: cit });
+      const slug = trap.id.toLowerCase();
+      timeline.push({ id: `mock-tl-${slug}`, refId: trap.id, date: d1, kind: "contact", label: trap.summary, citation: cit });
+      timeline.push({ id: `mock-tl-${slug}-end`, date: d2, kind: "contact", label: "Thread resumes after the silent gap.", citation: cite(trap.anchors[1] ?? trap.anchors[0]) });
+    } else {
+      const slug = trap.id.toLowerCase();
+      timeline.push({
+        id: `mock-tl-${slug}`,
+        refId: trap.id,
+        date: dates[0] ?? lossDate,
+        kind: inferKind(trap.summary),
+        label: trap.summary,
+        citation: cit,
+      });
     }
   }
 

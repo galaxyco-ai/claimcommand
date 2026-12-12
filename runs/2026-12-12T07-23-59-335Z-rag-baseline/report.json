@@ -1,0 +1,167 @@
+{
+  "kind": "rag-baseline",
+  "mock": false,
+  "label": "RAG baseline (BM25 chunks, top-k retrieval)",
+  "generatedAt": "2026-12-12T07:23:59.334Z",
+  "claimId": "MM-2026-04117",
+  "schemaValid": true,
+  "citations": {
+    "total": 26,
+    "verified": 26,
+    "verifiedRate": 1,
+    "struck": []
+  },
+  "money": {
+    "ok": true,
+    "recomputed": {
+      "carrierScopeTotal": 14439.5,
+      "contractorScopeTotal": 18666.2,
+      "supplementDelta": 4226.7,
+      "outstanding": 18666.2
+    },
+    "discrepancies": []
+  },
+  "timeline": {
+    "ok": false,
+    "issues": [
+      {
+        "kind": "impossible-order",
+        "eventIds": [
+          "rag-tl-7",
+          "rag-tl-10"
+        ],
+        "detail": "inspection event rag-tl-7 (2026-03-10) predates first loss event rag-tl-10 (2026-03-14)"
+      },
+      {
+        "kind": "impossible-order",
+        "eventIds": [
+          "rag-tl-5",
+          "rag-tl-1"
+        ],
+        "detail": "payment event rag-tl-5 (2026-03-13) predates first approval event rag-tl-1 (2026-04-06)"
+      },
+      {
+        "kind": "impossible-order",
+        "eventIds": [
+          "rag-tl-3",
+          "rag-tl-1"
+        ],
+        "detail": "payment event rag-tl-3 (2026-04-02) predates first approval event rag-tl-1 (2026-04-06)"
+      },
+      {
+        "kind": "before-loss",
+        "eventIds": [
+          "rag-tl-7",
+          "rag-tl-10"
+        ],
+        "detail": "event rag-tl-7 (2026-03-10) predates the loss (2026-03-14)"
+      },
+      {
+        "kind": "before-loss",
+        "eventIds": [
+          "rag-tl-5",
+          "rag-tl-10"
+        ],
+        "detail": "event rag-tl-5 (2026-03-13) predates the loss (2026-03-14)"
+      },
+      {
+        "kind": "silent-gap",
+        "eventIds": [
+          "rag-tl-10",
+          "rag-tl-3"
+        ],
+        "detail": "19 days with no recorded event between 2026-03-14 and 2026-04-02 (threshold 14)"
+      },
+      {
+        "kind": "silent-gap",
+        "eventIds": [
+          "rag-tl-6",
+          "rag-tl-9"
+        ],
+        "detail": "25 days with no recorded event between 2026-05-02 and 2026-05-27 (threshold 14)"
+      }
+    ]
+  },
+  "score": {
+    "planted": 44,
+    "found": 9,
+    "missed": 35,
+    "hallucinated": 6,
+    "foundIds": [
+      "HERO-C1",
+      "HERO-C3",
+      "HERO-C6",
+      "HERO-C11",
+      "HERO-T1",
+      "HERO-T2",
+      "HERO-T4",
+      "HERO-T5",
+      "HERO-T6"
+    ],
+    "missedIds": [
+      "HERO-C2",
+      "HERO-C4",
+      "HERO-C5",
+      "HERO-C7",
+      "HERO-C8",
+      "HERO-C9",
+      "HERO-C10",
+      "HERO-C12",
+      "HERO-C13",
+      "HERO-C14",
+      "HERO-C15",
+      "HERO-C16",
+      "HERO-T3",
+      "HERO-T7",
+      "HERO-T8",
+      "HERO-T9",
+      "HERO-T10",
+      "HERO-T11",
+      "HERO-T12",
+      "HERO-M1",
+      "HERO-M2",
+      "HERO-M3",
+      "HERO-M4",
+      "HERO-M5",
+      "HERO-M6",
+      "HERO-M7",
+      "HERO-M8",
+      "HERO-M9",
+      "HERO-M10",
+      "HERO-M11",
+      "HERO-M12",
+      "HERO-M13",
+      "HERO-M14",
+      "HERO-M15",
+      "HERO-M16"
+    ],
+    "hallucinatedIds": [
+      "rag-con-1",
+      "rag-tl-1",
+      "rag-tl-2",
+      "rag-tl-4",
+      "rag-tl-8",
+      "rag-tl-6"
+    ],
+    "citationVerifiedRate": 1
+  },
+  "dollars": {
+    "checks": [
+      {
+        "id": "HERO-S3",
+        "expectedDelta": 4226.7,
+        "recomputedDelta": 4226.7,
+        "ok": true
+      }
+    ],
+    "allCorrect": true
+  },
+  "notes": [
+    "Corpus chunked into 3856 chunks; 7 policy topics probed.",
+    "Full scope totals in the corpus are v1 $14439.50 and v3 $18666.20; the baseline's totals cover retrieved rows only.",
+    "Contradictions: 7 policy topics probed; both sides co-retrieved for 5. Topics where only one side made the top-6 are silently missed.",
+    "Timeline: 10 dated events extracted from 29 retrieved chunks; the checker flagged 7 issues. Events never retrieved cannot be flagged.",
+    "Missing evidence: every probed item is referenced somewhere in the retrieved chunks, so the baseline concludes each is present and reports none missing. References masquerade as presence; absence cannot be retrieved.",
+    "Money: 8 carrier rows and 11 contractor rows were retrieved out of the full scope tables; totals cover retrieved rows only."
+  ]
+}

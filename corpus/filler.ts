@@ -46,6 +46,10 @@ const SUBJECTS = [
   "the underlayment beneath the damaged section", "the decking near the eave",
   "the ceiling drywall in the upstairs hallway", "the insulation in the attic bay",
   "the fascia board behind the front gutter", "the soffit panels near the porch",
+  "the counter flashing at the side wall", "the pipe boot on the front slope",
+  "the step flashing along the dormer cheek", "the exhaust cap above the kitchen",
+  "the decking at the ridge line", "the ice and water shield at the eave",
+  "the starter course along the rake", "the hip shingles on the east plane",
 ];
 
 const OBSERVATIONS = [
@@ -59,6 +63,11 @@ const OBSERVATIONS = [
   "shows moisture readings above the surrounding material",
   "appears to have been patched at least once before",
   "shows displacement of several tabs along the rake edge",
+  "has impact marks that do not penetrate the mat",
+  "shows curling at the tab corners on the sun-facing plane",
+  "has a torn keyway exposing the course below",
+  "shows granule accumulation in the gutter below it",
+  "tested soft underfoot, consistent with deteriorated decking beneath",
 ];
 
 const ACTIONS = [
@@ -70,6 +79,10 @@ const ACTIONS = [
   "The findings were noted for the scope writer before the estimate was drafted",
   "Samples were not removed at this visit, pending the carrier's direction",
   "The contractor representative walked the slope with the inspector",
+  "Moisture readings were taken at three points and recorded in the visit notes",
+  "The slope was photographed from the ground because the pitch made walking it unsafe",
+  "A brittle test was performed on a sample tab and the result was photographed",
+  "The measurement was checked against the satellite imagery on file and agreed",
 ];
 
 const CORRESPONDENCE = [
@@ -83,6 +96,11 @@ const CORRESPONDENCE = [
   "The payment ledger was reconciled against the invoices on file. Any difference is called out in the scope comparison, not in this thread.",
   "Weather delayed the scheduled inspection once. The rescheduled date is reflected in the call notes and in the task list.",
   "This claim remains open. The next step belongs to the party named in the most recent task entry, and the file will note when it is done.",
+  "The desk review compared the latest scope against the prior version line by line. The differences are itemized in the scope documents, not in this thread.",
+  "A second reviewer looked at the coverage questions this week and concurred with the positions already stated in this thread.",
+  "The homeowner reported that the temporary covering is holding through the recent rain, and no new interior damage was reported on this call.",
+  "Production scheduling is waiting on material availability. The supplier confirmed the shingle order is placed but has not confirmed a delivery date.",
+  "The mortgage company asked for the standard documentation packet again. It was sent from the ledger documents already on file.",
 ];
 
 const ADMIN = [
@@ -101,26 +119,53 @@ export interface FillerContext {
   carrier: string;
 }
 
-// One paragraph of realistic claim prose, roughly 90 to 140 words.
-export function fillerParagraph(rng: () => number, ctx: FillerContext): string {
+const DETAILS = [
+  (u: string, a: number, b: number) => `Detail logged under ${u}: the moisture probe read ${a} percent at the marked point, against ${b} percent in the dry reference area.`,
+  (u: string, a: number, b: number) => `Logged as ${u}: photograph ${a} of ${b} in this visit set covers the area described above.`,
+  (u: string, a: number, b: number) => `Measurement note ${u}: the damaged run measured ${a} feet ${b} inches along the eave, checked twice.`,
+  (u: string, a: number, b: number) => `Under ${u} the inspector recorded ${a} damaged shingles in the test square, ${b} of them creased through the mat.`,
+  (u: string, a: number, b: number) => `File detail ${u}: granule loss in the sample area was estimated at ${a} percent, with ${b} exposed fasteners counted.`,
+];
+
+// One paragraph of realistic claim prose, roughly 90 to 140 words. When a
+// unique entry reference is supplied, a detail sentence carrying that
+// reference and seeded measurements is appended, so no two generated
+// paragraphs in the corpus are ever identical.
+export function fillerParagraph(rng: () => number, ctx: FillerContext, uniq?: string): string {
   const kind = rng();
+  let body: string;
   if (kind < 0.45) {
     const s1 = `${cap(pick(rng, SUBJECTS))} ${pick(rng, OBSERVATIONS)}.`;
     const s2 = pick(rng, ACTIONS) + ".";
     const s3 = `${cap(pick(rng, SUBJECTS))} ${pick(rng, OBSERVATIONS)}, and the inspector's notes record the condition in the same terms used in the photo captions.`;
     const s4 = pick(rng, ACTIONS) + ".";
-    return [s1, s2, s3, s4].join(" ");
+    body = [s1, s2, s3, s4].join(" ");
   }
   if (kind < 0.85) {
     const c1 = pick(rng, CORRESPONDENCE);
     const c2 = pick(rng, CORRESPONDENCE);
-    const c3 = `Questions on this claim can be directed to ${ctx.adjuster} at ${ctx.carrier}, referencing claim ${ctx.claimNumber}, or to ${ctx.contractor} on the contractor side.`;
-    return [c1, c2, c3].join(" ");
+    const c3 = pick(rng, [
+      `Questions on this claim can be directed to ${ctx.adjuster} at ${ctx.carrier}, referencing claim ${ctx.claimNumber}, or to ${ctx.contractor} on the contractor side.`,
+      `Correspondence on claim ${ctx.claimNumber} goes to ${ctx.adjuster} at ${ctx.carrier}; the contractor of record is ${ctx.contractor}.`,
+      `The file contact for the carrier is ${ctx.adjuster}; ${ctx.contractor} handles scheduling and production questions for the homeowner.`,
+      `Reference claim ${ctx.claimNumber} in any reply so the message is filed against the correct loss.`,
+    ]);
+    body = [c1, c2, c3].join(" ");
   }
   const a1 = pick(rng, ADMIN);
   const a2 = pick(rng, CORRESPONDENCE);
-  const a3 = `${ctx.homeowner}'s property file, claim ${ctx.claimNumber}, remains the controlling record for this loss.`;
-  return [a1, a2, a3].join(" ");
+  const a3 = pick(rng, [
+    `${ctx.homeowner}'s property file, claim ${ctx.claimNumber}, remains the controlling record for this loss.`,
+    `This entry belongs to claim ${ctx.claimNumber} and is retained with the rest of the claim record.`,
+    `Entered for the ${ctx.carrier} claim file on the ${ctx.homeowner} loss, claim ${ctx.claimNumber}.`,
+    `The claim support unit maintains this record for claim ${ctx.claimNumber} until the claim is closed.`,
+  ]);
+  body = [a1, a2, a3].join(" ");
+  if (uniq) {
+    const detail = pick(rng, DETAILS);
+    body = `${body} ${detail(uniq, int(rng, 3, 48), int(rng, 1, 11))}`;
+  }
+  return body;
 }
 
 function cap(s: string): string {
@@ -128,12 +173,26 @@ function cap(s: string): string {
 }
 
 // One page of filler: heading is added by the caller; this returns body text
-// of roughly 2,800 to 3,200 characters.
-export function fillerPage(rng: () => number, ctx: FillerContext): string {
+// of roughly 2,800 to 3,200 characters. When a file reference is supplied
+// it is stamped at the head of the page, the way a continuously paginated
+// claim record carries a Bates-style entry number on every page, so no two
+// pages in a document are ever identical.
+export function fillerPage(rng: () => number, ctx: FillerContext, ref?: string): string {
   const paras: string[] = [];
-  let len = 0;
+  if (ref) {
+    paras.push(
+      pick(rng, [
+        `Claim file entry ${ref}. Continuous claim record, retained in full.`,
+        `File reference ${ref}, claim ${ctx.claimNumber}. Page of the continuous claim record.`,
+        `Record entry ${ref}. Indexed to claim ${ctx.claimNumber} on receipt.`,
+      ]),
+    );
+  }
+  let len = paras.join("").length;
+  let j = 0;
   while (len < 2700) {
-    const p = fillerParagraph(rng, ctx);
+    j += 1;
+    const p = fillerParagraph(rng, ctx, ref ? `${ref}-${j}` : undefined);
     paras.push(p);
     len += p.length + 2;
   }

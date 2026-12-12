@@ -27,14 +27,14 @@ export interface CorpusConfig {
 
 export const CONFIG: CorpusConfig = {
   seed: 20261212,
-  targetTokens: 320000,
+  targetTokens: 930000,
   charsPerToken: 4,
   heroPages: {
-    policy: 130,
-    emails: 230,
-    inspection: 40,
-    invoices: 20,
-    callNotes: 40,
+    policy: 350,
+    emails: 690,
+    inspection: 105,
+    invoices: 60,
+    callNotes: 110,
   },
   fleetPages: {
     policy: 26,

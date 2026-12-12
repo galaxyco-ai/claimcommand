@@ -4,13 +4,13 @@ Both pipelines answer the same dossier question set over the identical synthetic
 
 | Metric | Savant Whole-File Pass (MOCK mode, simulated strong run) | RAG baseline (BM25 chunks, top-k retrieval) |
 |---|---|---|
-| Planted items found | 15/15 (100%) | 4/15 (27%) |
-| Missed | 0 | 11 |
-| Hallucinated (unmatched) | 3 | 2 |
+| Planted items found | 44/44 (100%) | 9/44 (20%) |
+| Missed | 0 | 35 |
+| Hallucinated (unmatched) | 4 | 6 |
 | Citation-verified rate | 1.000 | 1.000 |
 | Citations struck by verifier | 0 | 0 |
 | Money recompute clean | yes | yes |
 | Scope dollars correct | yes | yes |
-| Timeline issues flagged | 8 | 2 |
+| Timeline issues flagged | 12 | 7 |
 
 Savant result is MOCK (simulated strong run; live numbers pending an API key). RAG result is a real run of the in-repo BM25 baseline. The comparison machinery, not the mock score, is the deliverable at this stage.

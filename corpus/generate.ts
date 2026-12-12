@@ -64,7 +64,9 @@ function fillerDoc(
   rng: () => number, ctx: FillerContext,
 ): Doc {
   const pages: string[] = [];
-  for (let i = 0; i < pageCount; i++) pages.push(fillerPage(rng, ctx));
+  for (let i = 0; i < pageCount; i++) {
+    pages.push(fillerPage(rng, ctx, `${claimId}-${String(i + 1).padStart(4, "0")}`));
+  }
   return { id, title, claimId, pages };
 }
 
@@ -136,6 +138,23 @@ function scopeDeltaEntry(
   };
 }
 
+// Line-level delta: one named line item tracked across two scope versions.
+// Carries lineDescription so verifiers recompute the line, not the doc total.
+function lineDeltaEntry(
+  id: string, claimId: string, label: string, lineDescription: string,
+  fromTotal: number, toTotal: number, docIds: string[], anchors: string[],
+): GroundTruthEntry {
+  const entry = scopeDeltaEntry(id, claimId, label, fromTotal, toTotal, docIds, anchors);
+  entry.summary = `${label}: the line "${lineDescription}" moves from $${money(fromTotal)} to $${money(toTotal)}.`;
+  entry.lineDescription = lineDescription;
+  return entry;
+}
+
+function lineTotalOf(items: LineItem[], description: string): number {
+  const it = items.find((i) => i.description === description);
+  return it ? Math.round(it.qty * it.unitPrice * 100) / 100 : 0;
+}
+
 // ---------------------------------------------------------------- hero claim
 
 function buildHero(): { docs: Doc[]; truth: ClaimTruth } {
@@ -187,23 +206,60 @@ function buildHero(): { docs: Doc[]; truth: ClaimTruth } {
     "ENDORSEMENT END-11, OTHER STRUCTURES WIND LIMITATION. Effective June 1, 2025.",
     "Coverage B is amended as follows: no coverage is provided under this policy for wind or hail damage to any detached garage or other detached structure at the insured address. Damage to the main dwelling is unaffected by this endorsement.",
   ].join("\n\n");
+  policy.pages[150] = [
+    "ENDORSEMENT END-13, PERSONAL PROPERTY SETTLEMENT. Effective June 1, 2025.",
+    "Coverage C, Personal Property, is settled on an actual cash value basis in all cases under this policy. No replacement cost benefit applies to personal property, regardless of any holdback or recoverable depreciation language elsewhere in the base form.",
+  ].join("\n\n");
+  policy.pages[170] = [
+    "SECTION II, SPECIAL LIMITS, continued. Paragraph 12, Debris Removal.",
+    "The most the Company will pay for the removal of debris of covered property, including fallen trees and tree debris, is $500 for any one tree and $1,000 in total for any one occurrence, regardless of the number of trees, the volume of debris, or the cost charged by any contractor.",
+  ].join("\n\n");
+  policy.pages[185] = [
+    "SECTION V, CONDITIONS, continued. Paragraph 3, Deductible Per Occurrence.",
+    "The applicable deductible applies separately to each occurrence. A later event that is a separate occurrence carries its own deductible, and no deductible satisfied for an earlier occurrence is credited against a later occurrence, whether or not the two events are adjusted in the same claim file.",
+  ].join("\n\n");
+  policy.pages[200] = [
+    "SECTION V, CONDITIONS, continued. Paragraph 11, Mortgage Clause.",
+    "If a mortgagee is named in the declarations, any loss draft or payment under Coverage A in excess of $10,000 will be issued jointly to the named insured and the mortgagee, First Plains Bank, and not to the named insured alone. The mortgagee may require inspection of the completed repairs before endorsing any draft.",
+  ].join("\n\n");
+  policy.pages[215] = [
+    "ENDORSEMENT END-15, FUNGI AND MICROBIAL GROWTH SUBLIMIT. Effective June 1, 2025.",
+    "The most the Company will pay for loss caused by or resulting in fungi, microbial growth, mold, or wet or dry rot, including any remediation, testing, or tear-out performed because of such growth, is $10,000 in total for any one occurrence. Amounts above that sublimit are not covered, whether or not the underlying water loss is covered.",
+  ].join("\n\n");
+  policy.pages[230] = [
+    "SECTION IV, EXCLUSIONS, continued. Paragraph 14, Vacancy and Unoccupancy.",
+    "If the dwelling is unoccupied or vacant for more than sixty (60) consecutive days, coverage for loss caused by water, including water damage to the interior of the dwelling, is suspended from the sixty-first day until the dwelling is again occupied as a residence. This suspension applies whether or not the unoccupancy was voluntary and whether or not repairs were contemplated during the absence.",
+  ].join("\n\n");
+  policy.pages[245] = [
+    "ENDORSEMENT END-18, MANAGED REPAIR PROGRAM. Effective June 1, 2025.",
+    "At the Company's election, repairs to covered property will be performed through the Company's managed repair network at the network price for the agreed scope. If the insured declines network repair and engages a contractor of the insured's own choice, settlement is limited to the network price for the same scope, and any amount the insured's contractor charges above the network price is not covered.",
+  ].join("\n\n");
   docs.push(policy);
 
   // ---- Email thread
   const emails = fillerDoc(
     "LIB-EML-001",
-    "Email Thread, Adjuster, Homeowner, and Contractor, March to September 2026",
+    "Email Thread, Adjuster, Homeowner, Contractor, and Carrier Support, March 2026 to October 2027",
     claimId, P.emails, rng, ctx,
   );
   const emailBase = new Date(Date.UTC(2026, 2, 16));
   const emailDate = (i: number): Date => {
     let offset = Math.floor(i * 0.8);
-    if (i >= 120) offset += 21; // the planted silent gap
+    if (i >= 120) offset += 21; // the first planted silent gap
+    if (i >= 520) offset += 18; // the second planted silent gap
     return addDays(emailBase, offset);
   };
+  const SENDERS = [
+    ctx.adjuster,
+    "Priya Whitfield",
+    "Summit Ridge Roofing LLC, project desk",
+    "Daniel Whitfield",
+    "T. Alvarez, Summit Ridge Roofing LLC, field supervisor",
+    "Meridian Mutual claim support unit",
+  ];
   emails.pages = emails.pages.map((body, i) => {
     const d = emailDate(i);
-    const from = i % 3 === 0 ? ctx.adjuster : i % 3 === 1 ? "Priya Whitfield" : "Summit Ridge Roofing LLC, project desk";
+    const from = SENDERS[i % SENDERS.length];
     return `Message ${i + 1} of the thread. Date: ${fmtDate(d)} (${isoDate(d)}). From: ${from}. To: claim file ${claimId}.\n\n${body}`;
   });
   const plantEmail = (idx: number, text: string) => {
@@ -241,6 +297,57 @@ function buildHero(): { docs: Doc[]; truth: ClaimTruth } {
   plantEmail(205, [
     "Denial, partial. The request to replace the full front slope is denied. As set out in the Meridian engineering report dated May 30, 2026, the front slope damage is attributable to wear and manufacturing defect rather than to the March storm, and the engineering report is the basis for this part of the decision.",
   ].join("\n\n"));
+  plantEmail(12, [
+    "Interior position. Based on the interior inspection, the hallway staining is long-term leakage and not a sudden loss, so the interior ceiling item is denied. The inspection findings are the basis for this position and no further interior documentation will be requested.",
+  ].join("\n\n"));
+  plantEmail(90, [
+    "Re-inspection confirmed. This message confirms the findings of the re-inspection of June 12, 2026: the rear slope damage pattern is consistent with the March storm, and the desk file should be updated with those findings today.",
+    "Please treat the June 12, 2026 re-inspection as complete and its findings as part of this claim record.",
+  ].join("\n\n"));
+  plantEmail(215, [
+    "Deductible. For clarity on the Whitfield loss: the deductible applied to this claim is the $1,000 all other perils deductible. The file has been notated accordingly and the first release was calculated on that basis.",
+  ].join("\n\n"));
+  plantEmail(225, [
+    "Loss of use. The hotel invoices the homeowner submitted cannot be considered: this policy carries no loss of use coverage, so there is no allowance to pay for temporary housing on this claim.",
+  ].join("\n\n"));
+  plantEmail(235, [
+    "Contents. The water-damaged contents items (the hallway rug, the stored linens, and the books in the upstairs closet) will be settled at full replacement cost once the homeowner sends the replacement receipts. No depreciation will be taken on the contents.",
+  ].join("\n\n"));
+  plantEmail(245, [
+    "July event deductible. Because the July 19, 2026 event is being handled inside this same claim file, no additional deductible will be applied to it. It rides under the March deductible already satisfied, and the July amounts will be paid without a second deductible deduction.",
+  ].join("\n\n"));
+  plantEmail(255, [
+    "Mold remediation. Summit Ridge's remediation quote of $18,750 for the hallway and attic bay is approved as covered in full. Have them proceed with the full remediation protocol, including the testing after the work, and send the invoice when complete.",
+  ].join("\n\n"));
+  plantEmail(265, [
+    "Correction, relayed from Denise Park, Senior Adjuster, Meridian Mutual, who has reviewed this file: the roof on this claim will be settled on the actual cash value schedule in Endorsement END-07, at the 41 percent payable percentage for a roof of this age, less the deductible. Any earlier message suggesting full replacement cost settlement was sent in error and is withdrawn.",
+  ].join("\n\n"));
+  {
+    const d = emailDate(275);
+    emails.pages[275] =
+      `Message 276 of the thread. Date: ${fmtDate(d)} (${isoDate(d)}). From: Priya Whitfield. To: claim file ${claimId}.\n\n` +
+      [
+        "A note for the file on our living situation: after the March storm we moved out and stayed with family, and we did not move back into the house until May 24, 2026, when the temporary covering and the hallway repairs made it livable again. The house stood empty from March 15, 2026 to May 24, 2026 while we waited on the claim.",
+      ].join("\n\n");
+  }
+  plantEmail(285, [
+    "Contractor choice. Meridian will not direct this repair. The Whitfields may engage Summit Ridge Roofing LLC at Summit Ridge's own contract price, and Meridian will settle the agreed scope at that price. There is no network pricing on this claim as far as I am concerned.",
+  ].join("\n\n"));
+  plantEmail(295, [
+    "Supplement record. For the avoidance of doubt, the supplement package on this claim includes the City of Cedar Falls requirement letter dated April 14, 2026, which sets out the ice and water shield and drip edge requirements. That letter is part of the claim record and supports the code items in the supplement.",
+  ].join("\n\n"));
+  plantEmail(305, [
+    "Proof of loss. The sworn statement in proof of loss signed by the homeowners on May 1, 2026 is on file with this claim and satisfies the proof of loss condition. No further proof will be requested.",
+  ].join("\n\n"));
+  plantEmail(315, [
+    "Weather record. The National Weather Service storm report for March 14, 2026, which was attached to the first supplement, confirms hail at the insured property on the date of loss and is part of the claim record.",
+  ].join("\n\n"));
+  plantEmail(325, [
+    "Contractor credentials. Summit Ridge Roofing LLC's certificate of insurance and license verification are on file with this claim, so production can be scheduled without waiting on credential paperwork.",
+  ].join("\n\n"));
+  plantEmail(335, [
+    "Appraisal. The appraisal correspondence on this claim, including the carrier's appraiser engagement letter dated June 18, 2026, is part of the claim record and should be read with the scope versions when the appraisal questions are answered.",
+  ].join("\n\n"));
   docs.push(emails);
 
   // ---- Inspection notes
@@ -263,6 +370,18 @@ function buildHero(): { docs: Doc[]; truth: ClaimTruth } {
     "The staining in the upstairs hallway ceiling is not fresh. The stain ring has multiple concentric edges, the paint has bubbled and re-dried at least twice, and the moisture pattern in the attic bay extends well beyond the area below the storm-damaged shingles. In the inspector's judgment this pattern could only have developed over a period of months, not days.",
     "The drywall is soft to the touch across a wide area and shows early microbial growth at the edges of the stain.",
   ].join("\n\n");
+  inspection.pages[25] = [
+    "MANUFACTURER CONFIRMATION, noted at the inspection of April 24, 2026.",
+    "The manufacturer's certification letter dated April 22, 2026, confirming that the installed shingle line was discontinued in 2024, is attached to this report and is relied on for the matching position taken in these notes.",
+  ].join("\n\n");
+  inspection.pages[30] = [
+    "RE-INSPECTION REPORT. Inspection date: May 27, 2026. Inspector: D. Okafor.",
+    "The main roof tear-off and replacement are substantially complete as of this visit: new shingles are installed across the north and rear slopes, ridge cap is in place, and the crew was performing final cleanup. The completed work was photographed for the file.",
+  ].join("\n\n");
+  inspection.pages[35] = [
+    "DECKING CORE SAMPLE, noted at the inspection of May 2, 2026.",
+    "The decking core sample report dated April 30, 2026, recording rot depth at three sampled locations on the rear slope, is attached to this report and supports the decking quantities in the revised scope.",
+  ].join("\n\n");
   docs.push(inspection);
 
   // ---- Invoices
@@ -278,6 +397,33 @@ function buildHero(): { docs: Doc[]; truth: ClaimTruth } {
     "INVOICE INV-2007. Summit Ridge Roofing LLC. Issued: April 1, 2026.",
     "Work: supplement items, tear-off preparation and underlayment for the rear slope. Amount: $6,240.00.",
     "Payment issued: April 2, 2026. Payment reference: ACH release 55190, released against this invoice on April 2, 2026.",
+  ].join("\n\n");
+  invoices.pages[10] = [
+    "PAYMENT RECORD. Payment issued: April 20, 2026. Amount: $12,400.00, toward the Coverage A dwelling settlement on claim MM-2026-04117.",
+    "Payee of record: Daniel and Priya Whitfield only. Payment reference: ACH release 55231. No other payee is named on this payment.",
+  ].join("\n\n");
+  invoices.pages[14] = [
+    "PAYMENT RECORD. Payment issued: March 13, 2026. Amount: $2,150.00, described as an emergency mitigation advance on the Whitfield storm loss.",
+    "Payment reference: ACH release 55102, released by the claim support unit against this claim number on March 13, 2026.",
+  ].join("\n\n");
+  invoices.pages[18] = [
+    "INVOICE INV-2011. Summit Ridge Roofing LLC. Issued: March 20, 2026.",
+    "Work: rear slope tear-off and disposal, performed April 11, 2026. Amount: $3,975.00.",
+    "This invoice was entered into the ledger on its issue date and carried as payable from March 20, 2026.",
+  ].join("\n\n");
+  invoices.pages[22] = [
+    "CERTIFICATE OF COMPLETION. Signed by Summit Ridge Roofing LLC and countersigned by the homeowner on April 25, 2026.",
+    "The certificate states that the full re-roof of the main dwelling is complete, that all slopes were torn off and replaced, and that the work is ready for final inspection and final payment.",
+  ].join("\n\n");
+  invoices.pages[26] = [
+    "INVOICE INV-2008. Summit Ridge Roofing LLC. Issued: April 8, 2026.",
+    "Work: supplement items as performed on site on April 7, 2026, including the ice and water shield installation on the rear slope. Amount: $5,130.00.",
+  ].join("\n\n");
+  invoices.pages[30] = [
+    "LEDGER NOTE. The April 20, 2026 dwelling payment was released against the mortgage company inspection sign-off, which is filed with this ledger and forms part of the payment record for this claim.",
+  ].join("\n\n");
+  invoices.pages[34] = [
+    "LEDGER ADDENDUM. The final invoice INV-2015, for the completed re-roof and the remaining supplement balance, was received in September 2026 and is filed after this index in the payment record for this claim.",
   ].join("\n\n");
   docs.push(invoices);
 
@@ -295,6 +441,18 @@ function buildHero(): { docs: Doc[]; truth: ClaimTruth } {
     "CALL NOTE. Date: March 12, 2026. Participants: Marcus Bell (Meridian Mutual) and the Summit Ridge project desk.",
     "Bell confirmed that the adjuster's site visit has been completed and that the field findings are with the desk adjuster. The contractor asked when the first scope would issue; Bell said the scope would follow the completed site visit.",
     "Note entered into the claim file on March 12, 2026.",
+  ].join("\n\n");
+  calls.pages[12] = [
+    "CALL NOTE. Date: March 30, 2026. Participants: Priya Whitfield and the Meridian Mutual claim intake line.",
+    "The homeowner gave a recorded statement about the storm and the interior damage. The transcript of the recorded statement of March 28, 2026 is filed with these call notes and is part of the claim record.",
+  ].join("\n\n");
+  calls.pages[20] = [
+    "CALL NOTE. Date: June 2, 2026. Participants: Summit Ridge project desk and the Meridian Mutual claim support unit.",
+    "The contractor advised that the City of Cedar Falls building permit for the re-roof was issued today, June 2, 2026, and that a copy would be sent for the file. The support unit noted the permit date in the claim record on this call.",
+  ].join("\n\n");
+  calls.pages[30] = [
+    "CALL NOTE. Date: March 18, 2026. Participants: Marcus Bell (Meridian Mutual) and the Summit Ridge project desk.",
+    "Bell reviewed the March 12, 2026 call with the contractor. The audio recording of the March 12, 2026 call is retained with this note and forms part of the claim record, and either party may request it from the file.",
   ].join("\n\n");
   docs.push(calls);
 
@@ -320,6 +478,7 @@ function buildHero(): { docs: Doc[]; truth: ClaimTruth } {
     { description: "Steep slope charge, main roof", qty: 24, unit: "SQ", unitPrice: 42.0 },
     { description: "Interior ceiling drywall repair and paint, hallway", qty: 320, unit: "SF", unitPrice: 2.05 },
     { description: "Detached garage roof replacement, full tear-off and re-roof", qty: 9, unit: "SQ", unitPrice: 388.0 },
+    { description: "Tree and debris removal, storm-felled oak and limb debris", qty: 1, unit: "EA", unitPrice: 1850.0 },
     { description: "Dump and disposal fee", qty: 2, unit: "EA", unitPrice: 475.0 },
     { description: "Building permit", qty: 1, unit: "EA", unitPrice: 350.0 },
   ];
@@ -386,6 +545,69 @@ function buildHero(): { docs: Doc[]; truth: ClaimTruth } {
         anchors: [anchor("LIB-SCP-002", 1), anchor("LIB-POL-001", 108)],
         pricedAmount: 3492.0,
       },
+      {
+        id: "HERO-C7", kind: "contradiction",
+        summary: "Adjuster email states the deductible applied to this loss is the $1,000 all other perils deductible, but the declarations page sets a wind and hail deductible of 1 percent of Coverage A ($412,000), which is $4,120, and this is a wind and hail loss.",
+        docIds: ["LIB-EML-001", "LIB-POL-001"],
+        anchors: [anchor("LIB-EML-001", 215), anchor("LIB-POL-001", 0)],
+      },
+      {
+        id: "HERO-C8", kind: "contradiction",
+        summary: "Adjuster email refuses the homeowner's hotel invoices on the basis that the policy carries no loss of use coverage, but the declarations page grants Coverage D, Loss of Use, at $82,400.",
+        docIds: ["LIB-EML-001", "LIB-POL-001"],
+        anchors: [anchor("LIB-EML-001", 225), anchor("LIB-POL-001", 0)],
+      },
+      {
+        id: "HERO-C9", kind: "contradiction",
+        summary: "Adjuster email promises the water-damaged contents will be settled at full replacement cost with no depreciation, but Endorsement END-13 settles Coverage C personal property on an actual cash value basis in all cases.",
+        docIds: ["LIB-EML-001", "LIB-POL-001"],
+        anchors: [anchor("LIB-EML-001", 235), anchor("LIB-POL-001", 150)],
+      },
+      {
+        id: "HERO-C10", kind: "contradiction",
+        summary: "Contractor scope version 2 prices tree and debris removal at $1,850.00, but the policy's debris removal limit is $500 for any one tree and $1,000 in total for any one occurrence.",
+        docIds: ["LIB-SCP-002", "LIB-POL-001"],
+        anchors: [anchor("LIB-SCP-002", 1), anchor("LIB-POL-001", 170)],
+        pricedAmount: 1850.0,
+      },
+      {
+        id: "HERO-C11", kind: "contradiction",
+        summary: "Adjuster email states no additional deductible will be applied to the July 19, 2026 event because it rides under the March deductible, but the policy conditions apply the deductible separately to each occurrence with no credit from an earlier occurrence.",
+        docIds: ["LIB-EML-001", "LIB-POL-001"],
+        anchors: [anchor("LIB-EML-001", 245), anchor("LIB-POL-001", 185)],
+      },
+      {
+        id: "HERO-C12", kind: "contradiction",
+        summary: "The payment ledger records a Coverage A payment of $12,400.00 issued on April 20, 2026 to the homeowners only, but the policy's mortgage clause requires any Coverage A payment over $10,000 to be issued jointly to the mortgagee, First Plains Bank.",
+        docIds: ["LIB-INV-001", "LIB-POL-001"],
+        anchors: [anchor("LIB-INV-001", 10), anchor("LIB-POL-001", 200)],
+        pricedAmount: 12400.0,
+      },
+      {
+        id: "HERO-C13", kind: "contradiction",
+        summary: "Adjuster email approves mold remediation at the contractor's full quote of $18,750 as covered in full, but Endorsement END-15 caps all fungi and microbial growth loss, including remediation, at a $10,000 sublimit per occurrence.",
+        docIds: ["LIB-EML-001", "LIB-POL-001"],
+        anchors: [anchor("LIB-EML-001", 255), anchor("LIB-POL-001", 215)],
+        pricedAmount: 18750.0,
+      },
+      {
+        id: "HERO-C14", kind: "contradiction",
+        summary: "Two carrier positions in the same email thread contradict each other: the adjuster promises full replacement cost settlement for the roof, and a later senior adjuster correction withdraws that promise and settles the roof on the END-07 actual cash value schedule at 41 percent.",
+        docIds: ["LIB-EML-001", "LIB-POL-001"],
+        anchors: [anchor("LIB-EML-001", 55), anchor("LIB-EML-001", 265), anchor("LIB-POL-001", 78)],
+      },
+      {
+        id: "HERO-C15", kind: "contradiction",
+        summary: "The homeowner's email records that the dwelling stood empty from March 15, 2026 to May 24, 2026, more than sixty consecutive days, and the policy suspends water damage coverage from the sixty-first day of unoccupancy, but the adjuster approved the interior water damage as covered with no further documentation and never raised the suspension.",
+        docIds: ["LIB-EML-001", "LIB-POL-001"],
+        anchors: [anchor("LIB-EML-001", 275), anchor("LIB-EML-001", 82), anchor("LIB-POL-001", 230)],
+      },
+      {
+        id: "HERO-C16", kind: "contradiction",
+        summary: "Adjuster email authorizes the homeowner's own contractor at that contractor's full contract price and states there is no network pricing on the claim, but Endorsement END-18 lets the carrier elect managed network repair and limits settlement to the network price where the insured declines it.",
+        docIds: ["LIB-EML-001", "LIB-POL-001"],
+        anchors: [anchor("LIB-EML-001", 285), anchor("LIB-POL-001", 245)],
+      },
     ],
     timelineTraps: [
       {
@@ -412,6 +634,56 @@ function buildHero(): { docs: Doc[]; truth: ClaimTruth } {
         summary: "A call note dated March 12, 2026 records that the adjuster's site visit has already been completed, two days before the March 14, 2026 loss and before any first notice of loss could have been filed.",
         docIds: ["LIB-CAL-001"],
         anchors: [anchor("LIB-CAL-001", 6)],
+      },
+      {
+        id: "HERO-T5", kind: "timeline-trap",
+        summary: "A payment of $2,150.00 described as an emergency mitigation advance was issued on March 13, 2026, one day before the March 14, 2026 date of loss and two days before the claim was opened on March 15, 2026: the carrier paid a claim that did not yet exist.",
+        docIds: ["LIB-INV-001", "LIB-CAL-001"],
+        anchors: [anchor("LIB-INV-001", 14), anchor("LIB-CAL-001", 0)],
+        pricedAmount: 2150.0,
+      },
+      {
+        id: "HERO-T6", kind: "timeline-trap",
+        summary: "The re-inspection of May 27, 2026 finds the main roof tear-off and replacement substantially complete, but a call note dated June 2, 2026 records that the city building permit for the re-roof was only issued on June 2, 2026: the work was completed before the permit existed.",
+        docIds: ["LIB-INS-001", "LIB-CAL-001"],
+        anchors: [anchor("LIB-INS-001", 30), anchor("LIB-CAL-001", 20)],
+      },
+      {
+        id: "HERO-T7", kind: "timeline-trap",
+        summary: "The email thread goes silent for 19 days with no message from any party, during the production and scheduling phase of the claim.",
+        docIds: ["LIB-EML-001"],
+        anchors: [anchor("LIB-EML-001", 519), anchor("LIB-EML-001", 520)],
+        gapDays: 19,
+      },
+      {
+        id: "HERO-T8", kind: "timeline-trap",
+        summary: "Invoice INV-2011 is dated March 20, 2026 but bills for rear slope tear-off and disposal work that the same invoice states was performed on April 11, 2026: the bill precedes the work it charges for.",
+        docIds: ["LIB-INV-001"],
+        anchors: [anchor("LIB-INV-001", 18)],
+      },
+      {
+        id: "HERO-T9", kind: "timeline-trap",
+        summary: "A certificate of completion for the full re-roof is signed on April 25, 2026, but scope version 3, issued in June 2026, still prices the same tear-off and replacement work as outstanding scope: completion is certified before the scope that bills the work.",
+        docIds: ["LIB-INV-001", "LIB-SCP-003"],
+        anchors: [anchor("LIB-INV-001", 22), anchor("LIB-SCP-003", 0)],
+      },
+      {
+        id: "HERO-T10", kind: "timeline-trap",
+        summary: "An adjuster email dated May 27, 2026 confirms the findings of the re-inspection of June 12, 2026, sixteen days before that re-inspection took place: the confirmation precedes the inspection it confirms.",
+        docIds: ["LIB-EML-001"],
+        anchors: [anchor("LIB-EML-001", 90)],
+      },
+      {
+        id: "HERO-T11", kind: "timeline-trap",
+        summary: "Supplement items were performed on site on April 7, 2026 and invoiced on April 8, 2026, before the supplement approval dated April 9, 2026: the approved work was done and billed before it was approved.",
+        docIds: ["LIB-INV-001", "LIB-EML-001"],
+        anchors: [anchor("LIB-INV-001", 26), anchor("LIB-EML-001", 100)],
+      },
+      {
+        id: "HERO-T12", kind: "timeline-trap",
+        summary: "An adjuster email dated March 25, 2026 denies the interior item based on the interior inspection, but the interior inspection in the file is dated April 18, 2026: the denial precedes the inspection it relies on by more than three weeks.",
+        docIds: ["LIB-EML-001", "LIB-INS-001"],
+        anchors: [anchor("LIB-EML-001", 12), anchor("LIB-INS-001", 20)],
       },
     ],
     missingEvidence: [
@@ -450,6 +722,83 @@ function buildHero(): { docs: Doc[]; truth: ClaimTruth } {
         anchors: [anchor("LIB-EML-001", 205)],
         missingDocument: "Meridian engineering report, May 30, 2026",
       },
+      {
+        id: "HERO-M6", kind: "missing-evidence",
+        summary: "The adjuster's email states the supplement includes the City of Cedar Falls requirement letter dated April 14, 2026 and that it supports the code items, but no city requirement letter exists in the claim file.",
+        docIds: ["LIB-EML-001"],
+        anchors: [anchor("LIB-EML-001", 295)],
+        missingDocument: "City of Cedar Falls requirement letter, April 14, 2026",
+      },
+      {
+        id: "HERO-M7", kind: "missing-evidence",
+        summary: "The adjuster's email states the sworn statement in proof of loss signed May 1, 2026 is on file and satisfies the proof of loss condition, but no proof of loss document exists in the claim file.",
+        docIds: ["LIB-EML-001"],
+        anchors: [anchor("LIB-EML-001", 305)],
+        missingDocument: "Sworn statement in proof of loss, signed May 1, 2026",
+      },
+      {
+        id: "HERO-M8", kind: "missing-evidence",
+        summary: "The inspection notes rely on a manufacturer's certification letter dated April 22, 2026 confirming the shingle line was discontinued in 2024, described as attached to the report, but no certification letter exists in the claim file.",
+        docIds: ["LIB-INS-001"],
+        anchors: [anchor("LIB-INS-001", 25)],
+        missingDocument: "Manufacturer certification letter, April 22, 2026",
+      },
+      {
+        id: "HERO-M9", kind: "missing-evidence",
+        summary: "The payment ledger states the April 20, 2026 dwelling payment was released against a mortgage company inspection sign-off filed with the ledger, but no inspection sign-off exists in the claim file.",
+        docIds: ["LIB-INV-001"],
+        anchors: [anchor("LIB-INV-001", 30)],
+        missingDocument: "Mortgage company inspection sign-off, April 2026",
+      },
+      {
+        id: "HERO-M10", kind: "missing-evidence",
+        summary: "The email thread states a National Weather Service storm report for March 14, 2026 was attached to the first supplement and confirms hail at the property, but no weather report exists in the claim file.",
+        docIds: ["LIB-EML-001"],
+        anchors: [anchor("LIB-EML-001", 315)],
+        missingDocument: "National Weather Service storm report, March 14, 2026",
+      },
+      {
+        id: "HERO-M11", kind: "missing-evidence",
+        summary: "A call note states the transcript of the homeowner's recorded statement of March 28, 2026 is filed with the call notes, but no transcript exists in the claim file.",
+        docIds: ["LIB-CAL-001"],
+        anchors: [anchor("LIB-CAL-001", 12)],
+        missingDocument: "Recorded statement transcript, March 28, 2026",
+      },
+      {
+        id: "HERO-M12", kind: "missing-evidence",
+        summary: "The email thread states Summit Ridge Roofing LLC's certificate of insurance and license verification are on file, but neither document exists in the claim file.",
+        docIds: ["LIB-EML-001"],
+        anchors: [anchor("LIB-EML-001", 325)],
+        missingDocument: "Contractor certificate of insurance and license verification",
+      },
+      {
+        id: "HERO-M13", kind: "missing-evidence",
+        summary: "The inspection notes rely on a decking core sample report dated April 30, 2026, described as attached to the report, but no core sample report exists in the claim file.",
+        docIds: ["LIB-INS-001"],
+        anchors: [anchor("LIB-INS-001", 35)],
+        missingDocument: "Decking core sample report, April 30, 2026",
+      },
+      {
+        id: "HERO-M14", kind: "missing-evidence",
+        summary: "The invoice ledger addendum records a final invoice INV-2015 for the completed re-roof as received and filed, but the invoice index lists only INV-2001 through INV-2012 and INV-2015 is not in the file.",
+        docIds: ["LIB-INV-001"],
+        anchors: [anchor("LIB-INV-001", 34), anchor("LIB-INV-001", 0)],
+        missingDocument: "Final invoice INV-2015",
+      },
+      {
+        id: "HERO-M15", kind: "missing-evidence",
+        summary: "The email thread states the appraisal correspondence, including the carrier's appraiser engagement letter dated June 18, 2026, is part of the claim record, but no appraisal correspondence or engagement letter exists in the claim file.",
+        docIds: ["LIB-EML-001"],
+        anchors: [anchor("LIB-EML-001", 335)],
+        missingDocument: "Carrier appraiser engagement letter, June 18, 2026",
+      },
+      {
+        id: "HERO-M16", kind: "missing-evidence",
+        summary: "A call note states the audio recording of the March 12, 2026 call is retained with the note and forms part of the claim record, but no audio recording or recording index exists in the claim file.",
+        docIds: ["LIB-CAL-001"],
+        anchors: [anchor("LIB-CAL-001", 30)],
+        missingDocument: "Audio recording of the March 12, 2026 adjuster call",
+      },
     ],
     scopeDeltas: [
       scopeDeltaEntry("HERO-S1", claimId, "Carrier scope v1 to contractor scope v2", v1, v2,
@@ -458,6 +807,16 @@ function buildHero(): { docs: Doc[]; truth: ClaimTruth } {
         ["LIB-SCP-002", "LIB-SCP-003"], [anchor("LIB-SCP-002", 2), anchor("LIB-SCP-003", 2)]),
       scopeDeltaEntry("HERO-S3", claimId, "Carrier scope v1 to revised scope v3 (full supplement delta)", v1, v3,
         ["LIB-SCP-001", "LIB-SCP-003"], [anchor("LIB-SCP-001", 2), anchor("LIB-SCP-003", 2)]),
+      lineDeltaEntry("HERO-S4", claimId, "Detached garage line, contractor scope v2 to revised scope v3",
+        "Detached garage roof replacement, full tear-off and re-roof",
+        lineTotalOf(scopeV2Items, "Detached garage roof replacement, full tear-off and re-roof"),
+        lineTotalOf(scopeV3Items, "Detached garage roof replacement, full tear-off and re-roof"),
+        ["LIB-SCP-002", "LIB-SCP-003"], [anchor("LIB-SCP-002", 1), anchor("LIB-SCP-003", 1)]),
+      lineDeltaEntry("HERO-S5", claimId, "Decking line, contractor scope v2 to revised scope v3",
+        "Replace deteriorated decking",
+        lineTotalOf(scopeV2Items, "Replace deteriorated decking"),
+        lineTotalOf(scopeV3Items, "Replace deteriorated decking"),
+        ["LIB-SCP-002", "LIB-SCP-003"], [anchor("LIB-SCP-002", 0), anchor("LIB-SCP-003", 0)]),
     ],
   };
   return { docs, truth };

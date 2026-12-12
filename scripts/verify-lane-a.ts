@@ -73,8 +73,10 @@ function main(): void {
   if (first.totalEstimatedTokens !== second.totalEstimatedTokens) {
     failures.push("Pack token totals differ across runs");
   }
-  if (second.totalEstimatedTokens < 300000) {
-    failures.push(`Hero pack too small: ${second.totalEstimatedTokens} estimated tokens (< 300000)`);
+  if (second.totalEstimatedTokens < 900000 || second.totalEstimatedTokens > 1300000) {
+    failures.push(
+      `Hero pack out of band: ${second.totalEstimatedTokens} estimated tokens (target 900000 to 1300000)`,
+    );
   }
 
   // Ground truth integrity
@@ -117,9 +119,10 @@ function main(): void {
   }
 
   const hero = gt.claims[0];
-  if (hero.contradictions.length < 6) failures.push("Hero claim has fewer than 6 contradictions");
-  if (hero.timelineTraps.length < 4) failures.push("Hero claim has fewer than 4 timeline traps");
-  if (hero.missingEvidence.length < 5) failures.push("Hero claim has fewer than 5 missing-evidence items");
+  if (hero.contradictions.length < 12) failures.push("Hero claim has fewer than 12 contradictions");
+  if (hero.timelineTraps.length < 8) failures.push("Hero claim has fewer than 8 timeline traps");
+  if (hero.missingEvidence.length < 10) failures.push("Hero claim has fewer than 10 missing-evidence items");
+  if (hero.scopeDeltas.length < 4) failures.push("Hero claim has fewer than 4 scope deltas");
   if (gt.claims.length < 3) failures.push("Fewer than 3 claims generated (hero + 2 fleet)");
 
   console.log("=== Lane A verification ===");
